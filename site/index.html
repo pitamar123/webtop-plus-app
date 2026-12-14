@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webtop+ | הורדה לאנדרואיד</title>
+  <style>
+    :root {
+      --bg: #080c16;
+      --bg-card: #121a2d;
+      --bg-elevated: #172138;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+      --primary: #4f6ef7;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(79, 110, 247, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 22px;
+      background: linear-gradient(145deg, rgba(23, 33, 56, 0.92), rgba(14, 21, 38, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 26px;
+    }
+
+    .logo-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(79, 110, 247, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(79, 110, 247, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .download-btn:hover { transform: translateY(-2px); opacity: 0.96; }
+    .download-btn:active { transform: scale(0.98); }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-green {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.89rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(79, 110, 247, 0.18);
+      color: #818cf8;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .privacy-box {
+      margin-top: 24px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 0.92rem;
+    }
+
+    .privacy-box strong { color: #34d399; }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="logo-badge">W+</div>
+      <h1><span class="gradient-text">Webtop+</span> לאנדרואיד</h1>
+      <p class="subtitle">
+        הגרסה המהירה, הנקייה והחכמה לוובטופ — טעינה מיידית, מעקב שיעור חי, מחשבוני ציונים, הכנת תיק למחר ומערכת שבועית מלאה.
+      </p>
+
+      <a class="download-btn" href="./WebtopPlus.apk" download="WebtopPlus.apk">
+        <span>⬇️</span>
+        <span>הורד את WebtopPlus.apk</span>
+      </a>
+
+      <div class="meta-row">
+        <span class="pill pill-green">✓ חינמי לגמרי</span>
+        <span class="pill">Android 7.0 ומעלה</span>
+        <span class="pill" id="buildInfo">גרסה אחרונה מוכנה להורדה</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">⚡ למה זה יותר טוב מהאפליקציה הרגילה?</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="card-icon">⏱️</span>
+        <h3>שיעור חי וספירה לצלצול</h3>
+        <p>מראה באיזה שיעור אתה נמצא עכשיו, כמה דקות נשארו עד הצלצול, חדר ומורה — עם פס התקדמות חי.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <h3>מחשבוני ציונים חכמים</h3>
+        <p>ממוצע רגיל ומשוקלל, השפעת כל ציון על הממוצע, סימולטור ״מה אם אקבל X״ ומחשבון ״כמה צריך כדי להגיע ל-90״.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎒</span>
+        <h3>מערכת שבועית + הכנת תיק</h3>
+        <p>מערכת מלאה לכל השבוע עם שינויים, פלוס רשימת סימון אוטומטית של כל המקצועות שצריך לארוז למחר.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🚀</span>
+        <h3>טעינה ב-0 שניות</h3>
+        <p>המערכת והציונים נפתחים מיד מזיכרון מקומי ומתעדכנים אוטומטית ברקע, בלי מסכי טעינה איטיים.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">👁️</span>
+        <h3>מצב פרטיות בלחיצה</h3>
+        <p>כפתור טשטוש מהיר שמסתיר את הציונים והשם שלך כשחברים מסתכלים על המסך.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🕵️</span>
+        <h3>גלאי שינויים שקטים</h3>
+        <p>מתריע אוטומטית כשמורה מוסיף, משנה או מוחק ציון, משקל או הערה מאז הכניסה האחרונה שלך.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">📲 איך מתקינים ב-30 שניות?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>הורד את הקובץ</strong>
+          <p style="color:var(--text-muted);font-size:0.9rem;">לחץ על כפתור ההורדה למעלה כדי להוריד את <code>WebtopPlus.apk</code> לטלפון או לטאבלט.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>פתח והתקן</strong>
+          <p style="color:var(--text-muted);font-size:0.9rem;">לחץ על הקובץ שירד. אם אנדרואיד מבקש אישור, הפעל <strong>״התקנת אפליקציות לא מוכרות״</strong> (Install unknown apps) עבור הדפדפן או הקבצים שלי, ולחץ התקן.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>התחבר פעם אחת — וזהו</strong>
+          <p style="color:var(--text-muted);font-size:0.9rem;">פתח את Webtop+ והתחבר כרגיל לוובטופ (עובד גם עם הזדהות אחידה של משרד החינוך). האפליקציה מזהה את הכיתה והפרופיל שלך אוטומטית ועוברת לממשק החדש.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="privacy-box">
+      <strong>🔒 פרטיות ואבטחה 100%:</strong>
+      לאפליקציה אין שום שרת צד שלישי. כל הבקשות וההתחברות יוצאות ישירות מהמכשיר שלך לשרתים הרשמיים של SmartSchool/Webtop, והנתונים נשמרים אך ורק על הטלפון שלך.
+    </div>
+
+    <footer>Webtop+ • אפליקציית צד-לקוח עצמאית</footer>
+  </main>
+
+  <script>
+    fetch('./version.json?t=' + Date.now())
+      .then((r) => r.ok ? r.json() : null)
+      .then((info) => {
+        if (!info) return;
+        const el = document.getElementById('buildInfo');
+        const parts = [];
+        if (info.updated) parts.push('עודכן: ' + info.updated);
+        if (info.size) parts.push('גודל: ' + info.size);
+        if (parts.length) el.textContent = parts.join(' • ');
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
