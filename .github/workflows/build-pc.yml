@@ -1,0 +1,31 @@
+name: Build Webtop+ Windows PC App
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build Single-File Windows EXE
+        run: dotnet publish pc/WebtopPlus.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o pc-out
+
+      - name: Rename EXE
+        shell: pwsh
+        run: Copy-Item pc-out/WebtopPlus.exe WebtopPlus-PC.exe
+
+      - name: Upload WebtopPlus PC App
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebtopPlus-PC
+          path: WebtopPlus-PC.exe
