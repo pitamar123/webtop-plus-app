@@ -1,318 +1,2233 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Webtop+ | הורדה לאנדרואיד</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Webtop+</title>
   <style>
     :root {
       --bg: #080c16;
-      --bg-card: #121a2d;
-      --bg-elevated: #172138;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg-elevated: #101726;
+      --bg-card: #151e31;
+      --bg-hover: #1d2942;
+      --border: rgba(255, 255, 255, 0.08);
       --text: #f3f4f6;
       --text-muted: #94a3b8;
       --primary: #4f6ef7;
+      --primary-hover: #3d5af1;
+      --primary-soft: rgba(79, 110, 247, 0.16);
       --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
       --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
       --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
       --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [data-theme="light"] {
+      --bg: #f1f5fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eef2ff;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4361ee;
+      --primary-hover: #3451d1;
+      --primary-soft: rgba(67, 97, 238, 0.12);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.12);
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(79, 110, 247, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 40%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 32px 18px 64px;
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    body.privacy-mode .sensitive {
+      filter: blur(8px);
+      user-select: none;
+      transition: filter 0.2s;
     }
 
-    .hero {
-      text-align: center;
-      padding: 36px 22px;
-      background: linear-gradient(145deg, rgba(23, 33, 56, 0.92), rgba(14, 21, 38, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      margin-bottom: 26px;
+    .app-layout { display: grid; grid-template-columns: 255px 1fr; min-height: 100vh; }
+
+    .sidebar {
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
 
-    .logo-badge {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      margin: 0 auto 18px;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f6ef7, #a855f7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
-      font-weight: 900;
-      color: #fff;
-      box-shadow: 0 12px 30px rgba(79, 110, 247, 0.4);
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin: 0 auto 24px;
-    }
-
-    .download-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--primary), #7c3aed);
-      color: #fff;
-      font-size: 1.1rem;
+      font-size: 18px;
       font-weight: 800;
-      padding: 15px 30px;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(79, 110, 247, 0.4);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #fff;
+      flex-shrink: 0;
     }
 
-    .download-btn:hover { transform: translateY(-2px); opacity: 0.96; }
-    .download-btn:active { transform: scale(0.98); }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
 
-    .meta-row {
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 13px;
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
       color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
+    .nav-btn-left { display: flex; align-items: center; gap: 10px; }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .nav-btn.xray-btn.active { background: var(--purple-soft); color: var(--purple); }
+
+    .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .pill-green {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
+    .nav-badge-purple { background: var(--purple); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .main-area { padding: 18px 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topbar h1 { font-size: 1.45rem; font-weight: 800; }
+    .topbar-sub { color: var(--text-muted); font-size: 0.84rem; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .status-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin: 28px 0 14px;
-      display: flex;
+    .pill-live { background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-sync { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.35); }
+    .pill-warn { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #9333ea, #6366f1); color: #fff; }
+    .btn-ghost { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; font-size: 0.82rem; }
+    .btn-ghost.active-toggle { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.9rem;
+      outline: none;
     }
+
+    .input-field:focus { border-color: var(--primary); }
+
+    .live-hero {
+      background: linear-gradient(135deg, rgba(79, 110, 247, 0.22), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .live-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .live-title { font-size: 1.2rem; font-weight: 800; }
+    .live-meta { color: var(--text-muted); font-size: 0.85rem; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 3px; }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f6ef7, #a855f7, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .alert-box {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.89rem;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    [data-theme="light"] .alert-box { color: #b91c1c; }
+
+    .diff-banner {
+      background: var(--purple-soft);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--primary-soft);
+      flex-shrink: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 15px; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      display: inline-block;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.89rem;
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 15px;
     }
 
-    .step-num {
-      width: 34px;
-      height: 34px;
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .list-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .lesson-item.is-now {
+      border-color: var(--primary);
+      background: linear-gradient(90deg, var(--primary-soft), var(--bg-elevated));
+    }
+
+    .clickable { cursor: pointer; }
+
+    .lesson-hour {
+      min-width: 40px;
+      height: 40px;
       border-radius: 11px;
-      background: rgba(79, 110, 247, 0.18);
-      color: #818cf8;
-      font-weight: 900;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.98rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .privacy-box {
-      margin-top: 24px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 18px;
-      padding: 18px;
-      font-size: 0.92rem;
+    .lesson-main { flex: 1; min-width: 0; }
+    .lesson-subject { font-weight: 700; font-size: 0.94rem; }
+    .lesson-meta { color: var(--text-muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
     }
 
-    .privacy-box strong { color: #34d399; }
+    .tag-blue { background: var(--primary-soft); color: var(--primary); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-green { background: var(--success-soft); color: var(--success); }
+    .tag-yellow { background: var(--warning-soft); color: var(--warning); }
+    .tag-red { background: var(--danger-soft); color: var(--danger); }
 
-    footer {
+    .grade-pill {
+      display: inline-block;
+      min-width: 44px;
       text-align: center;
-      margin-top: 36px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .grade-high { background: var(--success-soft); color: var(--success); }
+    .grade-mid { background: var(--warning-soft); color: var(--warning); }
+    .grade-low { background: var(--danger-soft); color: var(--danger); }
+
+    .subj-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .subj-bar-fill { height: 100%; border-radius: 999px; }
+
+    .calc-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      align-items: end;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .calc-box-purple { border-color: var(--purple); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
+
+    .hw-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .hw-item.done { opacity: 0.56; }
+    .hw-item.done .hw-desc { text-decoration: line-through; }
+    .hw-check { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--success); }
+
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
       color: var(--text-muted);
-      font-size: 0.82rem;
+    }
+
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .day-pill.is-today { border-color: var(--purple); }
+
+    .bag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bag-chip.packed {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      text-decoration: line-through;
+    }
+
+    .msg-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .msg-item.unread { border-right: 4px solid var(--primary); }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: #070a12;
+      color: #a5f3fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-label { font-size: 0.77rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .empty-state { text-align: center; padding: 24px 14px; color: var(--text-muted); font-size: 0.9rem; }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 860px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main-area { padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px)); }
+      .mobile-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-top: 1px solid var(--border);
+        padding: 7px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        z-index: 500;
+      }
+      .mobile-nav-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.66rem;
+        font-weight: 700;
+        padding: 4px;
+      }
+      .mobile-nav-btn.active { color: var(--primary); }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
-      <div class="logo-badge">W+</div>
-      <h1><span class="gradient-text">Webtop+</span> לאנדרואיד</h1>
-      <p class="subtitle">
-        הגרסה המהירה, הנקייה והחכמה לוובטופ — טעינה מיידית, מעקב שיעור חי, מחשבוני ציונים, הכנת תיק למחר ומערכת שבועית מלאה.
-      </p>
-
-      <a class="download-btn" href="./WebtopPlus.apk" download="WebtopPlus.apk">
-        <span>⬇️</span>
-        <span>הורד את WebtopPlus.apk</span>
-      </a>
-
-      <div class="meta-row">
-        <span class="pill pill-green">✓ חינמי לגמרי</span>
-        <span class="pill">Android 7.0 ומעלה</span>
-        <span class="pill" id="buildInfo">גרסה אחרונה מוכנה להורדה</span>
-      </div>
-    </section>
-
-    <h2 class="section-title">⚡ למה זה יותר טוב מהאפליקציה הרגילה?</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="card-icon">⏱️</span>
-        <h3>שיעור חי וספירה לצלצול</h3>
-        <p>מראה באיזה שיעור אתה נמצא עכשיו, כמה דקות נשארו עד הצלצול, חדר ומורה — עם פס התקדמות חי.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">📊</span>
-        <h3>מחשבוני ציונים חכמים</h3>
-        <p>ממוצע רגיל ומשוקלל, השפעת כל ציון על הממוצע, סימולטור ״מה אם אקבל X״ ומחשבון ״כמה צריך כדי להגיע ל-90״.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">🎒</span>
-        <h3>מערכת שבועית + הכנת תיק</h3>
-        <p>מערכת מלאה לכל השבוע עם שינויים, פלוס רשימת סימון אוטומטית של כל המקצועות שצריך לארוז למחר.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">🚀</span>
-        <h3>טעינה ב-0 שניות</h3>
-        <p>המערכת והציונים נפתחים מיד מזיכרון מקומי ומתעדכנים אוטומטית ברקע, בלי מסכי טעינה איטיים.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">👁️</span>
-        <h3>מצב פרטיות בלחיצה</h3>
-        <p>כפתור טשטוש מהיר שמסתיר את הציונים והשם שלך כשחברים מסתכלים על המסך.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">🕵️</span>
-        <h3>גלאי שינויים שקטים</h3>
-        <p>מתריע אוטומטית כשמורה מוסיף, משנה או מוחק ציון, משקל או הערה מאז הכניסה האחרונה שלך.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">📲 איך מתקינים ב-30 שניות?</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div>
-          <strong>הורד את הקובץ</strong>
-          <p style="color:var(--text-muted);font-size:0.9rem;">לחץ על כפתור ההורדה למעלה כדי להוריד את <code>WebtopPlus.apk</code> לטלפון או לטאבלט.</p>
+  <section class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">W+</div>
+        <div style="min-width:0;">
+          <div style="font-weight:800;font-size:1.1rem;">Webtop+</div>
+          <div id="sidebarSub" class="sensitive" style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">גרסת דפדפן</div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div>
-          <strong>פתח והתקן</strong>
-          <p style="color:var(--text-muted);font-size:0.9rem;">לחץ על הקובץ שירד. אם אנדרואיד מבקש אישור, הפעל <strong>״התקנת אפליקציות לא מוכרות״</strong> (Install unknown apps) עבור הדפדפן או הקבצים שלי, ולחץ התקן.</p>
-        </div>
+
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-tab="dashboard"><span class="nav-btn-left">🏠 היום שלי</span></button></li>
+        <li><button class="nav-btn" data-tab="grades"><span class="nav-btn-left">📊 ציונים ומחשבונים</span><span class="nav-badge" id="badgeGrades">0</span></button></li>
+        <li><button class="nav-btn" data-tab="timetable"><span class="nav-btn-left">🗓️ מערכת שבועית</span><span class="nav-badge" id="badgeLessons">0</span></button></li>
+        <li><button class="nav-btn" data-tab="homework"><span class="nav-btn-left">📝 ש״ב והכנת תיק</span><span class="nav-badge" id="badgeHw">0</span></button></li>
+        <li><button class="nav-btn" data-tab="tests"><span class="nav-btn-left">📅 מבחנים ואירועים</span><span class="nav-badge" id="badgeTests">0</span></button></li>
+        <li><button class="nav-btn" data-tab="messages"><span class="nav-btn-left">✉️ תיבת הודעות</span><span class="nav-badge" id="badgeMsgs">0</span></button></li>
+        <li><button class="nav-btn" data-tab="behavior"><span class="nav-btn-left">📌 התנהגות</span></button></li>
+        <li><button class="nav-btn xray-btn" data-tab="xray"><span class="nav-btn-left">🕵️ רנטגן API</span><span class="nav-badge nav-badge-purple" id="badgeXray">0</span></button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost" id="refreshBtn">🔄 רענן נתונים</button>
+        <button class="btn btn-ghost" id="privacyBtn">👁️ מצב פרטיות</button>
+        <button class="btn btn-ghost" id="settingsBtn">⚙️ הגדרות</button>
+        <button class="btn btn-ghost" id="appThemeBtn">☀️ בהיר / כהה</button>
+        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 פתח את וובטופ</button>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
         <div>
-          <strong>התחבר פעם אחת — וזהו</strong>
-          <p style="color:var(--text-muted);font-size:0.9rem;">פתח את Webtop+ והתחבר כרגיל לוובטופ (עובד גם עם הזדהות אחידה של משרד החינוך). האפליקציה מזהה את הכיתה והפרופיל שלך אוטומטית ועוברת לממשק החדש.</p>
+          <h1 id="pageTitle">היום שלי</h1>
+          <div id="pageSubtitle" class="topbar-sub"></div>
         </div>
+        <div class="topbar-actions">
+          <span id="statusPill" class="status-pill pill-sync">⏳ מסנכרן...</span>
+          <button class="btn btn-ghost" id="topPrivacyBtn" title="טשטוש ציונים ושם">👁️</button>
+          <button class="btn btn-ghost" id="topThemeBtn" title="מצב בהיר/כהה">☀️</button>
+          <button class="btn btn-ghost" id="topSettingsBtn" title="הגדרות">⚙️</button>
+          <button class="btn btn-ghost" id="topReloginBtn" title="פתח את וובטופ">🔑</button>
+          <button class="btn btn-ghost" id="topRefreshBtn" title="רענן">🔄</button>
+        </div>
+      </header>
+
+      <div id="bannerSlot"></div>
+      <div id="tabContent"></div>
+    </main>
+
+    <nav class="mobile-bar">
+      <button class="mobile-nav-btn active" data-tab="dashboard"><span>🏠</span><span>היום</span></button>
+      <button class="mobile-nav-btn" data-tab="grades"><span>📊</span><span>ציונים</span></button>
+      <button class="mobile-nav-btn" data-tab="timetable"><span>🗓️</span><span>מערכת</span></button>
+      <button class="mobile-nav-btn" data-tab="homework"><span>📝</span><span>ש״ב</span></button>
+      <button class="mobile-nav-btn" data-tab="messages"><span>✉️</span><span>הודעות</span></button>
+      <button class="mobile-nav-btn" data-tab="xray"><span>🕵️</span><span>רנטגן</span></button>
+    </nav>
+  </section>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="modalSubject" style="font-size:1.1rem;"></h2>
+          <div id="modalMeta" class="topbar-sub"></div>
+        </div>
+        <button class="btn btn-ghost" id="closeModalBtn">✕ סגור</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 style="font-size:1.1rem;">⚙️ הגדרות Webtop+</h2>
+        <button class="btn btn-ghost" id="closeSettingsBtn">✕ סגור</button>
+      </div>
+      <div class="list-stack">
+        <div>
+          <label class="form-label" for="setApiBase">כתובת API / Proxy (ברירת מחדל: וובטופ ישיר)</label>
+          <input id="setApiBase" class="input-field" dir="ltr" type="text" placeholder="https://webtopserver.smartschool.co.il/server/api" />
+        </div>
+        <div>
+          <label class="form-label" for="setStudentID">studentID</label>
+          <input id="setStudentID" class="input-field" dir="ltr" type="text" placeholder="מזהה תלמיד (אם לא זוהה אוטומטית)" />
+        </div>
+        <div>
+          <label class="form-label" for="setInstitutionCode">קוד מוסד (institutionCode)</label>
+          <input id="setInstitutionCode" class="input-field" type="number" />
+        </div>
+        <div>
+          <label class="form-label" for="setPeriodID">מזהה מחצית (periodID)</label>
+          <input id="setPeriodID" class="input-field" type="number" />
+        </div>
+        <div>
+          <label class="form-label" for="setStudyYear">שנת לימודים (studyYear)</label>
+          <input id="setStudyYear" class="input-field" type="number" />
+        </div>
+        <div>
+          <label class="form-label" for="setClassCode">שכבה (classCode)</label>
+          <input id="setClassCode" class="input-field" type="number" />
+        </div>
+        <div>
+          <label class="form-label" for="setClassNumber">מספר כיתה (classNumber)</label>
+          <input id="setClassNumber" class="input-field" type="number" />
+        </div>
+        <button class="btn btn-primary" id="saveSettingsBtn">שמור ורענן</button>
       </div>
     </div>
-
-    <div class="privacy-box">
-      <strong>🔒 פרטיות ואבטחה 100%:</strong>
-      לאפליקציה אין שום שרת צד שלישי. כל הבקשות וההתחברות יוצאות ישירות מהמכשיר שלך לשרתים הרשמיים של SmartSchool/Webtop, והנתונים נשמרים אך ורק על הטלפון שלך.
-    </div>
-
-    <footer>Webtop+ • אפליקציית צד-לקוח עצמאית</footer>
-  </main>
+  </div>
 
   <script>
-    fetch('./version.json?t=' + Date.now())
-      .then((r) => r.ok ? r.json() : null)
-      .then((info) => {
-        if (!info) return;
-        const el = document.getElementById('buildInfo');
-        const parts = [];
-        if (info.updated) parts.push('עודכן: ' + info.updated);
-        if (info.size) parts.push('גודל: ' + info.size);
-        if (parts.length) el.textContent = parts.join(' • ');
-      })
-      .catch(() => {});
+    const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
+    const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
+    const CONFIG_KEY = 'webtop_plus_web_config_v1';
+    const CACHE_KEY = 'webtop_plus_cache_v2';
+    const BAG_KEY = 'webtop_plus_bag_v2';
+
+    const pendingNativeCalls = new Map();
+    let callCounter = 0;
+
+    window.__resolveNativeApi = function(callbackId, jsonText) {
+      const entry = pendingNativeCalls.get(callbackId);
+      if (!entry) return;
+      pendingNativeCalls.delete(callbackId);
+      try { entry.resolve(JSON.parse(jsonText)); } catch (e) { entry.reject(e); }
+    };
+
+    window.__onNativeResume = function() {
+      syncConfig();
+      loadAllData(true);
+    };
+
+    function nativePost(endpoint, payload = {}) {
+      return new Promise((resolve, reject) => {
+        const id = 'cb_' + (++callCounter);
+        pendingNativeCalls.set(id, { resolve, reject });
+        window.WebtopApp.apiPost(id, endpoint, JSON.stringify(payload));
+      });
+    }
+
+    async function webtopPost(endpoint, body = {}) {
+      const norm = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+
+      // If opened inside the Android WebView, use native bridge
+      if (window.WebtopApp) {
+        const res = await nativePost(norm, body);
+        if (!res || res.error) {
+          const err = new Error(res?.error || 'שגיאת תקשורת מול וובטופ');
+          err.status = res?.status || 0;
+          throw err;
+        }
+        let json = null;
+        try {
+          json = JSON.parse(res.text || '{}');
+        } catch {
+          const err = new Error(`תשובה לא צפויה מוובטופ (${res.status})`);
+          err.status = res.status;
+          throw err;
+        }
+        if (res.status === 401 || res.status === 403) {
+          const err = new Error('פג תוקף החיבור — יש להתחבר מחדש');
+          err.status = res.status;
+          throw err;
+        }
+        return json;
+      }
+
+      // Standard browser fetch
+      const base = (state.config.apiBase || DEFAULT_API_BASE).replace(/\/+$/, '');
+      const res = await fetch(`${base}${norm}`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Accept': 'application/json, text/plain, */*',
+          'Content-Type': 'application/json',
+          'Language': 'he',
+          'Rememberme': '0'
+        },
+        body: JSON.stringify(body)
+      });
+
+      const text = await res.text();
+      let json = null;
+      try {
+        json = JSON.parse(text || '{}');
+      } catch {
+        const err = new Error(`תשובה לא צפויה מוובטופ (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      if (res.status === 401 || res.status === 403) {
+        const err = new Error('אין חיבור פעיל לוובטופ או שהשרת חסם את הבקשה');
+        err.status = res.status;
+        throw err;
+      }
+      if (!res.ok) {
+        const err = new Error(json?.errorDescription || json?.message || `שגיאת שרת (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return json;
+    }
+
+    const defaultStudyYear = new Date().getMonth() >= 7 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+
+    const state = {
+      config: {
+        apiBase: DEFAULT_API_BASE,
+        studentID: '',
+        studentName: '',
+        schoolName: '',
+        classCode: 9,
+        classNumber: 1,
+        institutionCode: 0,
+        studyYear: defaultStudyYear,
+        studyYearName: '',
+        periodID: 0,
+        periodName: ''
+      },
+      activeTab: 'dashboard',
+      timetableView: 'week',
+      weekIndex: 0,
+      selectedDayIdx: Math.min(new Date().getDay(), 5),
+      hwFilter: 'all',
+      msgFilter: 'all',
+      gradeSubjectFilter: 'all',
+      gradeSearch: '',
+      msgSearch: '',
+      xrayRawKey: 'grades',
+      lastSyncedAt: '',
+      gradeDiffs: [],
+      packedBag: JSON.parse(localStorage.getItem(BAG_KEY) || '{}'),
+      personalTasks: JSON.parse(localStorage.getItem('webtop_personal_tasks') || '[]'),
+      localDoneHw: JSON.parse(localStorage.getItem('webtop_done_hw') || '{}'),
+      data: {
+        scheduleDate: '',
+        lessons: [],
+        weeklyDays: [],
+        events: [],
+        homework: [],
+        grades: [],
+        deletedGrades: [],
+        tests: [],
+        messages: [],
+        changes: [],
+        behavior: [],
+        counters: {},
+        hiddenMeta: { menuItems: [], counters: {} },
+        rawSnapshots: {}
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function stripHtml(html) {
+      return String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function formatDateIL(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function extractTimes(hourName) {
+      if (!hourName) return { startTime: '', endTime: '' };
+      const m = String(hourName).match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      return m ? { startTime: m[1], endTime: m[2] } : { startTime: '', endTime: '' };
+    }
+
+    function timeToMinutes(hhmm) {
+      if (!hhmm) return null;
+      const parts = String(hhmm).split(':');
+      if (parts.length !== 2) return null;
+      const h = Number(parts[0]), m = Number(parts[1]);
+      return Number.isNaN(h) || Number.isNaN(m) ? null : h * 60 + m;
+    }
+
+    function extractTeacher(obj) {
+      if (!obj || typeof obj !== 'object') return '';
+      if (obj.teacherName) return String(obj.teacherName);
+      if (obj.teachersName) return String(obj.teachersName);
+      if (obj.teacherPrivateName || obj.teacherLastName) return [obj.teacherPrivateName, obj.teacherLastName].filter(Boolean).join(' ');
+      if (obj.teacherFirstName || obj.teacherLastName) return [obj.teacherFirstName, obj.teacherLastName].filter(Boolean).join(' ');
+      if (typeof obj.teacher === 'string') return obj.teacher;
+      if (Array.isArray(obj.teachers)) {
+        return obj.teachers.map((t) => typeof t === 'string' ? t : t.teacherName || t.name || [t.firstName, t.lastName].filter(Boolean).join(' ')).filter(Boolean).join(', ');
+      }
+      return '';
+    }
+
+    function deepExtractProfile(obj, depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 5) return {};
+      const out = {};
+      const sid = obj.studentID || obj.studentId || obj.userId || obj.id;
+      if (typeof sid === 'string' && sid.length > 20) out.studentID = sid;
+      if (obj.classCode) out.classCode = Number(obj.classCode);
+      if (obj.ClassCode) out.classCode = Number(obj.ClassCode);
+      if (obj.classNumber) out.classNumber = Number(obj.classNumber);
+      if (obj.ClassNumber) out.classNumber = Number(obj.ClassNumber);
+      if (obj.institutionCode) out.institutionCode = Number(obj.institutionCode);
+      if (obj.firstInstitutionCode && !out.institutionCode) out.institutionCode = Number(obj.firstInstitutionCode);
+      if (obj.studyYear && Number(obj.studyYear) > 2020) out.studyYear = Number(obj.studyYear);
+      if (obj.periodID && Number(obj.periodID) > 0) out.periodID = Number(obj.periodID);
+      if (obj.period_id && Number(obj.period_id) > 0 && !out.periodID) out.periodID = Number(obj.period_id);
+      if (obj.periodId && Number(obj.periodId) > 0 && !out.periodID) out.periodID = Number(obj.periodId);
+      if (obj.fullName) out.studentName = String(obj.fullName);
+      if (obj.schoolName) out.schoolName = String(obj.schoolName);
+
+      if (obj.data && typeof obj.data === 'object') {
+        const sub = Array.isArray(obj.data) ? (obj.data[0] || {}) : obj.data;
+        Object.assign(out, deepExtractProfile(sub, depth + 1));
+      }
+      if (Array.isArray(obj.periods) && obj.periods.length) {
+        const activeP = obj.periods.find((p) => p.isCurrent || p.isActive || p.selected) || obj.periods[0];
+        Object.assign(out, deepExtractProfile(activeP, depth + 1));
+      }
+      if (Array.isArray(obj.childrens) && obj.childrens[0]) Object.assign(out, deepExtractProfile(obj.childrens[0], depth + 1));
+      if (Array.isArray(obj.students) && obj.students[0]) Object.assign(out, deepExtractProfile(obj.students[0], depth + 1));
+      return out;
+    }
+
+    function syncConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+        state.config = { ...state.config, ...saved };
+      } catch (_) {}
+      try {
+        if (window.WebtopApp) {
+          const nativeCfg = JSON.parse(window.WebtopApp.getConfig() || '{}');
+          state.config = { ...state.config, ...nativeCfg };
+        }
+      } catch (_) {}
+      if (state.config.studentName) {
+        $('sidebarSub').textContent = state.config.studentName;
+      }
+    }
+
+    function persistConfig(partial) {
+      state.config = { ...state.config, ...partial };
+      if (state.config.studentName) $('sidebarSub').textContent = state.config.studentName;
+      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(state.config)); } catch (_) {}
+      try {
+        if (window.WebtopApp) window.WebtopApp.saveConfig(JSON.stringify(state.config));
+      } catch (_) {}
+    }
+
+    function saveCache() {
+      try {
+        const snapshot = { ts: Date.now(), data: { ...state.data, rawSnapshots: {} } };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
+      } catch (_) {}
+    }
+
+    function hydrateFromCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed?.data) {
+          state.data = { ...state.data, ...parsed.data };
+          state.lastSyncedAt = new Date(parsed.ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+          updateBadges();
+          renderActiveTab();
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function parseGrades(raw) {
+      const arr = Array.isArray(raw?.data) ? raw.data : [];
+      const all = arr.map((g) => ({
+        id: g.evaluationID,
+        periodId: g.period_id ?? null,
+        subject: g.subject || 'ללא מקצוע',
+        title: g.title || '',
+        grade: g.grade ?? g.gradeTranslation ?? g.assessment ?? '—',
+        date: formatDateIL(g.date),
+        rawDate: g.date || '',
+        type: g.type || '',
+        typeCode: g.typeCode ?? null,
+        teacher: [g.teacherFirstName, g.teacherLastName].filter(Boolean).join(' '),
+        weight: g.weight ?? null,
+        isDeleted: Boolean(g.isDeleted),
+        remark: g.remark || '',
+        componentComment: g.componentComment || '',
+        components: Array.isArray(g.components) ? g.components : [],
+        reExaminationDate: g.reExaminationDate ? formatDateIL(g.reExaminationDate) : '',
+        reExaminationNote: g.reExaminationNote || '',
+        reExaminationRequestLastDate: g.reExaminationRequestLastDate ? formatDateIL(g.reExaminationRequestLastDate) : '',
+        tomaxTask: Boolean(g.tomaxTask),
+        raw: g
+      })).sort((a, b) => (b.rawDate || '').localeCompare(a.rawDate || ''));
+
+      return {
+        grades: all.filter((g) => !g.isDeleted),
+        deletedGrades: all.filter((g) => g.isDeleted)
+      };
+    }
+
+    function parseDayObject(dayObj) {
+      const hoursData = Array.isArray(dayObj?.hoursData) ? dayObj.hoursData : [];
+      const lessons = [], slotChanges = [], slotEvents = [], slotExams = [];
+      for (const slot of hoursData) {
+        const { startTime, endTime } = extractTimes(slot.hourName);
+        if (Array.isArray(slot.changes)) {
+          for (const ch of slot.changes) {
+            slotChanges.push({
+              date: formatDateIL(dayObj?.date) || 'היום',
+              hour: slot.hour,
+              originalSubject: ch.originalSubject || ch.subject || ch.title || '',
+              newSubject: ch.newSubject || '',
+              description: ch.description || ch.definition || ch.remark || ch.text || JSON.stringify(ch)
+            });
+          }
+        }
+        if (Array.isArray(slot.events)) {
+          for (const ev of slot.events) {
+            slotEvents.push({
+              title: ev.title || ev.eventName || ev.subject || 'אירוע',
+              description: ev.description || ev.remark || ev.text || '',
+              date: formatDateIL(ev.date || dayObj?.date)
+            });
+          }
+        }
+        if (Array.isArray(slot.exams)) {
+          for (const ex of slot.exams) {
+            slotExams.push({
+              subject: ex.subject || ex.title || 'מבחן',
+              date: ex.date || dayObj?.date || '',
+              description: ex.title || ex.description || ex.remark || '',
+              room: ex.roomName || ex.room || ''
+            });
+          }
+        }
+        const items = Array.isArray(slot.scheduale) ? slot.scheduale : (Array.isArray(slot.schedule) ? slot.schedule : []);
+        for (const item of items) {
+          const changeNote = Array.isArray(slot.changes) && slot.changes.length
+            ? slot.changes.map((c) => c.description || c.definition || c.title || 'שינוי').join(' • ')
+            : '';
+          lessons.push({
+            hour: slot.hour,
+            subject: item.subject || item.subjectName || 'שיעור',
+            subjectLevel: item.subjectLevel || '',
+            teacher: extractTeacher(item),
+            room: item.roomName || item.room || item.classRoom || (item.roomID ? `חדר ${item.roomID}` : ''),
+            roomID: item.roomID ?? null,
+            studyGroupID: item.studyGroupID ?? null,
+            startTime,
+            endTime,
+            changes: changeNote
+          });
+        }
+      }
+      return {
+        date: formatDateIL(dayObj?.date),
+        rawDate: dayObj?.date || '',
+        dayName: dayObj?.dayName || dayObj?.day || '',
+        lessons,
+        slotChanges,
+        slotEvents,
+        slotExams
+      };
+    }
+
+    function parseSchedule(raw) {
+      const days = Array.isArray(raw?.data?.scheduale) ? raw.data.scheduale : (Array.isArray(raw?.data) ? raw.data : []);
+      if (!days.length) return { date: '', lessons: [], slotChanges: [], slotEvents: [], slotExams: [] };
+      return parseDayObject(days[0]);
+    }
+
+    function parseWeeklySchedule(raw) {
+      const days = Array.isArray(raw?.data?.scheduale)
+        ? raw.data.scheduale
+        : Array.isArray(raw?.data)
+          ? raw.data
+          : [];
+      return days.slice(0, 6).map((d, idx) => {
+        const parsed = parseDayObject(d);
+        const defaultNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'];
+        return { ...parsed, dayIndex: idx, dayLabel: parsed.dayName || defaultNames[idx] || `יום ${idx + 1}` };
+      });
+    }
+
+    function parseHomework(raw) {
+      const d = raw?.data;
+      const list = Array.isArray(d) ? d : (Array.isArray(d?.homeWork) ? d.homeWork : (Array.isArray(d?.items) ? d.items : []));
+      return list.map((h) => ({
+        subject: h.subject || h.subjectName || h.lessonName || 'שיעורי בית',
+        description: stripHtml(h.homeWork || h.homework || h.description || h.text || h.title || h.remark || ''),
+        dueDate: formatDateIL(h.date || h.dueDate || h.lessonDate) || h.date || '',
+        teacher: extractTeacher(h),
+        completed: false
+      })).filter((h) => h.description);
+    }
+
+    function parseChangesAndMessages(raw) {
+      const d = raw?.data || {};
+      return {
+        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => ({
+          date: formatDateIL(c.date) || c.date || 'היום',
+          hour: c.hour ?? c.lessonNumber ?? '—',
+          originalSubject: c.originalSubject || c.subject || c.subjectName || '',
+          newSubject: c.newSubject || '',
+          description: stripHtml(c.description || c.definition || c.remark || c.text || c.title || '')
+        })),
+        events: (Array.isArray(d.events) ? d.events : []).map((e) => ({
+          title: e.title || e.eventName || e.subject || 'אירוע',
+          description: stripHtml(e.description || e.remark || e.text || ''),
+          date: formatDateIL(e.date) || e.date || ''
+        })),
+        exams: (Array.isArray(d.exams) ? d.exams : []).map((ex) => ({
+          subject: ex.subject || ex.subjectName || ex.title || 'מבחן',
+          date: ex.date || '',
+          description: stripHtml(ex.title || ex.description || ex.remark || ''),
+          room: ex.roomName || ex.room || ''
+        })),
+        messages: (Array.isArray(d.messages) ? d.messages : []).map((m, idx) => ({
+          id: String(m.id || m.messageId || `dash-${idx}`),
+          subject: m.subject || m.title || 'הודעה מבית הספר',
+          sender: m.sender || m.senderName || m.fromName || m.teacherName || 'מערכת בית הספר',
+          date: formatDateIL(m.date || m.sendingDate) || m.date || '',
+          read: Boolean(m.isRead ?? m.read ?? false),
+          preview: stripHtml(m.body || m.content || m.messageBody || m.text || m.preview || m.description || '')
+        }))
+      };
+    }
+
+    function parseInboxMessages(raw) {
+      const d = raw?.data;
+      const list = Array.isArray(d) ? d : (Array.isArray(d?.messages) ? d.messages : (Array.isArray(d?.items) ? d.items : []));
+      return list.map((m, idx) => ({
+        id: String(m.messageId || m.id || `inbox-${idx}`),
+        subject: m.subject || m.title || 'ללא נושא',
+        sender: m.senderName || m.fromName || m.sender || m.teacherName || 'מערכת בית הספר',
+        date: formatDateIL(m.sendingDate || m.date || m.createdDate) || m.sendingDate || '',
+        read: Boolean(m.isRead ?? m.hasRead ?? m.read ?? true),
+        preview: stripHtml(m.body || m.messageBody || m.content || m.preview || m.text || '')
+      }));
+    }
+
+    function mergeMessages(inboxList, dashList) {
+      const map = new Map();
+      for (const m of [...inboxList, ...dashList]) {
+        if (!map.has(m.id)) map.set(m.id, m);
+      }
+      return [...map.values()];
+    }
+
+    function parseDiscipline(raw) {
+      const d = raw?.data;
+      const list = Array.isArray(d) ? d : (Array.isArray(d?.events) ? d.events : (Array.isArray(d?.items) ? d.items : []));
+      return list.map((item) => ({
+        date: formatDateIL(item.date || item.eventDate) || item.date || '',
+        subject: item.subject || item.subjectName || '',
+        type: item.eventName || item.type || item.title || item.description || 'אירוע',
+        comment: item.remark || item.comment || item.teacherName || ''
+      }));
+    }
+
+    function parseHiddenMeta(initRaw) {
+      const d = initRaw?.data || {};
+      const menuItems = Array.isArray(d.menuItems) ? d.menuItems : [];
+      const hiddenMenus = menuItems.filter((m) => !m.title || m.isVisible === false || m.isMobileEnabled === false);
+      return {
+        lastLoginDate: d.lastLoginDate || null,
+        counters: d.counters || {},
+        totalMenuItems: menuItems.length,
+        hiddenMenusCount: hiddenMenus.length,
+        menuItems: menuItems.map((m) => ({
+          id: m.id,
+          title: m.title,
+          moduleFile: m.moduleFile,
+          isVisible: m.isVisible,
+          isMobileEnabled: m.isMobileEnabled,
+          subItemsCount: Array.isArray(m.subItems) ? m.subItems.length : 0
+        }))
+      };
+    }
+
+    function computeGradeDiffs(currentGrades, periodId) {
+      if (!currentGrades.length) return [];
+      const key = `webtop_snapshot_${periodId || 'default'}`;
+      const prevRaw = localStorage.getItem(key);
+      const diffs = [];
+      if (prevRaw) {
+        try {
+          const prevList = JSON.parse(prevRaw);
+          const prevMap = new Map(prevList.map((g) => [String(g.id), g]));
+          const currMap = new Map(currentGrades.map((g) => [String(g.id), g]));
+          for (const g of currentGrades) {
+            const old = prevMap.get(String(g.id));
+            if (!old) {
+              diffs.push({ kind: 'new', text: `ציון חדש: ${g.subject} — ${g.title} (${g.grade})` });
+            } else {
+              if (String(old.grade) !== String(g.grade)) diffs.push({ kind: 'edited', text: `ציון שונה בשקט: ${g.subject} — ${g.title} (${old.grade} ← ${g.grade})` });
+              if (String(old.weight ?? '') !== String(g.weight ?? '')) diffs.push({ kind: 'edited', text: `משקל שונה: ${g.subject} — ${g.title} (${old.weight ?? '—'}% ← ${g.weight ?? '—'}%)` });
+              if ((old.remark || '') !== (g.remark || '')) diffs.push({ kind: 'edited', text: `הערה עודכנה ב-${g.subject}: "${g.remark}"` });
+            }
+          }
+          for (const old of prevList) {
+            if (!currMap.has(String(old.id))) diffs.push({ kind: 'removed', text: `ציון נמחק: ${old.subject} — ${old.title} (היה ${old.grade})` });
+          }
+        } catch (_) {}
+      }
+      localStorage.setItem(key, JSON.stringify(currentGrades.map((g) => ({
+        id: g.id, subject: g.subject, title: g.title, grade: g.grade, weight: g.weight, remark: g.remark
+      }))));
+      return diffs;
+    }
+
+    function setStatus(mode, text) {
+      const p = $('statusPill');
+      p.textContent = text;
+      p.className = `status-pill ${mode === 'live' ? 'pill-live' : mode === 'sync' ? 'pill-sync' : 'pill-warn'}`;
+    }
+
+    function setBanner(html) {
+      $('bannerSlot').innerHTML = html || '';
+    }
+
+    async function autoDiscoverProfileIfMissing() {
+      const needsCore = !state.config.studentID || state.config.studentID.length < 15 || !state.config.institutionCode;
+      const needsPeriod = !state.config.periodID || Number(state.config.periodID) <= 0;
+      if (!needsCore && !needsPeriod) return;
+
+      const probes = [];
+      if (needsCore) probes.push(webtopPost('/dashboard/InitDashboard', {}));
+      if (needsPeriod || needsCore) {
+        probes.push(webtopPost('/Menu/GetYearRange', {}).catch(() => null));
+        probes.push(webtopPost('/PupilCard/GetPeriods', { studyYear: Number(state.config.studyYear) }).catch(() => null));
+      }
+      const results = await Promise.all(probes);
+      for (const r of results) {
+        if (!r) continue;
+        const found = deepExtractProfile(r);
+        if (Object.keys(found).length) persistConfig(found);
+      }
+    }
+
+    async function fetchWeekly(weekIdx = state.weekIndex) {
+      const cfg = state.config;
+      if (!cfg.studentID) return;
+      try {
+        const weeklyRaw = await webtopPost('/PupilCard/GetPupilScheduale', {
+          weekIndex: Number(weekIdx),
+          viewType: 0,
+          studyYear: Number(cfg.studyYear),
+          studentID: cfg.studentID,
+          classCode: Number(cfg.classCode),
+          moduleID: 10
+        });
+        state.weekIndex = Number(weekIdx);
+        state.data.weeklyDays = parseWeeklySchedule(weeklyRaw);
+        state.data.rawSnapshots.weekly = weeklyRaw;
+        saveCache();
+        renderActiveTab();
+      } catch (_) {}
+    }
+
+    async function loadAllData() {
+      syncConfig();
+      setBanner('');
+      const hasCache = hydrateFromCache();
+
+      if (window.WebtopApp && !window.WebtopApp.isLoggedIn()) {
+        window.WebtopApp.openLogin(false);
+        return;
+      }
+
+      if (hasCache) {
+        setStatus('sync', '🔄 מעדכן ברקע...');
+      } else {
+        setStatus('sync', '⏳ טוען...');
+        renderActiveTab();
+      }
+
+      try {
+        await autoDiscoverProfileIfMissing();
+        const cfg = state.config;
+        if (!cfg.studentID || cfg.studentID.length < 15) {
+          setStatus('warn', '⚠️ חסר פרופיל');
+          setBanner(`
+            <div class="alert-box">
+              <div><strong>לא זוהה פרופיל תלמיד אוטומטית מהדפדפן.</strong></div>
+              <div>וודא שאתה מחובר ל-<code>webtop.smartschool.co.il</code> או הזן פרטי תלמיד / כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.</div>
+              <div class="filter-row">
+                <button class="btn btn-primary" onclick="openWebtopLogin()">🌐 פתח את וובטופ</button>
+                <button class="btn btn-ghost" onclick="openSettings()">⚙️ הגדרות</button>
+                <button class="btn btn-ghost" onclick="loadAllData()">🔄 נסה שוב</button>
+              </div>
+            </div>
+          `);
+          renderActiveTab();
+          return;
+        }
+
+        const safePost = async (ep, body) => {
+          try {
+            return await webtopPost(ep, body);
+          } catch (e) {
+            if (e.status === 401 || e.status === 403 || e instanceof TypeError) throw e;
+            return null;
+          }
+        };
+
+        const [gradesRaw, scheduleRaw, weeklyRaw, hwRaw, changesAllRaw, inboxRaw, disciplineRaw, initRaw] = await Promise.all([
+          safePost('/PupilCard/GetPupilGrades', {
+            classCode: Number(cfg.classCode),
+            moduleID: 6,
+            periodID: Number(cfg.periodID) || 0,
+            periodName: cfg.periodName || '',
+            studentID: cfg.studentID,
+            studentName: cfg.studentName || '',
+            studyYear: Number(cfg.studyYear),
+            studyYearName: cfg.studyYearName || '',
+            viewType: 0,
+            weekIndex: 0
+          }),
+          safePost('/dashboard/ShotefSchedualeDataForToday', {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID
+          }),
+          safePost('/PupilCard/GetPupilScheduale', {
+            weekIndex: Number(state.weekIndex),
+            viewType: 0,
+            studyYear: Number(cfg.studyYear),
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            moduleID: 10
+          }),
+          safePost('/dashboard/GetHomeWork', {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID
+          }),
+          safePost('/dashboard/ChangesAndMessagesDataForToday', {
+            ClassCode: Number(cfg.classCode),
+            institutionCode: Number(cfg.institutionCode),
+            selectedValue: `${cfg.classCode}|${cfg.classNumber}`,
+            studentId: cfg.studentID,
+            todayOnly: false,
+            typeView: 1
+          }),
+          safePost('/messageBox/GetMessagesInbox', {
+            PageId: 1,
+            LabelId: 0,
+            HasRead: null,
+            SearchQuery: ''
+          }),
+          safePost('/dashboard/GetPupilDiciplineEvents', {
+            id: cfg.studentID,
+            studentID: cfg.studentID,
+            studentId: cfg.studentID,
+            ClassCode: Number(cfg.classCode),
+            classCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            periodID: Number(cfg.periodID) || 0
+          }),
+          safePost('/Menu/GetInitData', {})
+        ]);
+
+        if (gradesRaw?.status === false && scheduleRaw?.status === false) {
+          if (window.WebtopApp) {
+            window.WebtopApp.openLogin(false);
+            return;
+          }
+          throw new Error('פג תוקף החיבור לוובטופ');
+        }
+
+        const { grades, deletedGrades } = parseGrades(gradesRaw);
+        if (grades.length && grades[0].periodId && !cfg.periodID) {
+          persistConfig({ periodID: Number(grades[0].periodId) });
+        }
+
+        const schedule = parseSchedule(scheduleRaw);
+        const weeklyDays = parseWeeklySchedule(weeklyRaw);
+        const homework = parseHomework(hwRaw);
+        const dash = parseChangesAndMessages(changesAllRaw);
+        const inbox = parseInboxMessages(inboxRaw);
+        const behavior = parseDiscipline(disciplineRaw);
+        const hiddenMeta = parseHiddenMeta(initRaw);
+
+        state.data = {
+          scheduleDate: schedule.date,
+          lessons: schedule.lessons,
+          weeklyDays,
+          events: [...schedule.slotEvents, ...dash.events],
+          tests: [...schedule.slotExams, ...dash.exams],
+          changes: [...schedule.slotChanges, ...dash.changes],
+          grades,
+          deletedGrades,
+          homework,
+          messages: mergeMessages(inbox, dash.messages),
+          behavior,
+          counters: hiddenMeta.counters,
+          hiddenMeta,
+          rawSnapshots: {
+            grades: gradesRaw,
+            schedule: scheduleRaw,
+            weekly: weeklyRaw,
+            homework: hwRaw,
+            changes: changesAllRaw,
+            inbox: inboxRaw,
+            discipline: disciplineRaw,
+            init: initRaw
+          }
+        };
+
+        state.lastSyncedAt = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+        state.gradeDiffs = computeGradeDiffs(grades, state.config.periodID);
+        saveCache();
+        setStatus('live', `🟢 עודכן ${state.lastSyncedAt}`);
+        updateBadges();
+        renderActiveTab();
+      } catch (err) {
+        if (window.WebtopApp && (err.status === 401 || err.status === 403)) {
+          window.WebtopApp.openLogin(false);
+          return;
+        }
+        const isCors = err instanceof TypeError;
+        setStatus('warn', isCors ? '🔴 נחסם ע״י הדפדפן (CORS)' : '🔴 לא מחובר');
+        setBanner(`
+          <div class="alert-box">
+            <div><strong>${isCors ? 'הדפדפן חסם גישה ישירה לשרת וובטופ (CORS).' : escapeHtml(err.message)}</strong></div>
+            <div>${isCors
+              ? 'דפדפנים רגילים חוסמים אתר סטטי מלמשוך נתונים ישירות מ-<code>webtopserver.smartschool.co.il</code>. כדי לקבל נתונים חיים בלי שום חסימה השתמש באפליקציית האנדרואיד (APK) או הגדר כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.'
+              : 'פתח את וובטופ כדי להתחבר או בדוק את ההגדרות.'
+            }</div>
+            <div class="filter-row">
+              <button class="btn btn-primary" onclick="loadAllData()">🔄 נסה שוב</button>
+              <button class="btn btn-ghost" onclick="openSettings()">⚙️ הגדרות</button>
+              <button class="btn btn-ghost" onclick="openWebtopLogin()">🌐 פתח את וובטופ</button>
+            </div>
+          </div>
+        `);
+        renderActiveTab();
+      }
+    }
+
+    async function loadOtherPeriod(periodID, studyYear) {
+      const cfg = state.config;
+      try {
+        const raw = await webtopPost('/PupilCard/GetPupilGrades', {
+          classCode: Number(cfg.classCode),
+          moduleID: 6,
+          periodID: Number(periodID),
+          periodName: '',
+          studentID: cfg.studentID,
+          studentName: cfg.studentName || '',
+          studyYear: Number(studyYear),
+          studyYearName: '',
+          viewType: 0,
+          weekIndex: 0
+        });
+        const parsed = parseGrades(raw);
+        persistConfig({ periodID: Number(periodID), studyYear: Number(studyYear) });
+        state.data.grades = parsed.grades;
+        state.data.deletedGrades = parsed.deletedGrades;
+        state.data.rawSnapshots.grades = raw;
+        state.gradeSubjectFilter = 'all';
+        saveCache();
+        updateBadges();
+        renderActiveTab();
+      } catch (err) {
+        alert(`שגיאה בטעינת מחצית ${periodID}: ${err.message}`);
+      }
+    }
+
+    function openWebtopLogin() {
+      if (window.WebtopApp) {
+        localStorage.removeItem(CACHE_KEY);
+        window.WebtopApp.openLogin(true);
+      } else {
+        window.open(WEBTOP_SITE, '_blank', 'noopener');
+      }
+    }
+
+    function allHomeworkItems() { return [...state.data.homework, ...state.personalTasks]; }
+    function hwKey(h, idx) { return `${h.subject || ''}|${h.description || ''}|${idx}`; }
+    function isHwDone(h, idx) { const k = hwKey(h, idx); return k in state.localDoneHw ? state.localDoneHw[k] : Boolean(h.completed); }
+
+    function numericGrades(grades = state.data.grades) {
+      return grades.map((g) => ({ ...g, num: Number(g.grade), w: Number(g.weight) || 0 }))
+        .filter((g) => !Number.isNaN(g.num) && g.grade !== '' && g.grade !== null && g.grade !== '—');
+    }
+
+    function calcAverage(list) {
+      const nums = numericGrades(list);
+      return nums.length ? +(nums.reduce((a, b) => a + b.num, 0) / nums.length).toFixed(1) : null;
+    }
+
+    function calcWeightedAverage(list) {
+      const nums = numericGrades(list).filter((g) => g.w > 0);
+      const totalW = nums.reduce((a, b) => a + b.w, 0);
+      return totalW ? +(nums.reduce((a, b) => a + b.num * b.w, 0) / totalW).toFixed(1) : null;
+    }
+
+    function calcGradeImpact(item, list) {
+      const n = Number(item.grade);
+      if (Number.isNaN(n)) return null;
+      const nums = numericGrades(list);
+      if (nums.length <= 1) return null;
+      const withAvg = nums.reduce((a, b) => a + b.num, 0) / nums.length;
+      const without = nums.filter((x) => x.id !== item.id);
+      if (!without.length) return null;
+      const withoutAvg = without.reduce((a, b) => a + b.num, 0) / without.length;
+      return +(withAvg - withoutAvg).toFixed(2);
+    }
+
+    function gradeClass(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 'tag-blue';
+      return n >= 85 ? 'grade-high' : n >= 70 ? 'grade-mid' : 'grade-low';
+    }
+
+    function gradeColorHex(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return '#4f6ef7';
+      return n >= 85 ? '#10b981' : n >= 70 ? '#f59e0b' : '#ef4444';
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return null;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      d.setHours(0, 0, 0, 0);
+      return Math.round((d - now) / 86400000);
+    }
+
+    function getLiveLessonStatus() {
+      const lessons = state.data.lessons || [];
+      if (!lessons.length) return { mode: 'empty' };
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      for (const l of lessons) {
+        const st = timeToMinutes(l.startTime);
+        const en = timeToMinutes(l.endTime);
+        if (st !== null && en !== null && nowMin >= st && nowMin < en) {
+          const pct = Math.min(100, Math.max(0, Math.round(((nowMin - st) / (en - st)) * 100)));
+          return { mode: 'now', lesson: l, minutesLeft: en - nowMin, pct };
+        }
+      }
+
+      const upcoming = lessons
+        .map((l) => ({ l, st: timeToMinutes(l.startTime) }))
+        .filter((x) => x.st !== null && x.st > nowMin)
+        .sort((a, b) => a.st - b.st);
+
+      if (upcoming.length) {
+        return { mode: 'next', lesson: upcoming[0].l, minutesUntil: upcoming[0].st - nowMin };
+      }
+
+      return { mode: 'done', count: lessons.length };
+    }
+
+    function getTomorrowSubjects() {
+      const days = state.data.weeklyDays || [];
+      if (!days.length) return [];
+      const tomorrowIdx = (new Date().getDay() + 1) % 7;
+      const targetDay = days[tomorrowIdx] || days[0];
+      if (!targetDay || !targetDay.lessons?.length) return [];
+      return [...new Set(targetDay.lessons.map((l) => l.subject).filter(Boolean))];
+    }
+
+    function toggleBagItem(encSubj) {
+      const subj = decodeURIComponent(encSubj);
+      const todayStamp = new Date().toISOString().slice(0, 10);
+      if (state.packedBag._date !== todayStamp) state.packedBag = { _date: todayStamp };
+      state.packedBag[subj] = !state.packedBag[subj];
+      localStorage.setItem(BAG_KEY, JSON.stringify(state.packedBag));
+      renderActiveTab();
+    }
+
+    function updateBadges() {
+      const openHw = allHomeworkItems().filter((h, i) => !isHwDone(h, i)).length;
+      const unreadMsgs = state.data.messages.filter((m) => m.read === false).length || (state.data.counters?.unreadMessages ?? 0);
+      const xrayCount = state.data.deletedGrades.length + (state.data.hiddenMeta?.hiddenMenusCount || 0) + state.gradeDiffs.length;
+      $('badgeGrades').textContent = state.data.grades.length;
+      $('badgeHw').textContent = openHw;
+      $('badgeLessons').textContent = state.data.lessons.length;
+      $('badgeTests').textContent = state.data.tests.length + state.data.events.length;
+      $('badgeMsgs').textContent = unreadMsgs;
+      $('badgeXray').textContent = xrayCount;
+    }
+
+    const TAB_TITLES = {
+      dashboard: 'היום שלי',
+      grades: 'ציונים ומחשבונים',
+      timetable: 'מערכת שבועית ושינויים',
+      homework: 'שיעורי בית והכנת תיק',
+      tests: 'מבחנים ואירועים',
+      messages: 'תיבת הודעות',
+      behavior: 'התנהגות ומשמעת',
+      xray: 'רנטגן API ונתונים נסתרים'
+    };
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      $('pageTitle').textContent = TAB_TITLES[tab] || 'Webtop+';
+      document.querySelectorAll('[data-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
+      renderActiveTab();
+    }
+
+    function renderLiveHero() {
+      const live = getLiveLessonStatus();
+      if (live.mode === 'now') {
+        return `
+          <div class="live-hero">
+            <div class="live-hero-top">
+              <span class="live-badge">🔴 בשיעור עכשיו • שעה ${escapeHtml(live.lesson.hour)}</span>
+              <span class="tag tag-purple">עוד ${live.minutesLeft} דק׳ לצלצול</span>
+            </div>
+            <div class="live-title">${escapeHtml(live.lesson.subject)}</div>
+            <div class="live-meta">
+              <span>🕒 ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
+              ${live.lesson.teacher ? `<span>👤 ${escapeHtml(live.lesson.teacher)}</span>` : ''}
+              ${live.lesson.room ? `<span>🚪 ${escapeHtml(live.lesson.room)}</span>` : ''}
+              ${live.lesson.changes ? `<span class="tag tag-yellow">⚡ ${escapeHtml(live.lesson.changes)}</span>` : ''}
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${live.pct}%;"></div></div>
+          </div>
+        `;
+      }
+      if (live.mode === 'next') {
+        const hrs = Math.floor(live.minutesUntil / 60);
+        const mins = live.minutesUntil % 60;
+        const waitText = hrs > 0 ? `בעוד ${hrs} שע׳ ו-${mins} דק׳` : `בעוד ${mins} דק׳`;
+        return `
+          <div class="live-hero">
+            <div class="live-hero-top">
+              <span class="live-badge" style="background:var(--purple);">⏭️ השיעור הבא • שעה ${escapeHtml(live.lesson.hour)}</span>
+              <span class="tag tag-blue">${waitText}</span>
+            </div>
+            <div class="live-title">${escapeHtml(live.lesson.subject)}</div>
+            <div class="live-meta">
+              <span>🕒 ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
+              ${live.lesson.teacher ? `<span>👤 ${escapeHtml(live.lesson.teacher)}</span>` : ''}
+              ${live.lesson.room ? `<span>🚪 ${escapeHtml(live.lesson.room)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      if (live.mode === 'done') {
+        return `
+          <div class="live-hero" style="background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(79,110,247,0.14));border-color:rgba(16,185,129,0.35);">
+            <div class="live-hero-top"><span class="live-badge" style="background:var(--success);">✅ יום הלימודים הסתיים</span></div>
+            <div class="live-title">סיימת את כל ${live.count} השיעורים להיום 🎉</div>
+            <div class="live-meta">בדוק את רשימת הכנת התיק למחר בלשונית ש״ב</div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderDiffBanner() {
+      if (!state.gradeDiffs.length) return '';
+      return `
+        <div class="diff-banner">
+          <div style="font-weight:800;margin-bottom:6px;color:var(--purple);">🕵️ זוהו שינויים מאז הכניסה האחרונה:</div>
+          <div class="list-stack" style="gap:5px;">
+            ${state.gradeDiffs.map((d) => `
+              <div style="font-size:0.84rem;" class="sensitive">
+                <span class="tag ${d.kind === 'removed' ? 'tag-red' : d.kind === 'new' ? 'tag-green' : 'tag-yellow'}" style="margin-left:6px;">
+                  ${d.kind === 'removed' ? 'נמחק' : d.kind === 'new' ? 'חדש' : 'שונה'}
+                </span>
+                ${escapeHtml(d.text)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const avg = calcAverage(state.data.grades);
+      const wAvg = calcWeightedAverage(state.data.grades);
+      const openHw = allHomeworkItems().filter((h, i) => !isHwDone(h, i)).length;
+      const unread = state.data.messages.filter((m) => m.read === false).length || (state.data.counters?.unreadMessages ?? 0);
+      const live = getLiveLessonStatus();
+
+      const lessonsHtml = state.data.lessons.length
+        ? state.data.lessons.map((l) => {
+            const isNow = live.mode === 'now' && live.lesson === l;
+            return `
+              <div class="lesson-item ${isNow ? 'is-now' : ''}">
+                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(l.subject)} ${isNow ? '<span class="tag tag-blue" style="margin-right:6px;">עכשיו</span>' : ''}</div>
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                  ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="empty-state">אין שיעורים להיום 🎉</div>`;
+
+      const latestGradesHtml = state.data.grades.slice(0, 6).map((g) => {
+        const imp = calcGradeImpact(g, state.data.grades);
+        return `
+          <div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})">
+            <div class="lesson-main">
+              <div class="lesson-subject">${escapeHtml(g.subject)} ${g.title ? `— ${escapeHtml(g.title)}` : ''}</div>
+              <div class="lesson-meta">
+                ${g.date ? `<span>📅 ${escapeHtml(g.date)}</span>` : ''}
+                ${imp !== null ? `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
+              </div>
+            </div>
+            <span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
+          </div>
+        `;
+      }).join('') || `<div class="empty-state">אין ציונים להצגה</div>`;
+
+      return `
+        ${renderLiveHero()}
+        ${renderDiffBanner()}
+        <div class="stats-grid">
+          <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value sensitive">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub sensitive">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
+          <div class="stat-card"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);">⚡ ${state.data.changes.length} שינויים</div>` : ''}</div><div class="stat-icon">📚</div></div>
+          <div class="stat-card"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
+          <div class="stat-card"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">מערכת שבועית</button></div><div class="list-stack">${lessonsHtml}</div></div>
+          <div class="card"><div class="card-header"><div class="card-title">✨ ציונים אחרונים</div><button class="btn btn-ghost" onclick="setTab('grades')">הכל (${state.data.grades.length})</button></div><div class="list-stack">${latestGradesHtml}</div></div>
+        </div>
+      `;
+    }
+
+    function renderGrades() {
+      const subjects = [...new Set(state.data.grades.map((g) => g.subject).filter(Boolean))];
+      const q = state.gradeSearch.trim().toLowerCase();
+      const filtered = state.data.grades.filter((g) =>
+        (state.gradeSubjectFilter === 'all' || g.subject === state.gradeSubjectFilter) &&
+        (!q || (g.subject || '').toLowerCase().includes(q) || (g.title || '').toLowerCase().includes(q) || (g.teacher || '').toLowerCase().includes(q))
+      );
+      const curPeriod = Number(state.config.periodID || 0);
+      const curYear = Number(state.config.studyYear || defaultStudyYear);
+
+      const subjectBarsHtml = subjects.map((subj) => {
+        const subList = state.data.grades.filter((g) => g.subject === subj);
+        const avg = calcAverage(subList);
+        const wAvg = calcWeightedAverage(subList);
+        const pct = avg !== null ? Math.min(100, Math.max(0, avg)) : 0;
+        const active = state.gradeSubjectFilter === subj;
+        return `
+          <div class="lesson-item clickable" style="${active ? 'border-color:var(--primary);' : ''}" onclick="state.gradeSubjectFilter='${active ? 'all' : ''}'||decodeURIComponent('${encodeURIComponent(subj)}');renderActiveTab();">
+            <div class="lesson-main">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="lesson-subject">${escapeHtml(subj)}</span>
+                <span class="grade-pill sensitive ${gradeClass(avg)}">${avg ?? '—'}</span>
+              </div>
+              <div class="lesson-meta">
+                <span>${subList.length} ציונים</span>
+                ${wAvg !== null ? `<span class="sensitive">• משוקלל: ${wAvg}</span>` : ''}
+              </div>
+              <div class="subj-bar-wrap"><div class="subj-bar-fill sensitive" style="width:${pct}%;background:${gradeColorHex(avg)};"></div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rows = filtered.length
+        ? filtered.map((g) => {
+            const imp = calcGradeImpact(g, filtered);
+            return `
+              <tr class="clickable" onclick="openGradeXray(${Number(g.id)})">
+                <td><strong>${escapeHtml(g.subject)}</strong></td>
+                <td>${escapeHtml(g.title || '—')}${g.remark ? `<div style="font-size:0.74rem;color:var(--warning);">💬 ${escapeHtml(g.remark)}</div>` : ''}</td>
+                <td><span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
+                <td>${imp === null ? '—' : `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
+                <td>${escapeHtml(g.date || '—')}</td>
+                <td>${g.weight ? escapeHtml(g.weight) + '%' : '—'}</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="6" class="empty-state">אין ציונים במחצית זו</td></tr>`;
+
+      return `
+        ${renderDiffBanner()}
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🕰️ סורק מחציות</div>
+            <div class="filter-row">
+              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod - 1}, ${curYear})">◀ ${curPeriod - 1}</button>` : ''}
+              <span class="tag tag-purple">מחצית: ${curPeriod || 'אוטומטי'} | ${curYear}</span>
+              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod + 1}, ${curYear})">${curPeriod + 1} ▶</button>` : ''}
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="calc-box" style="margin-bottom:0;">
+              <div><label class="form-label">🧮 מה אם אקבל:</label><input id="simGradeInput" class="input-field" type="number" min="0" max="100" value="95" /></div>
+              <div><label class="form-label">משקל %</label><input id="simWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
+              <div><button class="btn btn-primary" id="calcSimBtn" type="button">חשב</button></div>
+              <div id="simResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--success);"></div>
+            </div>
+            <div class="calc-box calc-box-purple" style="margin-bottom:0;">
+              <div><label class="form-label">🎯 ממוצע יעד:</label><input id="targetAvgInput" class="input-field" type="number" min="1" max="100" step="0.5" value="90" /></div>
+              <div><label class="form-label">משקל %</label><input id="targetWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
+              <div><button class="btn btn-purple" id="calcTargetBtn" type="button">מה צריך?</button></div>
+              <div id="targetResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--purple);"></div>
+            </div>
+          </div>
+        </div>
+
+        ${subjects.length ? `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📈 ממוצע לפי מקצוע (לחץ לסינון)</div>
+              ${state.gradeSubjectFilter !== 'all' ? `<button class="btn btn-ghost" onclick="state.gradeSubjectFilter='all';renderActiveTab();">הצג הכל</button>` : ''}
+            </div>
+            <div class="grid-2">${subjectBarsHtml}</div>
+          </div>
+        ` : ''}
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 כל הציונים (${filtered.length})</div>
+            <input id="gradeSearchInput" class="input-field" style="max-width:210px;padding:7px 10px;" placeholder="חיפוש מקצוע / מורה..." value="${escapeHtml(state.gradeSearch)}" oninput="state.gradeSearch=this.value;renderActiveTab();" />
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>מקצוע</th><th>כותרת</th><th>ציון</th><th>השפעה</th><th>תאריך</th><th>משקל</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </div>
+      `;
+    }
+
+    function bindCalculators() {
+      const filtered = state.gradeSubjectFilter === 'all' ? state.data.grades : state.data.grades.filter((g) => g.subject === state.gradeSubjectFilter);
+      const nums = numericGrades(filtered);
+      const simBtn = $('calcSimBtn'), simIn = $('simGradeInput'), simW = $('simWeightInput'), simOut = $('simResultBox');
+      if (simBtn && simIn && simOut) {
+        const run = () => {
+          const v = Number(simIn.value), w = Number(simW?.value) || 25;
+          if (Number.isNaN(v)) return;
+          const oldA = calcAverage(filtered) ?? 0;
+          const newA = +((nums.reduce((a, b) => a + b.num, 0) + v) / (nums.length + 1)).toFixed(1);
+          const diff = +(newA - oldA).toFixed(1);
+          const wNums = nums.filter((g) => g.w > 0);
+          let extra = '';
+          if (wNums.length) {
+            const sumW = wNums.reduce((a, b) => a + b.w, 0) + w;
+            const sumV = wNums.reduce((a, b) => a + b.num * b.w, 0) + v * w;
+            extra = ` | משוקלל: ${(sumV / sumW).toFixed(1)}`;
+          }
+          simOut.textContent = `ממוצע חדש: ${newA} (${diff >= 0 ? '+' : ''}${diff})${extra}`;
+        };
+        simBtn.onclick = run; run();
+      }
+      const tBtn = $('calcTargetBtn'), tIn = $('targetAvgInput'), tW = $('targetWeightInput'), tOut = $('targetResultBox');
+      if (tBtn && tIn && tOut) {
+        const run = () => {
+          const target = Number(tIn.value), w = Number(tW?.value) || 25;
+          if (Number.isNaN(target) || !nums.length) {
+            tOut.textContent = 'אין מספיק ציונים לחישוב';
+            return;
+          }
+          const need = +(target * (nums.length + 1) - nums.reduce((a, b) => a + b.num, 0)).toFixed(1);
+          let txt = need > 100 ? `רגיל: צריך ${need} (מעל 100)` : need <= 0 ? 'רגיל: כבר מעל היעד!' : `רגיל: לפחות ${need}`;
+          const wNums = nums.filter((g) => g.w > 0);
+          if (wNums.length) {
+            const sumW = wNums.reduce((a, b) => a + b.w, 0);
+            const sumV = wNums.reduce((a, b) => a + b.num * b.w, 0);
+            const needW = +((target * (sumW + w) - sumV) / w).toFixed(1);
+            txt += ` | משוקלל: ${needW > 100 ? `${needW} (מעל 100)` : needW <= 0 ? 'מעל היעד' : `לפחות ${needW}`}`;
+          }
+          tOut.textContent = txt;
+        };
+        tBtn.onclick = run; run();
+      }
+    }
+
+    function openGradeXray(id) {
+      const g = [...state.data.grades, ...state.data.deletedGrades].find((x) => String(x.id) === String(id));
+      if (!g) return;
+      $('modalSubject').textContent = `🕵️ ${g.subject} — ${g.title || ''}`;
+      $('modalMeta').textContent = `ID: ${g.id} • משקל: ${g.weight ?? '—'}% • מורה: ${g.teacher || '—'}`;
+      $('modalBody').innerHTML = `<pre class="code-box">${escapeHtml(JSON.stringify(g.raw || g, null, 2))}</pre>`;
+      $('detailModal').classList.remove('hidden');
+    }
+
+    function renderTimetable() {
+      const changesHtml = state.data.changes.length
+        ? state.data.changes.map((c) => `
+            <div class="lesson-item">
+              <div class="lesson-hour">${escapeHtml(c.hour)}</div>
+              <div class="lesson-main">
+                <div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div>
+                <div class="lesson-meta">📅 ${escapeHtml(c.date)} • ${escapeHtml(c.description)}</div>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין שינויי מערכת מדווחים 🎉</div>`;
+
+      const hasWeekly = state.data.weeklyDays && state.data.weeklyDays.length > 0;
+      const todayDow = new Date().getDay();
+      let scheduleCardHtml = '';
+
+      if (hasWeekly && state.timetableView === 'week') {
+        const dayObj = state.data.weeklyDays[state.selectedDayIdx] || state.data.weeklyDays[0];
+        const dayPills = state.data.weeklyDays.map((d, idx) => `
+          <button class="day-pill ${state.selectedDayIdx === idx ? 'active' : ''} ${state.weekIndex === 0 && idx === todayDow ? 'is-today' : ''}" onclick="state.selectedDayIdx=${idx};renderActiveTab();">
+            <div>${escapeHtml(d.dayLabel)}</div>
+            <div style="font-size:0.66rem;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
+          </button>
+        `).join('');
+
+        const dayLessons = dayObj?.lessons?.length
+          ? dayObj.lessons.map((l) => `
+              <div class="lesson-item">
+                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                  ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+                </div>
+              </div>
+            `).join('')
+          : `<div class="empty-state">אין שיעורים ביום זה 🎉</div>`;
+
+        scheduleCardHtml = `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗓️ מערכת שבועית (${state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`})</div>
+              <div class="filter-row">
+                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ שבוע קודם</button>
+                ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
+                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">שבוע הבא ▶</button>
+              </div>
+            </div>
+            <div class="day-pills">${dayPills}</div>
+            <div class="list-stack">${dayLessons}</div>
+          </div>
+        `;
+      } else {
+        const lessonsHtml = state.data.lessons.length
+          ? state.data.lessons.map((l) => `
+              <div class="lesson-item">
+                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')
+          : `<div class="empty-state">אין שיעורים להיום</div>`;
+        scheduleCardHtml = `<div class="card"><div class="card-header"><div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div></div><div class="list-stack">${lessonsHtml}</div></div>`;
+      }
+
+      return `
+        ${scheduleCardHtml}
+        <div class="card"><div class="card-header"><div class="card-title">⚡ שינויים והודעות מערכת</div></div><div class="list-stack">${changesHtml}</div></div>
+      `;
+    }
+
+    function renderHomework() {
+      const tomorrowSubjects = getTomorrowSubjects();
+      const todayStamp = new Date().toISOString().slice(0, 10);
+      const bagState = state.packedBag._date === todayStamp ? state.packedBag : {};
+
+      const bagCardHtml = tomorrowSubjects.length
+        ? `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎒 הכנת תיק למחר</div>
+              <span class="tag tag-green">${tomorrowSubjects.filter((s) => bagState[s]).length} / ${tomorrowSubjects.length} בתיק</span>
+            </div>
+            <div class="filter-row">
+              ${tomorrowSubjects.map((s) => `
+                <button class="bag-chip ${bagState[s] ? 'packed' : ''}" onclick="toggleBagItem('${encodeURIComponent(s)}')">
+                  <span>${bagState[s] ? '✅' : '📘'}</span>
+                  <span>${escapeHtml(s)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      const all = allHomeworkItems();
+      const items = all.map((h, i) => ({ ...h, _idx: i, _done: isHwDone(h, i), _key: hwKey(h, i) }));
+      const filtered = items.filter((h) => state.hwFilter === 'open' ? !h._done : state.hwFilter === 'done' ? h._done : true);
+      const listHtml = filtered.length
+        ? filtered.map((h) => `
+            <div class="hw-item ${h._done ? 'done' : ''}">
+              <input type="checkbox" class="hw-check" ${h._done ? 'checked' : ''} onchange="state.localDoneHw[decodeURIComponent('${encodeURIComponent(h._key)}')]=this.checked;localStorage.setItem('webtop_done_hw',JSON.stringify(state.localDoneHw));updateBadges();renderActiveTab();" />
+              <div class="lesson-main">
+                <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escapeHtml(h.subject)}</strong>${h.dueDate ? `<span class="tag tag-yellow">${escapeHtml(h.dueDate)}</span>` : ''}</div>
+                <div class="hw-desc" style="margin-top:4px;font-size:0.87rem;">${escapeHtml(h.description)}</div>
+                ${h.teacher ? `<div class="lesson-meta">👤 ${escapeHtml(h.teacher)}</div>` : ''}
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין שיעורי בית פתוחים 🎉</div>`;
+
+      return `
+        ${bagCardHtml}
+        <div class="card">
+          <div class="card-header"><div class="card-title">➕ הוסף משימה אישית</div></div>
+          <div class="calc-box" style="margin-bottom:0;border-style:solid;border-color:var(--border);">
+            <input id="newTaskSubj" class="input-field" placeholder="מקצוע" />
+            <input id="newTaskDesc" class="input-field" placeholder="תיאור המשימה" />
+            <button class="btn btn-primary" onclick="addPersonalTask()">הוסף</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 שיעורי בית (${items.length})</div>
+            <div class="filter-row">
+              <button class="filter-btn ${state.hwFilter==='all'?'active':''}" onclick="state.hwFilter='all';renderActiveTab();">הכל</button>
+              <button class="filter-btn ${state.hwFilter==='open'?'active':''}" onclick="state.hwFilter='open';renderActiveTab();">פתוחים</button>
+              <button class="filter-btn ${state.hwFilter==='done'?'active':''}" onclick="state.hwFilter='done';renderActiveTab();">הושלמו</button>
+            </div>
+          </div>
+          <div class="list-stack">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    function addPersonalTask() {
+      const desc = $('newTaskDesc')?.value.trim();
+      if (!desc) return;
+      state.personalTasks.unshift({ subject: $('newTaskSubj')?.value.trim() || 'כללי', description: desc, dueDate: '', teacher: 'אישי', completed: false });
+      localStorage.setItem('webtop_personal_tasks', JSON.stringify(state.personalTasks));
+      updateBadges();
+      renderActiveTab();
+    }
+
+    function renderTests() {
+      const testsHtml = state.data.tests.length
+        ? state.data.tests.map((t) => {
+            const d = daysUntil(t.date);
+            return `
+              <div class="lesson-item">
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(t.subject)}</div>
+                  <div class="lesson-meta">${escapeHtml(t.description || t.date)}${t.room ? ` • 🚪 ${escapeHtml(t.room)}` : ''}</div>
+                </div>
+                <span class="tag ${d!==null&&d<=3&&d>=0?'tag-red':'tag-blue'}">${d===null?escapeHtml(t.date):d===0?'היום!':d>0?`בעוד ${d} ימים`:'עבר'}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div class="empty-state">אין מבחנים מתוכננים כרגע</div>`;
+      const evHtml = state.data.events.length
+        ? state.data.events.map((e) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(e.title)}</div><div class="lesson-meta">${escapeHtml(e.description)}</div></div><span class="tag tag-blue">${escapeHtml(e.date)}</span></div>`).join('')
+        : `<div class="empty-state">אין אירועים</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">📅 מבחנים קרובים</div></div><div class="list-stack">${testsHtml}</div></div><div class="card"><div class="card-header"><div class="card-title">✨ אירועים</div></div><div class="list-stack">${evHtml}</div></div>`;
+    }
+
+    function renderMessages() {
+      const q = state.msgSearch.trim().toLowerCase();
+      const filtered = state.data.messages.filter((m) => {
+        if (state.msgFilter === 'unread' && m.read !== false) return false;
+        if (!q) return true;
+        return (m.subject || '').toLowerCase().includes(q) || (m.sender || '').toLowerCase().includes(q) || (m.preview || '').toLowerCase().includes(q);
+      });
+
+      const listHtml = filtered.length
+        ? filtered.map((m) => `
+            <div class="msg-item ${m.read===false?'unread':''}" onclick="openMsg('${encodeURIComponent(m.id)}')">
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <strong>${escapeHtml(m.subject)}</strong>
+                <span style="font-size:0.76rem;color:var(--text-muted);flex-shrink:0;">${escapeHtml(m.date)}</span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--primary);margin-top:2px;">${escapeHtml(m.sender)}</div>
+              ${m.preview ? `<div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(m.preview)}</div>` : ''}
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין הודעות תואמות</div>`;
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✉️ הודעות (${filtered.length})</div>
+            <div class="filter-row">
+              <button class="filter-btn ${state.msgFilter==='all'?'active':''}" onclick="state.msgFilter='all';renderActiveTab();">הכל</button>
+              <button class="filter-btn ${state.msgFilter==='unread'?'active':''}" onclick="state.msgFilter='unread';renderActiveTab();">לא נקראו</button>
+              <input class="input-field" style="max-width:185px;padding:6px 10px;" placeholder="חיפוש..." value="${escapeHtml(state.msgSearch)}" oninput="state.msgSearch=this.value;renderActiveTab();" />
+            </div>
+          </div>
+          <div class="list-stack">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    function openMsg(encId) {
+      const id = decodeURIComponent(encId);
+      const m = state.data.messages.find((x) => String(x.id) === String(id));
+      if (!m) return;
+      m.read = true;
+      updateBadges();
+      $('modalSubject').textContent = m.subject;
+      $('modalMeta').textContent = `${m.sender} • ${m.date}`;
+      $('modalBody').innerHTML = `<div style="white-space:pre-wrap;line-height:1.7;">${escapeHtml(m.preview || 'אין תוכן נוסף')}</div>`;
+      $('detailModal').classList.remove('hidden');
+      renderActiveTab();
+    }
+
+    function renderBehavior() {
+      const listHtml = state.data.behavior.length
+        ? state.data.behavior.map((b) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(b.type)}</div><div class="lesson-meta">${escapeHtml(b.subject)} • ${escapeHtml(b.date)} ${escapeHtml(b.comment)}</div></div></div>`).join('')
+        : `<div class="empty-state">אין אירועי התנהגות 🎉</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">📌 התנהגות ומשמעת</div></div><div class="list-stack">${listHtml}</div></div>`;
+    }
+
+    function renderXray() {
+      const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
+      const delHtml = state.data.deletedGrades.length
+        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill sensitive grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
+        : `<div class="empty-state">אין ציונים מסומנים כ-isDeleted כרגע</div>`;
+      return `
+        ${renderDiffBanner()}
+        <div class="card">
+          <div class="card-header"><div class="card-title">🪪 פרופיל נוכחי (נשמר מקומית בדפדפן)</div></div>
+          <pre class="code-box sensitive">${escapeHtml(JSON.stringify(state.config, null, 2))}</pre>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">🗑️ ציונים מחוקים ב-API</div></div><div class="list-stack">${delHtml}</div></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧬 JSON גולמי</div>
+            <div class="filter-row">
+              ${['grades', 'schedule', 'weekly', 'homework', 'inbox', 'changes', 'discipline', 'init'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
+            </div>
+          </div>
+          <pre class="code-box">${escapeHtml(JSON.stringify(rawData, null, 2))}</pre>
+        </div>
+      `;
+    }
+
+    function renderActiveTab() {
+      const c = $('tabContent');
+      switch (state.activeTab) {
+        case 'dashboard': c.innerHTML = renderDashboard(); break;
+        case 'grades': c.innerHTML = renderGrades(); bindCalculators(); break;
+        case 'timetable': c.innerHTML = renderTimetable(); break;
+        case 'homework': c.innerHTML = renderHomework(); break;
+        case 'tests': c.innerHTML = renderTests(); break;
+        case 'messages': c.innerHTML = renderMessages(); break;
+        case 'behavior': c.innerHTML = renderBehavior(); break;
+        case 'xray': c.innerHTML = renderXray(); break;
+      }
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('webtop_theme', next);
+    }
+
+    function togglePrivacy() {
+      const on = document.body.classList.toggle('privacy-mode');
+      $('topPrivacyBtn').classList.toggle('active-toggle', on);
+      $('privacyBtn').classList.toggle('active-toggle', on);
+    }
+
+    function openSettings() {
+      $('setApiBase').value = state.config.apiBase || DEFAULT_API_BASE;
+      $('setStudentID').value = state.config.studentID || '';
+      $('setInstitutionCode').value = state.config.institutionCode || '';
+      $('setPeriodID').value = state.config.periodID || '';
+      $('setStudyYear').value = state.config.studyYear || defaultStudyYear;
+      $('setClassCode').value = state.config.classCode || '';
+      $('setClassNumber').value = state.config.classNumber || '';
+      $('settingsModal').classList.remove('hidden');
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    $('refreshBtn').onclick = () => loadAllData();
+    $('topRefreshBtn').onclick = () => loadAllData();
+    $('appThemeBtn').onclick = toggleTheme;
+    $('topThemeBtn').onclick = toggleTheme;
+    $('privacyBtn').onclick = togglePrivacy;
+    $('topPrivacyBtn').onclick = togglePrivacy;
+    $('settingsBtn').onclick = openSettings;
+    $('topSettingsBtn').onclick = openSettings;
+    $('reloginBtn').onclick = openWebtopLogin;
+    $('topReloginBtn').onclick = openWebtopLogin;
+
+    $('closeModalBtn').onclick = () => $('detailModal').classList.add('hidden');
+    $('detailModal').onclick = (e) => { if (e.target === $('detailModal')) $('detailModal').classList.add('hidden'); };
+    $('closeSettingsBtn').onclick = () => $('settingsModal').classList.add('hidden');
+    $('settingsModal').onclick = (e) => { if (e.target === $('settingsModal')) $('settingsModal').classList.add('hidden'); };
+
+    $('saveSettingsBtn').onclick = () => {
+      persistConfig({
+        apiBase: $('setApiBase').value.trim() || DEFAULT_API_BASE,
+        studentID: $('setStudentID').value.trim(),
+        institutionCode: Number($('setInstitutionCode').value) || 0,
+        periodID: Number($('setPeriodID').value) || 0,
+        studyYear: Number($('setStudyYear').value) || defaultStudyYear,
+        classCode: Number($('setClassCode').value) || state.config.classCode,
+        classNumber: Number($('setClassNumber').value) || state.config.classNumber
+      });
+      $('settingsModal').classList.add('hidden');
+      loadAllData();
+    };
+
+    const savedTheme = localStorage.getItem('webtop_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    $('pageSubtitle').textContent = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+
+    setInterval(() => {
+      if (state.activeTab === 'dashboard' && state.data.lessons.length) renderActiveTab();
+    }, 30000);
+
+    loadAllData();
   </script>
 </body>
 </html>
