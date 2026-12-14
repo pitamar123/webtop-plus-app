@@ -1,9 +1,12 @@
-name: Build Webtop+ Android APK
+name: Build Webtop+ APK & Publish Site
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -29,8 +32,35 @@ jobs:
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk WebtopPlus.apk
 
-      - name: Upload WebtopPlus APK
+      - name: Upload WebtopPlus APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: WebtopPlus-APK
           path: WebtopPlus.apk
+
+      - name: Publish Website Branch with Latest APK
+        run: |
+          mkdir -p _publish
+          if [ -d site ]; then
+            cp -r site/* _publish/
+          fi
+          cp WebtopPlus.apk _publish/WebtopPlus.apk
+
+          BUILD_DATE=$(TZ='Asia/Jerusalem' date '+%d/%m/%Y')
+          APK_SIZE=$(du -h WebtopPlus.apk | cut -f1)
+          printf '{"updated":"%s","size":"%s"}\n' "$BUILD_DATE" "$APK_SIZE" > _publish/version.json
+
+          cat << 'EOF' > _publish/_headers
+          /WebtopPlus.apk
+            Content-Type: application/vnd.android.package-archive
+            Content-Disposition: attachment; filename="WebtopPlus.apk"
+          EOF
+
+          cd _publish
+          git init
+          git checkout -b website
+          git config user.name "WebtopPlus Bot"
+          git config user.email "bot@webtopplus.local"
+          git add .
+          git commit -m "Deploy Webtop+ download site and APK"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" website
