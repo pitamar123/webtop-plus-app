@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Webtop+</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --bg-card: #161f32;
+      --bg-hover: #1e2942;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #4f6ef7;
+      --primary-hover: #3d5af1;
+      --primary-soft: rgba(79, 110, 247, 0.16);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f0f4ff;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4361ee;
+      --primary-hover: #3451d1;
+      --primary-soft: rgba(67, 97, 238, 0.12);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    .app-layout { display: grid; grid-template-columns: 255px 1fr; min-height: 100vh; }
+
+    .sidebar {
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f6ef7, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .nav-btn-left { display: flex; align-items: center; gap: 10px; }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .nav-btn.xray-btn.active { background: var(--purple-soft); color: var(--purple); }
+
+    .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-badge-purple { background: var(--purple); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .main-area { padding: 20px 26px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h1 { font-size: 1.5rem; font-weight: 800; }
+    .topbar-sub { color: var(--text-muted); font-size: 0.86rem; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-live { background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-warn { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: 0.6; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #9333ea, #6366f1); color: #fff; }
+    .btn-ghost { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); padding: 8px 11px; font-size: 0.82rem; }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--primary); }
+
+    .alert-box {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    [data-theme="light"] .alert-box { color: #b91c1c; }
+
+    .diff-banner {
+      background: var(--purple-soft);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+    .stat-value { font-size: 1.65rem; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      background: var(--primary-soft);
+      flex-shrink: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.04rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .list-stack { display: flex; flex-direction: column; gap: 9px; }
+
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .clickable { cursor: pointer; }
+
+    .lesson-hour {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-main { flex: 1; min-width: 0; }
+    .lesson-subject { font-weight: 700; font-size: 0.95rem; }
+    .lesson-meta { color: var(--text-muted); font-size: 0.81rem; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .tag-blue { background: var(--primary-soft); color: var(--primary); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-green { background: var(--success-soft); color: var(--success); }
+    .tag-yellow { background: var(--warning-soft); color: var(--warning); }
+    .tag-red { background: var(--danger-soft); color: var(--danger); }
+
+    .grade-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .grade-high { background: var(--success-soft); color: var(--success); }
+    .grade-mid { background: var(--warning-soft); color: var(--warning); }
+    .grade-low { background: var(--danger-soft); color: var(--danger); }
+
+    .calc-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      align-items: end;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+
+    .calc-box-purple { border-color: var(--purple); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+    th { color: var(--text-muted); font-weight: 700; font-size: 0.78rem; }
+
+    .hw-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .hw-item.done { opacity: 0.58; }
+    .hw-item.done .hw-desc { text-decoration: line-through; }
+    .hw-check { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--success); }
+
+    .filter-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .msg-item {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .msg-item.unread { border-right: 4px solid var(--primary); }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: #070a12;
+      color: #a5f3fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      max-height: 380px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-label { font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--text-muted); }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 860px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main-area { padding: 14px 12px 86px; }
+      .mobile-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-top: 1px solid var(--border);
+        padding: 7px 4px;
+        justify-content: space-around;
+        z-index: 500;
+      }
+      .mobile-nav-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.67rem;
+        font-weight: 700;
+        padding: 4px;
+      }
+      .mobile-nav-btn.active { color: var(--primary); }
+    }
+  </style>
+</head>
+<body>
+  <section class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">W+</div>
+        <div style="min-width:0;">
+          <div style="font-weight:800;font-size:1.1rem;">Webtop+</div>
+          <div id="sidebarSub" style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">אפליקציה ישירה</div>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-tab="dashboard"><span class="nav-btn-left">🏠 סקירה יומית</span></button></li>
+        <li><button class="nav-btn" data-tab="grades"><span class="nav-btn-left">📊 ציונים ומחשבונים</span><span class="nav-badge" id="badgeGrades">0</span></button></li>
+        <li><button class="nav-btn" data-tab="homework"><span class="nav-btn-left">📝 שיעורי בית</span><span class="nav-badge" id="badgeHw">0</span></button></li>
+        <li><button class="nav-btn" data-tab="timetable"><span class="nav-btn-left">🗓️ מערכת ושינויים</span><span class="nav-badge" id="badgeLessons">0</span></button></li>
+        <li><button class="nav-btn" data-tab="tests"><span class="nav-btn-left">📅 מבחנים ואירועים</span><span class="nav-badge" id="badgeTests">0</span></button></li>
+        <li><button class="nav-btn" data-tab="messages"><span class="nav-btn-left">✉️ הודעות</span><span class="nav-badge" id="badgeMsgs">0</span></button></li>
+        <li><button class="nav-btn" data-tab="behavior"><span class="nav-btn-left">📌 התנהגות</span></button></li>
+        <li><button class="nav-btn xray-btn" data-tab="xray"><span class="nav-btn-left">🕵️ רנטגן API</span><span class="nav-badge nav-badge-purple" id="badgeXray">0</span></button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost" id="refreshBtn">🔄 רענן נתונים</button>
+        <button class="btn btn-ghost" id="appThemeBtn">☀️ בהיר / כהה</button>
+        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 התחבר מחדש</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">סקירה יומית</h1>
+          <div id="pageSubtitle" class="topbar-sub"></div>
+        </div>
+        <div class="topbar-actions">
+          <span id="statusPill" class="status-pill pill-live">⏳ טוען...</span>
+          <button class="btn btn-ghost" id="topThemeBtn" title="מצב בהיר/כהה">☀️</button>
+          <button class="btn btn-ghost" id="topReloginBtn" title="התחבר מחדש">🔑</button>
+          <button class="btn btn-ghost" id="topRefreshBtn">🔄</button>
+        </div>
+      </header>
+
+      <div id="tabContent"></div>
+    </main>
+
+    <nav class="mobile-bar">
+      <button class="mobile-nav-btn active" data-tab="dashboard"><span>🏠</span><span>היום</span></button>
+      <button class="mobile-nav-btn" data-tab="grades"><span>📊</span><span>ציונים</span></button>
+      <button class="mobile-nav-btn" data-tab="homework"><span>📝</span><span>ש״ב</span></button>
+      <button class="mobile-nav-btn" data-tab="timetable"><span>🗓️</span><span>מערכת</span></button>
+      <button class="mobile-nav-btn" data-tab="messages"><span>✉️</span><span>הודעות</span></button>
+      <button class="mobile-nav-btn" data-tab="xray"><span>🕵️</span><span>רנטגן</span></button>
+    </nav>
+  </section>
+
+  <!-- MODAL -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 id="modalSubject" style="font-size:1.12rem;"></h2>
+          <div id="modalMeta" class="topbar-sub"></div>
+        </div>
+        <button class="btn btn-ghost" id="closeModalBtn">✕ סגור</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const pendingNativeCalls = new Map();
+    let callCounter = 0;
+
+    window.__resolveNativeApi = function(callbackId, jsonText) {
+      const entry = pendingNativeCalls.get(callbackId);
+      if (!entry) return;
+      pendingNativeCalls.delete(callbackId);
+      try {
+        entry.resolve(JSON.parse(jsonText));
+      } catch (e) {
+        entry.reject(e);
+      }
+    };
+
+    window.__onNativeResume = function() {
+      syncNativeConfig();
+      loadAllData();
+    };
+
+    function nativePost(endpoint, payload = {}) {
+      return new Promise((resolve, reject) => {
+        if (!window.WebtopApp) {
+          reject(new Error('Native bridge unavailable'));
+          return;
+        }
+        const id = 'cb_' + (++callCounter);
+        pendingNativeCalls.set(id, { resolve, reject });
+        window.WebtopApp.apiPost(id, endpoint, JSON.stringify(payload));
+      });
+    }
+
+    async function webtopPost(endpoint, body = {}) {
+      const res = await nativePost(endpoint, body);
+      if (!res || res.error) {
+        const err = new Error(res?.error || 'שגיאת תקשורת מול וובטופ');
+        err.status = res?.status || 0;
+        throw err;
+      }
+      let json = null;
+      try {
+        json = JSON.parse(res.text || '{}');
+      } catch {
+        const err = new Error(`תשובה לא צפויה מוובטופ (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      if (res.status === 401 || res.status === 403) {
+        const err = new Error('פג תוקף החיבור — יש להתחבר מחדש');
+        err.status = res.status;
+        throw err;
+      }
+      return json;
+    }
+
+    const state = {
+      config: {
+        studentID: '',
+        studentName: '',
+        schoolName: '',
+        classCode: 9,
+        classNumber: 1,
+        institutionCode: 0,
+        studyYear: new Date().getMonth() >= 7 ? new Date().getFullYear() + 1 : new Date().getFullYear(),
+        studyYearName: '',
+        periodID: 2512,
+        periodName: ''
+      },
+      activeTab: 'dashboard',
+      hwFilter: 'all',
+      gradeSubjectFilter: 'all',
+      gradeSearch: '',
+      msgSearch: '',
+      xrayRawKey: 'grades',
+      probeEndpoint: '/Menu/GetMenuCounters',
+      probePayload: '{}',
+      probeResult: null,
+      gradeDiffs: [],
+      personalTasks: JSON.parse(localStorage.getItem('webtop_personal_tasks') || '[]'),
+      localDoneHw: JSON.parse(localStorage.getItem('webtop_done_hw') || '{}'),
+      data: {
+        scheduleDate: '',
+        lessons: [],
+        events: [],
+        homework: [],
+        grades: [],
+        deletedGrades: [],
+        tests: [],
+        messages: [],
+        changes: [],
+        behavior: [],
+        counters: {},
+        hiddenMeta: { menuItems: [], counters: {} },
+        rawSnapshots: {}
+      }
+    };
+
+    function syncNativeConfig() {
+      try {
+        if (window.WebtopApp) {
+          const nativeCfg = JSON.parse(window.WebtopApp.getConfig() || '{}');
+          state.config = { ...state.config, ...nativeCfg };
+          if (state.config.studentName) {
+            $('sidebarSub').textContent = state.config.studentName;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function persistConfig(partial) {
+      state.config = { ...state.config, ...partial };
+      try {
+        if (window.WebtopApp) window.WebtopApp.saveConfig(JSON.stringify(state.config));
+      } catch (_) {}
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDateIL(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function extractTimes(hourName) {
+      if (!hourName) return { startTime: '', endTime: '' };
+      const m = String(hourName).match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      return m ? { startTime: m[1], endTime: m[2] } : { startTime: '', endTime: '' };
+    }
+
+    function extractTeacher(obj) {
+      if (!obj || typeof obj !== 'object') return '';
+      if (obj.teacherName) return String(obj.teacherName);
+      if (obj.teachersName) return String(obj.teachersName);
+      if (obj.teacherPrivateName || obj.teacherLastName) return [obj.teacherPrivateName, obj.teacherLastName].filter(Boolean).join(' ');
+      if (obj.teacherFirstName || obj.teacherLastName) return [obj.teacherFirstName, obj.teacherLastName].filter(Boolean).join(' ');
+      if (typeof obj.teacher === 'string') return obj.teacher;
+      if (Array.isArray(obj.teachers)) {
+        return obj.teachers.map((t) => typeof t === 'string' ? t : t.teacherName || t.name || [t.firstName, t.lastName].filter(Boolean).join(' ')).filter(Boolean).join(', ');
+      }
+      return '';
+    }
+
+    function deepExtractProfile(obj, depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 4) return {};
+      const out = {};
+      const sid = obj.studentID || obj.studentId || obj.userId || obj.id;
+      if (typeof sid === 'string' && sid.length > 20) out.studentID = sid;
+      if (obj.classCode) out.classCode = Number(obj.classCode);
+      if (obj.ClassCode) out.classCode = Number(obj.ClassCode);
+      if (obj.classNumber) out.classNumber = Number(obj.classNumber);
+      if (obj.ClassNumber) out.classNumber = Number(obj.ClassNumber);
+      if (obj.institutionCode) out.institutionCode = Number(obj.institutionCode);
+      if (obj.firstInstitutionCode && !out.institutionCode) out.institutionCode = Number(obj.firstInstitutionCode);
+      if (obj.studyYear) out.studyYear = Number(obj.studyYear);
+      if (obj.periodID) out.periodID = Number(obj.periodID);
+      if (obj.period_id && !out.periodID) out.periodID = Number(obj.period_id);
+      if (obj.fullName) out.studentName = String(obj.fullName);
+      if (obj.schoolName) out.schoolName = String(obj.schoolName);
+
+      if (obj.data && typeof obj.data === 'object') {
+        const sub = Array.isArray(obj.data) ? (obj.data[0] || {}) : obj.data;
+        Object.assign(out, deepExtractProfile(sub, depth + 1));
+      }
+      if (Array.isArray(obj.childrens) && obj.childrens[0]) Object.assign(out, deepExtractProfile(obj.childrens[0], depth + 1));
+      if (Array.isArray(obj.students) && obj.students[0]) Object.assign(out, deepExtractProfile(obj.students[0], depth + 1));
+      return out;
+    }
+
+    function parseGrades(raw) {
+      const arr = Array.isArray(raw?.data) ? raw.data : [];
+      const all = arr.map((g) => ({
+        id: g.evaluationID,
+        periodId: g.period_id ?? null,
+        subject: g.subject || 'ללא מקצוע',
+        title: g.title || '',
+        grade: g.grade ?? g.gradeTranslation ?? g.assessment ?? '—',
+        date: formatDateIL(g.date),
+        rawDate: g.date || '',
+        type: g.type || '',
+        typeCode: g.typeCode ?? null,
+        teacher: [g.teacherFirstName, g.teacherLastName].filter(Boolean).join(' '),
+        weight: g.weight ?? null,
+        isDeleted: Boolean(g.isDeleted),
+        remark: g.remark || '',
+        componentComment: g.componentComment || '',
+        components: Array.isArray(g.components) ? g.components : [],
+        reExaminationDate: g.reExaminationDate ? formatDateIL(g.reExaminationDate) : '',
+        reExaminationNote: g.reExaminationNote || '',
+        reExaminationRequestLastDate: g.reExaminationRequestLastDate ? formatDateIL(g.reExaminationRequestLastDate) : '',
+        tomaxTask: Boolean(g.tomaxTask),
+        raw: g
+      })).sort((a, b) => (b.rawDate || '').localeCompare(a.rawDate || ''));
+
+      return {
+        grades: all.filter((g) => !g.isDeleted),
+        deletedGrades: all.filter((g) => g.isDeleted)
+      };
+    }
+
+    function parseSchedule(raw) {
+      const days = Array.isArray(raw?.data?.scheduale) ? raw.data.scheduale : [];
+      const today = days[0];
+      const hoursData = Array.isArray(today?.hoursData) ? today.hoursData : [];
+      const lessons = [], slotChanges = [], slotEvents = [], slotExams = [];
+
+      for (const slot of hoursData) {
+        const { startTime, endTime } = extractTimes(slot.hourName);
+        if (Array.isArray(slot.changes)) {
+          for (const ch of slot.changes) {
+            slotChanges.push({
+              date: formatDateIL(today?.date) || 'היום',
+              hour: slot.hour,
+              originalSubject: ch.originalSubject || ch.subject || ch.title || '',
+              newSubject: ch.newSubject || '',
+              description: ch.description || ch.definition || ch.remark || ch.text || JSON.stringify(ch)
+            });
+          }
+        }
+        if (Array.isArray(slot.events)) {
+          for (const ev of slot.events) {
+            slotEvents.push({
+              title: ev.title || ev.eventName || ev.subject || 'אירוע',
+              description: ev.description || ev.remark || ev.text || '',
+              date: formatDateIL(ev.date || today?.date)
+            });
+          }
+        }
+        if (Array.isArray(slot.exams)) {
+          for (const ex of slot.exams) {
+            slotExams.push({
+              subject: ex.subject || ex.title || 'מבחן',
+              date: ex.date || today?.date || '',
+              description: ex.title || ex.description || ex.remark || '',
+              room: ex.roomName || ex.room || ''
+            });
+          }
+        }
+        const items = Array.isArray(slot.scheduale) ? slot.scheduale : [];
+        for (const item of items) {
+          const changeNote = Array.isArray(slot.changes) && slot.changes.length
+            ? slot.changes.map((c) => c.description || c.definition || c.title || 'שינוי').join(' • ')
+            : '';
+          lessons.push({
+            hour: slot.hour,
+            subject: item.subject || item.subjectName || 'שיעור',
+            subjectLevel: item.subjectLevel || '',
+            teacher: extractTeacher(item),
+            room: item.roomName || item.room || item.classRoom || (item.roomID ? `חדר ${item.roomID}` : ''),
+            roomID: item.roomID ?? null,
+            studyGroupID: item.studyGroupID ?? null,
+            startTime,
+            endTime,
+            changes: changeNote
+          });
+        }
+      }
+      return { date: formatDateIL(today?.date), lessons, slotChanges, slotEvents, slotExams };
+    }
+
+    function parseHomework(raw) {
+      const d = raw?.data;
+      const list = Array.isArray(d) ? d : (Array.isArray(d?.homeWork) ? d.homeWork : (Array.isArray(d?.items) ? d.items : []));
+      return list.map((h) => ({
+        subject: h.subject || h.subjectName || h.lessonName || 'שיעורי בית',
+        description: h.homeWork || h.homework || h.description || h.text || h.title || h.remark || '',
+        dueDate: formatDateIL(h.date || h.dueDate || h.lessonDate) || h.date || '',
+        teacher: extractTeacher(h),
+        completed: false
+      })).filter((h) => h.description);
+    }
+
+    function parseChangesAndMessages(raw) {
+      const d = raw?.data || {};
+      return {
+        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => ({
+          date: formatDateIL(c.date) || c.date || 'היום',
+          hour: c.hour ?? c.lessonNumber ?? '—',
+          originalSubject: c.originalSubject || c.subject || c.subjectName || '',
+          newSubject: c.newSubject || '',
+          description: c.description || c.definition || c.remark || c.text || c.title || ''
+        })),
+        events: (Array.isArray(d.events) ? d.events : []).map((e) => ({
+          title: e.title || e.eventName || e.subject || 'אירוע',
+          description: e.description || e.remark || e.text || '',
+          date: formatDateIL(e.date) || e.date || ''
+        })),
+        exams: (Array.isArray(d.exams) ? d.exams : []).map((ex) => ({
+          subject: ex.subject || ex.subjectName || ex.title || 'מבחן',
+          date: ex.date || '',
+          description: ex.title || ex.description || ex.remark || '',
+          room: ex.roomName || ex.room || ''
+        })),
+        messages: (Array.isArray(d.messages) ? d.messages : []).map((m, idx) => ({
+          id: String(m.id || m.messageId || `dash-${idx}`),
+          subject: m.subject || m.title || 'הודעה מבית הספר',
+          sender: m.sender || m.senderName || m.teacherName || 'מערכת בית הספר',
+          date: formatDateIL(m.date) || m.date || '',
+          read: Boolean(m.isRead ?? m.read ?? false),
+          preview: m.body || m.content || m.text || m.preview || m.description || ''
+        }))
+      };
+    }
+
+    function parseDiscipline(raw) {
+      const d = raw?.data;
+      const list = Array.isArray(d) ? d : (Array.isArray(d?.events) ? d.events : (Array.isArray(d?.items) ? d.items : []));
+      return list.map((item) => ({
+        date: formatDateIL(item.date || item.eventDate) || item.date || '',
+        subject: item.subject || item.subjectName || '',
+        type: item.eventName || item.type || item.title || item.description || 'אירוע',
+        comment: item.remark || item.comment || item.teacherName || ''
+      }));
+    }
+
+    function parseHiddenMeta(initRaw) {
+      const d = initRaw?.data || {};
+      const menuItems = Array.isArray(d.menuItems) ? d.menuItems : [];
+      const hiddenMenus = menuItems.filter((m) => !m.title || m.isVisible === false || m.isMobileEnabled === false);
+      return {
+        lastLoginDate: d.lastLoginDate || null,
+        counters: d.counters || {},
+        totalMenuItems: menuItems.length,
+        hiddenMenusCount: hiddenMenus.length,
+        menuItems: menuItems.map((m) => ({
+          id: m.id,
+          title: m.title,
+          moduleFile: m.moduleFile,
+          isVisible: m.isVisible,
+          isMobileEnabled: m.isMobileEnabled,
+          subItemsCount: Array.isArray(m.subItems) ? m.subItems.length : 0
+        }))
+      };
+    }
+
+    function computeGradeDiffs(currentGrades, periodId) {
+      const key = `webtop_snapshot_${periodId || 'default'}`;
+      const prevRaw = localStorage.getItem(key);
+      const diffs = [];
+      if (prevRaw) {
+        try {
+          const prevList = JSON.parse(prevRaw);
+          const prevMap = new Map(prevList.map((g) => [String(g.id), g]));
+          const currMap = new Map(currentGrades.map((g) => [String(g.id), g]));
+          for (const g of currentGrades) {
+            const old = prevMap.get(String(g.id));
+            if (!old) {
+              diffs.push({ kind: 'new', text: `ציון חדש: ${g.subject} — ${g.title} (${g.grade})` });
+            } else {
+              if (String(old.grade) !== String(g.grade)) diffs.push({ kind: 'edited', text: `ציון שונה בשקט: ${g.subject} — ${g.title} (${old.grade} ← ${g.grade})` });
+              if (String(old.weight ?? '') !== String(g.weight ?? '')) diffs.push({ kind: 'edited', text: `משקל שונה: ${g.subject} — ${g.title} (${old.weight ?? '—'}% ← ${g.weight ?? '—'}%)` });
+              if ((old.remark || '') !== (g.remark || '')) diffs.push({ kind: 'edited', text: `הערה עודכנה ב-${g.subject}: "${g.remark}"` });
+            }
+          }
+          for (const old of prevList) {
+            if (!currMap.has(String(old.id))) diffs.push({ kind: 'removed', text: `ציון נמחק: ${old.subject} — ${old.title} (היה ${old.grade})` });
+          }
+        } catch (_) {}
+      }
+      localStorage.setItem(key, JSON.stringify(currentGrades.map((g) => ({
+        id: g.id, subject: g.subject, title: g.title, grade: g.grade, weight: g.weight, remark: g.remark
+      }))));
+      return diffs;
+    }
+
+    function setStatus(isLive, text) {
+      const p = $('statusPill');
+      p.textContent = text;
+      p.className = `status-pill ${isLive ? 'pill-live' : 'pill-warn'}`;
+    }
+
+    async function autoDiscoverProfileIfMissing() {
+      if (state.config.studentID && state.config.studentID.length > 15 && state.config.institutionCode) return;
+      try {
+        const dashInit = await webtopPost('/dashboard/InitDashboard', {});
+        const found = deepExtractProfile(dashInit);
+        if (Object.keys(found).length) persistConfig(found);
+      } catch (_) {}
+      try {
+        const yr = await webtopPost('/Menu/GetYearRange', {});
+        const foundYr = deepExtractProfile(yr);
+        if (Object.keys(foundYr).length) persistConfig(foundYr);
+      } catch (_) {}
+    }
+
+    async function loadAllData() {
+      syncNativeConfig();
+      setStatus(true, '⏳ טוען...');
+      $('tabContent').innerHTML = `<div class="card empty-state">⏳ מושך נתונים בזמן אמת מוובטופ...</div>`;
+
+      if (window.WebtopApp && !window.WebtopApp.isLoggedIn()) {
+        window.WebtopApp.openLogin(false);
+        return;
+      }
+
+      try {
+        await autoDiscoverProfileIfMissing();
+        const cfg = state.config;
+        if (!cfg.studentID || cfg.studentID.length < 15) {
+          setStatus(false, '🔴 נדרשת התחברות');
+          $('tabContent').innerHTML = `
+            <div class="card">
+              <div class="alert-box">
+                <div><strong>לא זוהה פרופיל תלמיד עדיין.</strong></div>
+                <div>לחץ למטה כדי לפתוח את מסך וובטופ ל-2 שניות — המערכת תזהה אוטומטית את החשבון שלך בלי שתקליד שום מזהה.</div>
+                <button class="btn btn-primary" onclick="window.WebtopApp.openLogin(false)">🔑 פתח את וובטופ לזיהוי אוטומטי</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const safePost = async (ep, body) => {
+          try {
+            return await webtopPost(ep, body);
+          } catch (e) {
+            if (e.status === 401 || e.status === 403) throw e;
+            return null;
+          }
+        };
+
+        const [gradesRaw, scheduleRaw, hwRaw, changesAllRaw, disciplineRaw, initRaw] = await Promise.all([
+          safePost('/PupilCard/GetPupilGrades', {
+            classCode: Number(cfg.classCode),
+            moduleID: 6,
+            periodID: Number(cfg.periodID),
+            periodName: cfg.periodName || '',
+            studentID: cfg.studentID,
+            studentName: cfg.studentName || '',
+            studyYear: Number(cfg.studyYear),
+            studyYearName: cfg.studyYearName || '',
+            viewType: 0,
+            weekIndex: 0
+          }),
+          safePost('/dashboard/ShotefSchedualeDataForToday', {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID
+          }),
+          safePost('/dashboard/GetHomeWork', {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID
+          }),
+          safePost('/dashboard/ChangesAndMessagesDataForToday', {
+            ClassCode: Number(cfg.classCode),
+            institutionCode: Number(cfg.institutionCode),
+            selectedValue: `${cfg.classCode}|${cfg.classNumber}`,
+            studentId: cfg.studentID,
+            todayOnly: false,
+            typeView: 1
+          }),
+          safePost('/dashboard/GetPupilDiciplineEvents', {
+            id: cfg.studentID,
+            studentID: cfg.studentID,
+            studentId: cfg.studentID,
+            ClassCode: Number(cfg.classCode),
+            classCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            periodID: Number(cfg.periodID)
+          }),
+          safePost('/Menu/GetInitData', {})
+        ]);
+
+        if (gradesRaw?.status === false && scheduleRaw?.status === false) {
+          window.WebtopApp.openLogin(false);
+          return;
+        }
+
+        const { grades, deletedGrades } = parseGrades(gradesRaw);
+        const schedule = parseSchedule(scheduleRaw);
+        const homework = parseHomework(hwRaw);
+        const dash = parseChangesAndMessages(changesAllRaw);
+        const behavior = parseDiscipline(disciplineRaw);
+        const hiddenMeta = parseHiddenMeta(initRaw);
+
+        state.data = {
+          scheduleDate: schedule.date,
+          lessons: schedule.lessons,
+          events: [...schedule.slotEvents, ...dash.events],
+          tests: [...schedule.slotExams, ...dash.exams],
+          changes: [...schedule.slotChanges, ...dash.changes],
+          grades,
+          deletedGrades,
+          homework,
+          messages: dash.messages,
+          behavior,
+          counters: hiddenMeta.counters,
+          hiddenMeta,
+          rawSnapshots: { grades: gradesRaw, schedule: scheduleRaw, homework: hwRaw, changes: changesAllRaw, discipline: disciplineRaw, init: initRaw }
+        };
+
+        state.gradeDiffs = computeGradeDiffs(grades, cfg.periodID);
+        setStatus(true, '🟢 מחובר');
+        updateBadges();
+        renderActiveTab();
+      } catch (err) {
+        if (err.status === 401 || err.status === 403) {
+          window.WebtopApp.openLogin(false);
+          return;
+        }
+        setStatus(false, '🔴 שגיאה');
+        $('tabContent').innerHTML = `
+          <div class="card">
+            <div class="alert-box">
+              <div><strong>שגיאה בטעינה:</strong> ${escapeHtml(err.message)}</div>
+              <div class="filter-row">
+                <button class="btn btn-primary" onclick="loadAllData()">🔄 נסה שוב</button>
+                <button class="btn btn-ghost" onclick="window.WebtopApp.openLogin(false)">🔑 התחבר מחדש</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function loadOtherPeriod(periodID, studyYear) {
+      const cfg = state.config;
+      try {
+        const raw = await webtopPost('/PupilCard/GetPupilGrades', {
+          classCode: Number(cfg.classCode),
+          moduleID: 6,
+          periodID: Number(periodID),
+          periodName: '',
+          studentID: cfg.studentID,
+          studentName: cfg.studentName || '',
+          studyYear: Number(studyYear),
+          studyYearName: '',
+          viewType: 0,
+          weekIndex: 0
+        });
+        const parsed = parseGrades(raw);
+        persistConfig({ periodID: Number(periodID), studyYear: Number(studyYear) });
+        state.data.grades = parsed.grades;
+        state.data.deletedGrades = parsed.deletedGrades;
+        state.data.rawSnapshots.grades = raw;
+        state.gradeSubjectFilter = 'all';
+        updateBadges();
+        renderActiveTab();
+      } catch (err) {
+        alert(`שגיאה בטעינת מחצית ${periodID}: ${err.message}`);
+      }
+    }
+
+    function allHomeworkItems() { return [...state.data.homework, ...state.personalTasks]; }
+    function hwKey(h, idx) { return `${h.subject || ''}|${h.description || ''}|${idx}`; }
+    function isHwDone(h, idx) { const k = hwKey(h, idx); return k in state.localDoneHw ? state.localDoneHw[k] : Boolean(h.completed); }
+
+    function numericGrades(grades = state.data.grades) {
+      return grades.map((g) => ({ ...g, num: Number(g.grade), w: Number(g.weight) || 0 }))
+        .filter((g) => !Number.isNaN(g.num) && g.grade !== '' && g.grade !== null && g.grade !== '—');
+    }
+
+    function calcAverage(list) {
+      const nums = numericGrades(list);
+      return nums.length ? +(nums.reduce((a, b) => a + b.num, 0) / nums.length).toFixed(1) : null;
+    }
+
+    function calcWeightedAverage(list) {
+      const nums = numericGrades(list).filter((g) => g.w > 0);
+      const totalW = nums.reduce((a, b) => a + b.w, 0);
+      return totalW ? +(nums.reduce((a, b) => a + b.num * b.w, 0) / totalW).toFixed(1) : null;
+    }
+
+    function calcGradeImpact(item, list) {
+      const n = Number(item.grade);
+      if (Number.isNaN(n)) return null;
+      const nums = numericGrades(list);
+      if (nums.length <= 1) return null;
+      const withAvg = nums.reduce((a, b) => a + b.num, 0) / nums.length;
+      const without = nums.filter((x) => x.id !== item.id);
+      if (!without.length) return null;
+      const withoutAvg = without.reduce((a, b) => a + b.num, 0) / without.length;
+      return +(withAvg - withoutAvg).toFixed(2);
+    }
+
+    function gradeClass(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 'tag-blue';
+      return n >= 85 ? 'grade-high' : n >= 70 ? 'grade-mid' : 'grade-low';
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return null;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      d.setHours(0, 0, 0, 0);
+      return Math.round((d - now) / 86400000);
+    }
+
+    function updateBadges() {
+      const openHw = allHomeworkItems().filter((h, i) => !isHwDone(h, i)).length;
+      const unreadMsgs = state.data.counters?.unreadMessages ?? state.data.messages.filter((m) => m.read === false).length;
+      const xrayCount = state.data.deletedGrades.length + (state.data.hiddenMeta?.hiddenMenusCount || 0) + state.gradeDiffs.length;
+      $('badgeGrades').textContent = state.data.grades.length;
+      $('badgeHw').textContent = openHw;
+      $('badgeLessons').textContent = state.data.lessons.length;
+      $('badgeTests').textContent = state.data.tests.length + state.data.events.length;
+      $('badgeMsgs').textContent = unreadMsgs;
+      $('badgeXray').textContent = xrayCount;
+    }
+
+    const TAB_TITLES = {
+      dashboard: 'סקירה יומית',
+      grades: 'ציונים ומחשבונים',
+      homework: 'שיעורי בית ומשימות',
+      timetable: 'מערכת שעות ושינויים',
+      tests: 'מבחנים ואירועים',
+      messages: 'הודעות',
+      behavior: 'התנהגות ומשמעת',
+      xray: 'רנטגן API ונתונים נסתרים'
+    };
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      $('pageTitle').textContent = TAB_TITLES[tab] || 'Webtop+';
+      document.querySelectorAll('[data-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
+      renderActiveTab();
+    }
+
+    function renderDiffBanner() {
+      if (!state.gradeDiffs.length) return '';
+      return `
+        <div class="diff-banner">
+          <div style="font-weight:800;margin-bottom:6px;color:var(--purple);">🕵️ זוהו שינויים מאז הכניסה האחרונה:</div>
+          <div class="list-stack" style="gap:5px;">
+            ${state.gradeDiffs.map((d) => `
+              <div style="font-size:0.84rem;">
+                <span class="tag ${d.kind === 'removed' ? 'tag-red' : d.kind === 'new' ? 'tag-green' : 'tag-yellow'}" style="margin-left:6px;">
+                  ${d.kind === 'removed' ? 'נמחק' : d.kind === 'new' ? 'חדש' : 'שונה'}
+                </span>
+                ${escapeHtml(d.text)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const avg = calcAverage(state.data.grades);
+      const wAvg = calcWeightedAverage(state.data.grades);
+      const openHw = allHomeworkItems().filter((h, i) => !isHwDone(h, i)).length;
+      const unread = state.data.counters?.unreadMessages ?? state.data.messages.filter((m) => m.read === false).length;
+
+      const lessonsHtml = state.data.lessons.length
+        ? state.data.lessons.map((l) => `
+            <div class="lesson-item">
+              <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+              <div class="lesson-main">
+                <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                <div class="lesson-meta">
+                  ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                  ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                  ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                </div>
+                ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין שיעורים להיום 🎉</div>`;
+
+      const latestGradesHtml = state.data.grades.slice(0, 6).map((g) => {
+        const imp = calcGradeImpact(g, state.data.grades);
+        return `
+          <div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})">
+            <div class="lesson-main">
+              <div class="lesson-subject">${escapeHtml(g.subject)} ${g.title ? `— ${escapeHtml(g.title)}` : ''}</div>
+              <div class="lesson-meta">
+                ${g.date ? `<span>📅 ${escapeHtml(g.date)}</span>` : ''}
+                ${imp !== null ? `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
+              </div>
+            </div>
+            <span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
+          </div>
+        `;
+      }).join('') || `<div class="empty-state">אין ציונים להצגה</div>`;
+
+      return `
+        ${renderDiffBanner()}
+        <div class="stats-grid">
+          <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
+          <div class="stat-card"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div></div><div class="stat-icon">📚</div></div>
+          <div class="stat-card"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
+          <div class="stat-card"><div><div class="stat-label">הודעות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">שינויים</button></div><div class="list-stack">${lessonsHtml}</div></div>
+          <div class="card"><div class="card-header"><div class="card-title">✨ ציונים אחרונים</div><button class="btn btn-ghost" onclick="setTab('grades')">הכל (${state.data.grades.length})</button></div><div class="list-stack">${latestGradesHtml}</div></div>
+        </div>
+      `;
+    }
+
+    function renderGrades() {
+      const subjects = [...new Set(state.data.grades.map((g) => g.subject).filter(Boolean))];
+      const q = state.gradeSearch.trim().toLowerCase();
+      const filtered = state.data.grades.filter((g) =>
+        (state.gradeSubjectFilter === 'all' || g.subject === state.gradeSubjectFilter) &&
+        (!q || (g.subject || '').toLowerCase().includes(q) || (g.title || '').toLowerCase().includes(q) || (g.teacher || '').toLowerCase().includes(q))
+      );
+      const curPeriod = Number(state.config.periodID || 2512);
+      const curYear = Number(state.config.studyYear || 2027);
+
+      const rows = filtered.length
+        ? filtered.map((g) => {
+            const imp = calcGradeImpact(g, filtered);
+            return `
+              <tr class="clickable" onclick="openGradeXray(${Number(g.id)})">
+                <td><strong>${escapeHtml(g.subject)}</strong></td>
+                <td>${escapeHtml(g.title || '—')}${g.remark ? `<div style="font-size:0.75rem;color:var(--warning);">💬 ${escapeHtml(g.remark)}</div>` : ''}</td>
+                <td><span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
+                <td>${imp === null ? '—' : `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
+                <td>${escapeHtml(g.date || '—')}</td>
+                <td>${g.weight ? escapeHtml(g.weight) + '%' : '—'}</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="6" class="empty-state">אין ציונים</td></tr>`;
+
+      return `
+        ${renderDiffBanner()}
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🕰️ מחצית ושנה</div>
+            <div class="filter-row">
+              <button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod - 1}, ${curYear})">◀ ${curPeriod - 1}</button>
+              <span class="tag tag-purple">${curPeriod} | ${curYear}</span>
+              <button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod + 1}, ${curYear})">${curPeriod + 1} ▶</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="calc-box" style="margin-bottom:0;">
+              <div><label class="form-label">🧮 אם אקבל:</label><input id="simGradeInput" class="input-field" type="number" min="0" max="100" value="95" /></div>
+              <div><label class="form-label">משקל %</label><input id="simWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
+              <div><button class="btn btn-primary" id="calcSimBtn" type="button">חשב</button></div>
+              <div id="simResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.85rem;color:var(--success);"></div>
+            </div>
+            <div class="calc-box calc-box-purple" style="margin-bottom:0;">
+              <div><label class="form-label">🎯 ממוצע יעד:</label><input id="targetAvgInput" class="input-field" type="number" min="1" max="100" step="0.5" value="90" /></div>
+              <div><label class="form-label">משקל %</label><input id="targetWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
+              <div><button class="btn btn-purple" id="calcTargetBtn" type="button">מה צריך?</button></div>
+              <div id="targetResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.85rem;color:var(--purple);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 ציונים (${filtered.length})</div>
+            <input id="gradeSearchInput" class="input-field" style="max-width:200px;padding:7px 10px;" placeholder="חיפוש..." value="${escapeHtml(state.gradeSearch)}" oninput="state.gradeSearch=this.value;renderActiveTab();" />
+          </div>
+          <div class="filter-row" style="margin-bottom:12px;">
+            <button class="filter-btn ${state.gradeSubjectFilter === 'all' ? 'active' : ''}" onclick="state.gradeSubjectFilter='all';renderActiveTab();">הכל</button>
+            ${subjects.map((s) => `<button class="filter-btn ${state.gradeSubjectFilter === s ? 'active' : ''}" onclick="state.gradeSubjectFilter=decodeURIComponent('${encodeURIComponent(s)}');renderActiveTab();">${escapeHtml(s)}</button>`).join('')}
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>מקצוע</th><th>כותרת</th><th>ציון</th><th>השפעה</th><th>תאריך</th><th>משקל</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </div>
+      `;
+    }
+
+    function bindCalculators() {
+      const filtered = state.gradeSubjectFilter === 'all' ? state.data.grades : state.data.grades.filter((g) => g.subject === state.gradeSubjectFilter);
+      const nums = numericGrades(filtered);
+      const simBtn = $('calcSimBtn'), simIn = $('simGradeInput'), simW = $('simWeightInput'), simOut = $('simResultBox');
+      if (simBtn && simIn && simOut) {
+        const run = () => {
+          const v = Number(simIn.value), w = Number(simW?.value) || 25;
+          if (Number.isNaN(v)) return;
+          const oldA = calcAverage(filtered) ?? 0;
+          const newA = +((nums.reduce((a, b) => a + b.num, 0) + v) / (nums.length + 1)).toFixed(1);
+          const diff = +(newA - oldA).toFixed(1);
+          simOut.textContent = `ממוצע חדש: ${newA} (${diff >= 0 ? '+' : ''}${diff})`;
+        };
+        simBtn.onclick = run; run();
+      }
+      const tBtn = $('calcTargetBtn'), tIn = $('targetAvgInput'), tW = $('targetWeightInput'), tOut = $('targetResultBox');
+      if (tBtn && tIn && tOut) {
+        const run = () => {
+          const target = Number(tIn.value), w = Number(tW?.value) || 25;
+          if (Number.isNaN(target) || !nums.length) return;
+          const need = +(target * (nums.length + 1) - nums.reduce((a, b) => a + b.num, 0)).toFixed(1);
+          tOut.textContent = need > 100 ? `צריך ${need} (מעל 100)` : need <= 0 ? 'כבר מעל היעד!' : `צריך לפחות ${need} במבחן הבא`;
+        };
+        tBtn.onclick = run; run();
+      }
+    }
+
+    function openGradeXray(id) {
+      const g = [...state.data.grades, ...state.data.deletedGrades].find((x) => String(x.id) === String(id));
+      if (!g) return;
+      $('modalSubject').textContent = `🕵️ ${g.subject} — ${g.title || ''}`;
+      $('modalMeta').textContent = `ID: ${g.id} • משקל: ${g.weight ?? '—'}% • מורה: ${g.teacher || '—'}`;
+      $('modalBody').innerHTML = `<pre class="code-box">${escapeHtml(JSON.stringify(g.raw || g, null, 2))}</pre>`;
+      $('detailModal').classList.remove('hidden');
+    }
+
+    function renderHomework() {
+      const all = allHomeworkItems();
+      const items = all.map((h, i) => ({ ...h, _idx: i, _done: isHwDone(h, i), _key: hwKey(h, i) }));
+      const filtered = items.filter((h) => state.hwFilter === 'open' ? !h._done : state.hwFilter === 'done' ? h._done : true);
+      const listHtml = filtered.length
+        ? filtered.map((h) => `
+            <div class="hw-item ${h._done ? 'done' : ''}">
+              <input type="checkbox" class="hw-check" ${h._done ? 'checked' : ''} onchange="state.localDoneHw[decodeURIComponent('${encodeURIComponent(h._key)}')]=this.checked;localStorage.setItem('webtop_done_hw',JSON.stringify(state.localDoneHw));updateBadges();renderActiveTab();" />
+              <div class="lesson-main">
+                <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escapeHtml(h.subject)}</strong>${h.dueDate ? `<span class="tag tag-yellow">${escapeHtml(h.dueDate)}</span>` : ''}</div>
+                <div class="hw-desc" style="margin-top:4px;font-size:0.88rem;">${escapeHtml(h.description)}</div>
+                ${h.teacher ? `<div class="lesson-meta">👤 ${escapeHtml(h.teacher)}</div>` : ''}
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין שיעורי בית פתוחים 🎉</div>`;
+
+      return `
+        <div class="card">
+          <div class="card-header"><div class="card-title">➕ הוסף משימה אישית</div></div>
+          <div class="calc-box" style="margin-bottom:0;border-style:solid;border-color:var(--border);">
+            <input id="newTaskSubj" class="input-field" placeholder="מקצוע" />
+            <input id="newTaskDesc" class="input-field" placeholder="תיאור המשימה" />
+            <button class="btn btn-primary" onclick="addPersonalTask()">הוסף</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 שיעורי בית (${items.length})</div>
+            <div class="filter-row">
+              <button class="filter-btn ${state.hwFilter==='all'?'active':''}" onclick="state.hwFilter='all';renderActiveTab();">הכל</button>
+              <button class="filter-btn ${state.hwFilter==='open'?'active':''}" onclick="state.hwFilter='open';renderActiveTab();">פתוחים</button>
+              <button class="filter-btn ${state.hwFilter==='done'?'active':''}" onclick="state.hwFilter='done';renderActiveTab();">הושלמו</button>
+            </div>
+          </div>
+          <div class="list-stack">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    function addPersonalTask() {
+      const desc = $('newTaskDesc')?.value.trim();
+      if (!desc) return;
+      state.personalTasks.unshift({ subject: $('newTaskSubj')?.value.trim() || 'כללי', description: desc, dueDate: '', teacher: 'אישי', completed: false });
+      localStorage.setItem('webtop_personal_tasks', JSON.stringify(state.personalTasks));
+      updateBadges();
+      renderActiveTab();
+    }
+
+    function renderTimetable() {
+      const changesHtml = state.data.changes.length
+        ? state.data.changes.map((c) => `<div class="lesson-item"><div class="lesson-hour">${escapeHtml(c.hour)}</div><div class="lesson-main"><div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div><div class="lesson-meta">${escapeHtml(c.description)}</div></div></div>`).join('')
+        : `<div class="empty-state">אין שינויי מערכת 🎉</div>`;
+      const lessonsHtml = state.data.lessons.length
+        ? state.data.lessons.map((l) => `<div class="lesson-item"><div class="lesson-hour">${escapeHtml(l.hour)}</div><div class="lesson-main"><div class="lesson-subject">${escapeHtml(l.subject)}</div><div class="lesson-meta">${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}</div></div></div>`).join('')
+        : `<div class="empty-state">אין שיעורים להיום</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">⚡ שינויים</div></div><div class="list-stack">${changesHtml}</div></div><div class="card"><div class="card-header"><div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div></div><div class="list-stack">${lessonsHtml}</div></div>`;
+    }
+
+    function renderTests() {
+      const testsHtml = state.data.tests.length
+        ? state.data.tests.map((t) => { const d = daysUntil(t.date); return `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(t.subject)}</div><div class="lesson-meta">${escapeHtml(t.description || t.date)}</div></div><span class="tag ${d!==null&&d<=3&&d>=0?'tag-red':'tag-blue'}">${d===null?escapeHtml(t.date):d===0?'היום!':d>0?`בעוד ${d} ימים`:'עבר'}</span></div>`; }).join('')
+        : `<div class="empty-state">אין מבחנים בדשבורד</div>`;
+      const evHtml = state.data.events.length
+        ? state.data.events.map((e) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(e.title)}</div><div class="lesson-meta">${escapeHtml(e.description)}</div></div><span class="tag tag-blue">${escapeHtml(e.date)}</span></div>`).join('')
+        : `<div class="empty-state">אין אירועים</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">📅 מבחנים</div></div><div class="list-stack">${testsHtml}</div></div><div class="card"><div class="card-header"><div class="card-title">✨ אירועים</div></div><div class="list-stack">${evHtml}</div></div>`;
+    }
+
+    function renderMessages() {
+      const listHtml = state.data.messages.length
+        ? state.data.messages.map((m) => `<div class="msg-item ${m.read===false?'unread':''}" onclick="openMsg('${encodeURIComponent(m.id)}')"><div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(m.subject)}</strong><span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(m.date)}</span></div><div style="font-size:0.83rem;color:var(--primary);">${escapeHtml(m.sender)}</div><div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(m.preview)}</div></div>`).join('')
+        : `<div class="empty-state">אין הודעות מהדשבורד</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">✉️ הודעות</div></div><div class="list-stack">${listHtml}</div></div>`;
+    }
+
+    function openMsg(encId) {
+      const id = decodeURIComponent(encId);
+      const m = state.data.messages.find((x) => String(x.id) === String(id));
+      if (!m) return;
+      $('modalSubject').textContent = m.subject;
+      $('modalMeta').textContent = `${m.sender} • ${m.date}`;
+      $('modalBody').innerHTML = `<div style="white-space:pre-wrap;line-height:1.7;">${escapeHtml(m.preview)}</div>`;
+      $('detailModal').classList.remove('hidden');
+    }
+
+    function renderBehavior() {
+      const listHtml = state.data.behavior.length
+        ? state.data.behavior.map((b) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(b.type)}</div><div class="lesson-meta">${escapeHtml(b.subject)} • ${escapeHtml(b.date)} ${escapeHtml(b.comment)}</div></div></div>`).join('')
+        : `<div class="empty-state">אין אירועי התנהגות 🎉</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">📌 התנהגות ומשמעת</div></div><div class="list-stack">${listHtml}</div></div>`;
+    }
+
+    function renderXray() {
+      const meta = state.data.hiddenMeta || {};
+      const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
+      const delHtml = state.data.deletedGrades.length
+        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
+        : `<div class="empty-state">אין ציונים מסומנים כ-isDeleted כרגע</div>`;
+      return `
+        ${renderDiffBanner()}
+        <div class="card">
+          <div class="card-header"><div class="card-title">🪪 פרופיל שזוהה אוטומטית</div></div>
+          <pre class="code-box">${escapeHtml(JSON.stringify(state.config, null, 2))}</pre>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">🗑️ ציונים מחוקים ב-API</div></div><div class="list-stack">${delHtml}</div></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧬 JSON גולמי</div>
+            <div class="filter-row">
+              ${['grades', 'schedule', 'homework', 'changes', 'discipline', 'init'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
+            </div>
+          </div>
+          <pre class="code-box">${escapeHtml(JSON.stringify(rawData, null, 2))}</pre>
+        </div>
+      `;
+    }
+
+    function renderActiveTab() {
+      const c = $('tabContent');
+      switch (state.activeTab) {
+        case 'dashboard': c.innerHTML = renderDashboard(); break;
+        case 'grades': c.innerHTML = renderGrades(); bindCalculators(); break;
+        case 'homework': c.innerHTML = renderHomework(); break;
+        case 'timetable': c.innerHTML = renderTimetable(); break;
+        case 'tests': c.innerHTML = renderTests(); break;
+        case 'messages': c.innerHTML = renderMessages(); break;
+        case 'behavior': c.innerHTML = renderBehavior(); break;
+        case 'xray': c.innerHTML = renderXray(); break;
+      }
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('webtop_theme', next);
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    $('refreshBtn').onclick = loadAllData;
+    $('topRefreshBtn').onclick = loadAllData;
+    $('appThemeBtn').onclick = toggleTheme;
+    $('topThemeBtn').onclick = toggleTheme;
+    $('reloginBtn').onclick = () => window.WebtopApp && window.WebtopApp.openLogin(true);
+    $('topReloginBtn').onclick = () => window.WebtopApp && window.WebtopApp.openLogin(true);
+    $('closeModalBtn').onclick = () => $('detailModal').classList.add('hidden');
+    $('detailModal').onclick = (e) => { if (e.target === $('detailModal')) $('detailModal').classList.add('hidden'); };
+
+    const savedTheme = localStorage.getItem('webtop_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    $('pageSubtitle').textContent = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+
+    loadAllData();
+  </script>
+</body>
+</html>
