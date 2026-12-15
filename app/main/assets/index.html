@@ -437,86 +437,56 @@
     th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
     th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
-    .week-grid-wrap {
-      overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+    /* Webtop-style Letter Day Selector Bar (א | ב | ג | ד | ה | ו) */
+    .wt-day-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      justify-items: center;
       background: var(--bg-elevated);
-    }
-
-    .week-grid-table {
-      width: 100%;
-      min-width: 780px;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    .week-grid-table th {
-      background: var(--bg-card);
-      padding: 10px 8px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-
-    .week-grid-table th.today-col {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .week-grid-table td {
-      vertical-align: top;
-      padding: 6px;
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      font-size: 0.79rem;
-    }
-
-    .week-hour-cell {
-      width: 68px;
-      text-align: center !important;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--bg-card);
-    }
-
-    .week-slot-card {
-      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 7px;
-      margin-bottom: 5px;
+      border-radius: 14px;
+      padding: 10px 6px;
+      margin-bottom: 14px;
+      gap: 4px;
     }
 
-    .week-slot-card:last-child { margin-bottom: 0; }
-
-    .week-slot-card.slot-changed {
-      border-color: rgba(245, 158, 11, 0.7);
-      background: var(--warning-soft);
-    }
-
-    .week-slot-title {
-      font-weight: 800;
-      font-size: 0.82rem;
-      line-height: 1.3;
-    }
-
-    .week-slot-sub {
+    .wt-day-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
       color: var(--text-muted);
-      font-size: 0.71rem;
-      margin-top: 2px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.15s, color 0.15s, transform 0.12s;
     }
 
-    .week-slot-change {
-      margin-top: 4px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.22);
-      color: var(--warning);
-      font-weight: 700;
-      font-size: 0.7rem;
-      line-height: 1.3;
+    .wt-day-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .wt-day-btn.active {
+      background: #4db6ac;
+      color: #08121e;
+      box-shadow: 0 4px 14px rgba(77, 182, 172, 0.35);
+    }
+
+    .wt-day-btn.has-change-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+      position: absolute;
+      bottom: 3px;
     }
 
     .hw-item {
@@ -547,36 +517,6 @@
     }
 
     .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .day-pill {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .day-pill.is-today { border-color: var(--purple); }
-    .day-pill.has-day-change::after {
-      content: '⚡';
-      position: absolute;
-      top: 2px;
-      left: 4px;
-      font-size: 0.65rem;
-    }
 
     .bag-chip {
       display: inline-flex;
@@ -804,8 +744,9 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v5';
+    const CACHE_KEY = 'webtop_plus_cache_v6';
     const BAG_KEY = 'webtop_plus_bag_v2';
+    const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
     const pendingNativeCalls = new Map();
     let callCounter = 0;
@@ -908,7 +849,6 @@
         periodName: ''
       },
       activeTab: 'dashboard',
-      timetableView: 'allweek',
       weekIndex: 0,
       selectedDayIdx: Math.min(new Date().getDay(), 5),
       hwFilter: 'all',
@@ -1126,7 +1066,7 @@
       return [];
     }
 
-    function parseDayObject(dayObj) {
+    function parseDayObject(dayObj, idx = 0) {
       const hoursData = Array.isArray(dayObj?.hoursData)
         ? dayObj.hoursData
         : (Array.isArray(dayObj?.hours) ? dayObj.hours : []);
@@ -1198,10 +1138,13 @@
           });
         }
       }
+
+      const letter = DAY_LETTERS[idx] || String(idx + 1);
       return {
         date: dateStr,
         rawDate: dayObj?.date || '',
-        dayName: dayObj?.dayName || dayObj?.day || '',
+        dayName: dayObj?.dayName || dayObj?.day || `יום ${letter}`,
+        letter,
         lessons,
         slotChanges,
         slotEvents,
@@ -1212,15 +1155,27 @@
     function parseSchedule(raw) {
       const days = extractDaysArrayFromScheduleResponse(raw);
       if (!days.length) return { date: '', lessons: [], slotChanges: [], slotEvents: [], slotExams: [] };
-      return parseDayObject(days[0]);
+      return parseDayObject(days[0], 0);
     }
 
     function parseWeeklySchedule(raw) {
       const days = extractDaysArrayFromScheduleResponse(raw);
-      return days.slice(0, 6).map((d, idx) => {
-        const parsed = parseDayObject(d);
-        const defaultNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'];
-        return { ...parsed, dayIndex: idx, dayLabel: parsed.dayName || defaultNames[idx] || `יום ${idx + 1}` };
+      return DAY_LETTERS.map((letter, idx) => {
+        const rawDay = days[idx];
+        if (rawDay) {
+          return { ...parseDayObject(rawDay, idx), dayIndex: idx, letter };
+        }
+        return {
+          date: '',
+          rawDate: '',
+          dayName: `יום ${letter}`,
+          letter,
+          dayIndex: idx,
+          lessons: [],
+          slotChanges: [],
+          slotEvents: [],
+          slotExams: []
+        };
       });
     }
 
@@ -1761,7 +1716,7 @@
     const TAB_TITLES = {
       dashboard: 'היום שלי',
       grades: 'ציונים ומחשבונים',
-      timetable: 'מערכת שבועית ושינויים',
+      timetable: 'מערכת שעות ושינויים',
       homework: 'שיעורי בית והכנת תיק',
       tests: 'מבחנים ואירועים',
       messages: 'תיבת הודעות',
@@ -1894,12 +1849,12 @@
         ${renderDiffBanner()}
         <div class="stats-grid">
           <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
-          <div class="stat-card clickable" onclick="setTab('timetable')"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);font-weight:700;">⚡ ${state.data.changes.length} שינויים בשבוע</div>` : ''}</div><div class="stat-icon">📚</div></div>
+          <div class="stat-card clickable" onclick="setTab('timetable')"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);font-weight:700;">⚡ ${state.data.changes.length} שינויים</div>` : ''}</div><div class="stat-icon">📚</div></div>
           <div class="stat-card clickable" onclick="setTab('homework')"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
           <div class="stat-card clickable" onclick="setTab('messages')"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
         </div>
         <div class="grid-2">
-          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">כל השבוע והשינויים</button></div><div class="list-stack">${lessonsHtml}</div></div>
+          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">מעבר לימים (א׳–ו׳)</button></div><div class="list-stack">${lessonsHtml}</div></div>
           <div class="card"><div class="card-header"><div class="card-title">✨ ציונים אחרונים</div><button class="btn btn-ghost" onclick="setTab('grades')">הכל (${state.data.grades.length})</button></div><div class="list-stack">${latestGradesHtml}</div></div>
         </div>
       `;
@@ -2055,80 +2010,54 @@
       $('detailModal').classList.remove('hidden');
     }
 
-    function renderFullWeekGrid(days, todayDow) {
-      const hourSet = new Set();
-      const timeByHour = {};
-      for (const d of days) {
-        for (const l of (d.lessons || [])) {
-          const h = Number(l.hour);
-          if (!Number.isNaN(h)) {
-            hourSet.add(h);
-            if (!timeByHour[h] && l.startTime) {
-              timeByHour[h] = `${l.startTime}–${l.endTime}`;
-            }
-          }
-        }
-      }
-      const hours = [...hourSet].sort((a, b) => a - b);
-      if (!hours.length) {
-        return `<div class="empty-state">אין שיעורים להצגה בשבוע זה</div>`;
-      }
+    function renderTimetable() {
+      const days = state.data.weeklyDays && state.data.weeklyDays.length
+        ? state.data.weeklyDays
+        : DAY_LETTERS.map((letter, idx) => ({
+            letter,
+            dayName: `יום ${letter}`,
+            date: idx === 0 ? state.data.scheduleDate : '',
+            lessons: idx === 0 ? state.data.lessons : [],
+            slotChanges: idx === 0 ? state.data.changes : []
+          }));
 
-      const headersHtml = days.map((d, idx) => {
-        const isToday = state.weekIndex === 0 && idx === todayDow;
-        const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
-        return `
-          <th class="${isToday ? 'today-col' : ''}">
-            <div>${escapeHtml(d.dayLabel)} ${hasChange ? '⚡' : ''}</div>
-            <div style="font-size:0.72rem;font-weight:500;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
-          </th>
-        `;
-      }).join('');
+      const safeIdx = Math.max(0, Math.min(state.selectedDayIdx, days.length - 1));
+      const activeDay = days[safeIdx] || days[0];
 
-      const rowsHtml = hours.map((h) => {
-        const cellsHtml = days.map((d) => {
-          const slotLessons = (d.lessons || []).filter((l) => Number(l.hour) === h);
-          if (!slotLessons.length) {
-            return `<td style="text-align:center;color:var(--text-muted);opacity:0.35;">—</td>`;
-          }
-          const cards = slotLessons.map((l) => `
-            <div class="week-slot-card ${l.changes ? 'slot-changed' : ''}">
-              <div class="week-slot-title">${escapeHtml(l.subject)}</div>
-              ${l.teacher ? `<div class="week-slot-sub">👤 ${escapeHtml(l.teacher)}</div>` : ''}
-              ${l.room ? `<div class="week-slot-sub">🚪 ${escapeHtml(l.room)}</div>` : ''}
-              ${l.changes ? `<div class="week-slot-change">⚡ ${escapeHtml(l.changes)}</div>` : ''}
-            </div>
-          `).join('');
-          return `<td>${cards}</td>`;
-        }).join('');
-
-        return `
-          <tr>
-            <td class="week-hour-cell">
-              <div>שעה ${h}</div>
-              ${timeByHour[h] ? `<div style="font-size:0.66rem;font-weight:500;color:var(--text-muted);">${escapeHtml(timeByHour[h])}</div>` : ''}
-            </td>
-            ${cellsHtml}
-          </tr>
-        `;
-      }).join('');
-
-      return `
-        <div class="week-grid-wrap">
-          <table class="week-grid-table">
-            <thead>
-              <tr>
-                <th class="week-hour-cell">שעה</th>
-                ${headersHtml}
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
+      const letterBarHtml = `
+        <div class="wt-day-bar" role="tablist" aria-label="בחירת יום בשבוע">
+          ${days.map((d, idx) => {
+            const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+            return `
+              <button
+                type="button"
+                class="wt-day-btn ${idx === safeIdx ? 'active' : ''} ${hasChange ? 'has-change-dot' : ''}"
+                onclick="state.selectedDayIdx=${idx};renderActiveTab();"
+                title="יום ${escapeHtml(d.letter)} ${escapeHtml(d.date || '')}"
+              >${escapeHtml(d.letter)}</button>
+            `;
+          }).join('')}
         </div>
       `;
-    }
 
-    function renderTimetable() {
+      const dayLessons = activeDay?.lessons || [];
+      const lessonsHtml = dayLessons.length
+        ? dayLessons.map((l) => `
+            <div class="lesson-item ${l.changes ? 'has-change' : ''}">
+              <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+              <div class="lesson-main">
+                <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                <div class="lesson-meta">
+                  ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                  ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                  ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                </div>
+                ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">אין שיעורים ביום ${escapeHtml(activeDay?.letter || '')} 🎉</div>`;
+
       const changesHtml = state.data.changes.length
         ? state.data.changes.map((c) => `
             <div class="lesson-item has-change">
@@ -2142,99 +2071,27 @@
           `).join('')
         : `<div class="empty-state">אין שינויי מערכת מדווחים לשבוע זה 🎉</div>`;
 
-      const hasWeekly = state.data.weeklyDays && state.data.weeklyDays.length > 0;
-      const todayDow = new Date().getDay();
-      let scheduleCardHtml = '';
-
-      if (hasWeekly) {
-        const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
-        let bodyHtml = '';
-
-        if (state.timetableView === 'allweek') {
-          bodyHtml = renderFullWeekGrid(state.data.weeklyDays, todayDow);
-        } else {
-          const dayObj = state.data.weeklyDays[state.selectedDayIdx] || state.data.weeklyDays[0];
-          const dayPills = state.data.weeklyDays.map((d, idx) => {
-            const hasDayChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
-            return `
-              <button class="day-pill ${state.selectedDayIdx === idx ? 'active' : ''} ${state.weekIndex === 0 && idx === todayDow ? 'is-today' : ''} ${hasDayChange ? 'has-day-change' : ''}" onclick="state.selectedDayIdx=${idx};renderActiveTab();">
-                <div>${escapeHtml(d.dayLabel)}</div>
-                <div style="font-size:0.66rem;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
-              </button>
-            `;
-          }).join('');
-
-          const dayLessons = dayObj?.lessons?.length
-            ? dayObj.lessons.map((l) => `
-                <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-                  <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-                  <div class="lesson-main">
-                    <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                    <div class="lesson-meta">
-                      ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                      ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                      ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
-                    </div>
-                    ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
-                  </div>
-                </div>
-              `).join('')
-            : `<div class="empty-state">אין שיעורים ביום זה 🎉</div>`;
-
-          bodyHtml = `<div class="day-pills">${dayPills}</div><div class="list-stack">${dayLessons}</div>`;
-        }
-
-        scheduleCardHtml = `
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🗓️ מערכת שבועית (${weekLabel})</div>
-              <div class="filter-row">
-                <button class="filter-btn ${state.timetableView === 'allweek' ? 'active' : ''}" onclick="state.timetableView='allweek';renderActiveTab();">כל השבוע (א׳–ו׳)</button>
-                <button class="filter-btn ${state.timetableView === 'day' ? 'active' : ''}" onclick="state.timetableView='day';renderActiveTab();">יום בודד</button>
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ קודם</button>
-                ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">הבא ▶</button>
-              </div>
-            </div>
-            ${bodyHtml}
-          </div>
-        `;
-      } else {
-        const lessonsHtml = state.data.lessons.length
-          ? state.data.lessons.map((l) => `
-              <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-                <div class="lesson-main">
-                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                  <div class="lesson-meta">
-                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
-                  </div>
-                  ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
-                </div>
-              </div>
-            `).join('')
-          : `<div class="empty-state">אין שיעורים להיום</div>`;
-        scheduleCardHtml = `
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div>
-              <button class="btn btn-ghost" onclick="fetchWeekly(state.weekIndex)">🔄 נסה למשוך שבוע</button>
-            </div>
-            <div class="list-stack">${lessonsHtml}</div>
-          </div>
-        `;
-      }
+      const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
 
       return `
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚡ שינויי מערכת והתראות (${state.data.changes.length})</div>
+            <div class="card-title">🗓️ יום ${escapeHtml(activeDay?.letter || '')} ${activeDay?.date ? `(${escapeHtml(activeDay.date)})` : ''} • ${escapeHtml(weekLabel)}</div>
+            <div class="filter-row">
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ קודם</button>
+              ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">הבא ▶</button>
+            </div>
+          </div>
+          ${letterBarHtml}
+          <div class="list-stack">${lessonsHtml}</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚡ שינויי מערכת (${state.data.changes.length})</div>
           </div>
           <div class="list-stack">${changesHtml}</div>
         </div>
-        ${scheduleCardHtml}
       `;
     }
 
