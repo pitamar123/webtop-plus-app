@@ -437,7 +437,6 @@
     th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
     th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
-    /* Webtop-style Letter Day Selector Bar (א | ב | ג | ד | ה | ו) */
     .wt-day-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -744,7 +743,7 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v6';
+    const CACHE_KEY = 'webtop_plus_cache_v7';
     const BAG_KEY = 'webtop_plus_bag_v2';
     const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
@@ -1334,7 +1333,7 @@
       if (!needsCore && !needsPeriod) return;
 
       const probes = [];
-      if (needsCore) probes.push(webtopPost('/dashboard/InitDashboard', {}));
+      if (needsCore) probes.push(webtopPost('/dashboard/InitDashboard', {}).catch(() => null));
       if (needsPeriod || needsCore) {
         probes.push(webtopPost('/Menu/GetYearRange', {}).catch(() => null));
         probes.push(webtopPost('/PupilCard/GetPeriods', { studyYear: Number(state.config.studyYear) }).catch(() => null));
@@ -1365,8 +1364,12 @@
           moduleID: 10
         });
         state.weekIndex = Number(weekIdx);
-        state.data.weeklyDays = parseWeeklySchedule(weeklyRaw);
-        const weeklySlotChanges = state.data.weeklyDays.flatMap((d) => d.slotChanges || []);
+        const parsedDays = parseWeeklySchedule(weeklyRaw);
+        const hasAnyLessons = parsedDays.some((d) => d.lessons && d.lessons.length > 0);
+        if (hasAnyLessons) {
+          state.data.weeklyDays = parsedDays;
+        }
+        const weeklySlotChanges = parsedDays.flatMap((d) => d.slotChanges || []);
         state.data.changes = mergeAllChanges(weeklySlotChanges, state.data.changes);
         state.data.rawSnapshots.weekly = weeklyRaw;
         saveCache();
@@ -1416,7 +1419,7 @@
           try {
             return await webtopPost(ep, body);
           } catch (e) {
-            if (e.status === 401 || e.status === 403 || e instanceof TypeError) throw e;
+            if (e.status === 401 || e.status === 403) throw e;
             return null;
           }
         };
@@ -1485,7 +1488,7 @@
           safePost('/Menu/GetInitData', {})
         ]);
 
-        if (gradesRaw?.status === false && scheduleRaw?.status === false) {
+        if (gradesRaw?.status === false && scheduleRaw?.status === false && !weeklyRaw) {
           if (window.WebtopApp) {
             window.WebtopApp.openLogin(false);
             return;
@@ -1499,7 +1502,18 @@
         }
 
         const schedule = parseSchedule(scheduleRaw);
-        const weeklyDays = parseWeeklySchedule(weeklyRaw);
+        let weeklyDays = parseWeeklySchedule(weeklyRaw);
+        const hasAnyWeeklyLessons = weeklyDays.some((d) => d.lessons && d.lessons.length > 0);
+        if (!hasAnyWeeklyLessons && schedule.lessons.length) {
+          const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
+          weeklyDays = weeklyDays.map((d, idx) => idx === todayIdx ? {
+            ...d,
+            date: schedule.date || d.date,
+            lessons: schedule.lessons,
+            slotChanges: schedule.slotChanges || []
+          } : d);
+        }
+
         const weeklySlotChanges = weeklyDays.flatMap((d) => d.slotChanges || []);
         const homework = parseHomework(hwRaw);
         const dash = parseChangesAndMessages(changesAllRaw);
@@ -1508,15 +1522,15 @@
         const hiddenMeta = parseHiddenMeta(initRaw);
 
         state.data = {
-          scheduleDate: schedule.date,
-          lessons: schedule.lessons,
+          scheduleDate: schedule.date || state.data.scheduleDate,
+          lessons: schedule.lessons.length ? schedule.lessons : state.data.lessons,
           weeklyDays,
           events: [...schedule.slotEvents, ...dash.events],
           tests: [...schedule.slotExams, ...dash.exams],
           changes: mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes),
-          grades,
+          grades: grades.length ? grades : state.data.grades,
           deletedGrades,
-          homework,
+          homework: homework.length ? homework : state.data.homework,
           messages: mergeMessages(inbox, dash.messages),
           behavior,
           counters: hiddenMeta.counters,
@@ -2011,14 +2025,17 @@
     }
 
     function renderTimetable() {
-      const days = state.data.weeklyDays && state.data.weeklyDays.length
+      const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
+      const hasWeeklyData = state.data.weeklyDays && state.data.weeklyDays.some((d) => d.lessons && d.lessons.length > 0);
+
+      const days = hasWeeklyData
         ? state.data.weeklyDays
         : DAY_LETTERS.map((letter, idx) => ({
             letter,
             dayName: `יום ${letter}`,
-            date: idx === 0 ? state.data.scheduleDate : '',
-            lessons: idx === 0 ? state.data.lessons : [],
-            slotChanges: idx === 0 ? state.data.changes : []
+            date: idx === todayIdx ? state.data.scheduleDate : '',
+            lessons: idx === todayIdx ? state.data.lessons : [],
+            slotChanges: idx === todayIdx ? state.data.changes : []
           }));
 
       const safeIdx = Math.max(0, Math.min(state.selectedDayIdx, days.length - 1));
@@ -2056,7 +2073,7 @@
               </div>
             </div>
           `).join('')
-        : `<div class="empty-state">אין שיעורים ביום ${escapeHtml(activeDay?.letter || '')} 🎉</div>`;
+        : `<div class="empty-state">אין שיעורים ליום ${escapeHtml(activeDay?.letter || '')} במערכת השבועית שנטענה${state.data.lessons.length ? ` • <button type="button" class="btn btn-ghost" style="margin-top:8px;" onclick="state.selectedDayIdx=${todayIdx};renderActiveTab();">חזור ליום ${escapeHtml(DAY_LETTERS[todayIdx])}</button>` : ''}</div>`;
 
       const changesHtml = state.data.changes.length
         ? state.data.changes.map((c) => `
