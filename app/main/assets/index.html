@@ -708,7 +708,7 @@
 
       <div class="sidebar-footer">
         <button class="btn btn-ghost" id="refreshBtn">🔄 רענן נתונים</button>
-        <button class="btn btn-ghost" id="privacyBtn">👁️ מצב פרטיות</button>
+        <button class="btn btn-ghost" id="privacyBtn">👁️ הסתר פרטים</button>
         <button class="btn btn-ghost" id="settingsBtn">⚙️ הגדרות</button>
         <button class="btn btn-ghost" id="appThemeBtn">☀️ בהיר / כהה</button>
         <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 החלף חשבון</button>
@@ -723,7 +723,7 @@
         </div>
         <div class="topbar-actions">
           <span id="statusPill" class="status-pill pill-sync">⏳ מסנכרן...</span>
-          <button class="btn btn-ghost" id="topPrivacyBtn" title="טשטוש ציונים ושם">👁️</button>
+          <button class="btn btn-ghost" id="topPrivacyBtn" title="הסתר שם ופרטים">👁️</button>
           <button class="btn btn-ghost" id="topThemeBtn" title="מצב בהיר/כהה">☀️</button>
           <button class="btn btn-ghost" id="topSettingsBtn" title="הגדרות">⚙️</button>
           <button class="btn btn-ghost" id="topReloginBtn" title="החלף חשבון">🔑</button>
@@ -804,7 +804,7 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v4';
+    const CACHE_KEY = 'webtop_plus_cache_v5';
     const BAG_KEY = 'webtop_plus_bag_v2';
 
     const pendingNativeCalls = new Map();
@@ -1834,7 +1834,7 @@
           <div style="font-weight:800;margin-bottom:6px;color:var(--purple);">🕵️ זוהו שינויים מאז הכניסה האחרונה:</div>
           <div class="list-stack" style="gap:5px;">
             ${state.gradeDiffs.map((d) => `
-              <div style="font-size:0.84rem;" class="sensitive">
+              <div style="font-size:0.84rem;">
                 <span class="tag ${d.kind === 'removed' ? 'tag-red' : d.kind === 'new' ? 'tag-green' : 'tag-yellow'}" style="margin-left:6px;">
                   ${d.kind === 'removed' ? 'נמחק' : d.kind === 'new' ? 'חדש' : 'שונה'}
                 </span>
@@ -1881,10 +1881,10 @@
               <div class="lesson-subject">${escapeHtml(g.subject)} ${g.title ? `— ${escapeHtml(g.title)}` : ''}</div>
               <div class="lesson-meta">
                 ${g.date ? `<span>📅 ${escapeHtml(g.date)}</span>` : ''}
-                ${imp !== null ? `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
+                ${imp !== null ? `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
               </div>
             </div>
-            <span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
+            <span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
           </div>
         `;
       }).join('') || `<div class="empty-state">אין ציונים להצגה</div>`;
@@ -1893,7 +1893,7 @@
         ${renderLiveHero()}
         ${renderDiffBanner()}
         <div class="stats-grid">
-          <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value sensitive">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub sensitive">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
+          <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
           <div class="stat-card clickable" onclick="setTab('timetable')"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);font-weight:700;">⚡ ${state.data.changes.length} שינויים בשבוע</div>` : ''}</div><div class="stat-icon">📚</div></div>
           <div class="stat-card clickable" onclick="setTab('homework')"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
           <div class="stat-card clickable" onclick="setTab('messages')"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
@@ -1926,13 +1926,13 @@
             <div class="lesson-main">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="lesson-subject">${escapeHtml(subj)}</span>
-                <span class="grade-pill sensitive ${gradeClass(avg)}">${avg ?? '—'}</span>
+                <span class="grade-pill ${gradeClass(avg)}">${avg ?? '—'}</span>
               </div>
               <div class="lesson-meta">
                 <span>${subList.length} ציונים</span>
-                ${wAvg !== null ? `<span class="sensitive">• משוקלל: ${wAvg}</span>` : ''}
+                ${wAvg !== null ? `<span>• משוקלל: ${wAvg}</span>` : ''}
               </div>
-              <div class="subj-bar-wrap"><div class="subj-bar-fill sensitive" style="width:${pct}%;background:${gradeColorHex(avg)};"></div></div>
+              <div class="subj-bar-wrap"><div class="subj-bar-fill" style="width:${pct}%;background:${gradeColorHex(avg)};"></div></div>
             </div>
           </div>
         `;
@@ -1945,8 +1945,8 @@
               <tr class="clickable" onclick="openGradeXray(${Number(g.id)})">
                 <td><strong>${escapeHtml(g.subject)}</strong></td>
                 <td>${escapeHtml(g.title || '—')}${g.remark ? `<div style="font-size:0.74rem;color:var(--warning);">💬 ${escapeHtml(g.remark)}</div>` : ''}</td>
-                <td><span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
-                <td>${imp === null ? '—' : `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
+                <td><span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
+                <td>${imp === null ? '—' : `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
                 <td>${escapeHtml(g.date || '—')}</td>
                 <td>${g.weight ? escapeHtml(g.weight) + '%' : '—'}</td>
               </tr>
@@ -1970,13 +1970,13 @@
               <div><label class="form-label">🧮 מה אם אקבל:</label><input id="simGradeInput" class="input-field" type="number" min="0" max="100" value="95" /></div>
               <div><label class="form-label">משקל %</label><input id="simWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
               <div><button class="btn btn-primary" id="calcSimBtn" type="button">חשב</button></div>
-              <div id="simResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--success);"></div>
+              <div id="simResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--success);"></div>
             </div>
             <div class="calc-box calc-box-purple" style="margin-bottom:0;">
               <div><label class="form-label">🎯 ממוצע יעד:</label><input id="targetAvgInput" class="input-field" type="number" min="1" max="100" step="0.5" value="90" /></div>
               <div><label class="form-label">משקל %</label><input id="targetWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
               <div><button class="btn btn-purple" id="calcTargetBtn" type="button">מה צריך?</button></div>
-              <div id="targetResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--purple);"></div>
+              <div id="targetResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--purple);"></div>
             </div>
           </div>
         </div>
@@ -2391,7 +2391,7 @@
     function renderXray() {
       const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
       const delHtml = state.data.deletedGrades.length
-        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill sensitive grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
+        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
         : `<div class="empty-state">אין ציונים מסומנים כ-isDeleted כרגע</div>`;
       return `
         ${renderDiffBanner()}
