@@ -142,7 +142,6 @@
     }
 
     .nav-badge-purple { background: var(--purple); }
-    .nav-badge-warn { background: var(--warning); color: #0b0f19; }
 
     .sidebar-footer {
       border-top: 1px solid var(--border);
@@ -438,7 +437,6 @@
     th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
     th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
-    /* Full Week Grid Table */
     .week-grid-wrap {
       overflow-x: auto;
       border-radius: 14px;
@@ -806,7 +804,7 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v3';
+    const CACHE_KEY = 'webtop_plus_cache_v4';
     const BAG_KEY = 'webtop_plus_bag_v2';
 
     const pendingNativeCalls = new Map();
@@ -910,7 +908,7 @@
         periodName: ''
       },
       activeTab: 'dashboard',
-      timetableView: 'allweek', // 'allweek' | 'day'
+      timetableView: 'allweek',
       weekIndex: 0,
       selectedDayIdx: Math.min(new Date().getDay(), 5),
       hwFilter: 'all',
@@ -918,7 +916,7 @@
       gradeSubjectFilter: 'all',
       gradeSearch: '',
       msgSearch: '',
-      xrayRawKey: 'grades',
+      xrayRawKey: 'weekly',
       lastSyncedAt: '',
       gradeDiffs: [],
       packedBag: JSON.parse(localStorage.getItem(BAG_KEY) || '{}'),
@@ -1116,22 +1114,38 @@
       };
     }
 
+    function extractDaysArrayFromScheduleResponse(raw) {
+      if (!raw || typeof raw !== 'object') return [];
+      const d = raw.data;
+      if (Array.isArray(d)) return d;
+      if (d && typeof d === 'object') {
+        for (const key of ['scheduale', 'schedule', 'days', 'weekDays', 'items']) {
+          if (Array.isArray(d[key])) return d[key];
+        }
+      }
+      return [];
+    }
+
     function parseDayObject(dayObj) {
-      const hoursData = Array.isArray(dayObj?.hoursData) ? dayObj.hoursData : [];
+      const hoursData = Array.isArray(dayObj?.hoursData)
+        ? dayObj.hoursData
+        : (Array.isArray(dayObj?.hours) ? dayObj.hours : []);
       const dateStr = formatDateIL(dayObj?.date);
       const lessons = [], slotChanges = [], slotEvents = [], slotExams = [];
+
       for (const slot of hoursData) {
         const { startTime, endTime } = extractTimes(slot.hourName);
-        const items = Array.isArray(slot.scheduale) ? slot.scheduale : (Array.isArray(slot.schedule) ? slot.schedule : []);
+        const items = Array.isArray(slot.scheduale)
+          ? slot.scheduale
+          : (Array.isArray(slot.schedule) ? slot.schedule : (Array.isArray(slot.lessons) ? slot.lessons : []));
         const firstSubj = items[0]?.subject || items[0]?.subjectName || '';
 
         const parsedSlotChanges = [];
-        if (Array.isArray(slot.changes)) {
-          for (const ch of slot.changes) {
-            const formatted = formatChangeItem(ch, dateStr || 'היום', slot.hour, firstSubj);
-            slotChanges.push(formatted);
-            parsedSlotChanges.push(formatted.description);
-          }
+        const rawSlotChanges = Array.isArray(slot.changes) ? slot.changes : (Array.isArray(slot.changedLessons) ? slot.changedLessons : []);
+        for (const ch of rawSlotChanges) {
+          const formatted = formatChangeItem(ch, dateStr || 'היום', slot.hour, firstSubj);
+          slotChanges.push(formatted);
+          parsedSlotChanges.push(formatted.description);
         }
         if (Array.isArray(slot.events)) {
           for (const ev of slot.events) {
@@ -1171,7 +1185,6 @@
             });
           }
         } else if (changeNote) {
-          // Canceled/changed lesson where schedule array is empty
           lessons.push({
             hour: slot.hour,
             hourName: slot.hourName || '',
@@ -1197,17 +1210,13 @@
     }
 
     function parseSchedule(raw) {
-      const days = Array.isArray(raw?.data?.scheduale) ? raw.data.scheduale : (Array.isArray(raw?.data) ? raw.data : []);
+      const days = extractDaysArrayFromScheduleResponse(raw);
       if (!days.length) return { date: '', lessons: [], slotChanges: [], slotEvents: [], slotExams: [] };
       return parseDayObject(days[0]);
     }
 
     function parseWeeklySchedule(raw) {
-      const days = Array.isArray(raw?.data?.scheduale)
-        ? raw.data.scheduale
-        : Array.isArray(raw?.data)
-          ? raw.data
-          : [];
+      const days = extractDaysArrayFromScheduleResponse(raw);
       return days.slice(0, 6).map((d, idx) => {
         const parsed = parseDayObject(d);
         const defaultNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'];
@@ -1244,8 +1253,11 @@
 
     function parseChangesAndMessages(raw) {
       const d = raw?.data || {};
+      const rawChanges = Array.isArray(d.changes)
+        ? d.changes
+        : (Array.isArray(d.scheduleChanges) ? d.scheduleChanges : (Array.isArray(d.schedualeChanges) ? d.schedualeChanges : []));
       return {
-        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => formatChangeItem(c, formatDateIL(c.date) || c.date || 'היום', c.hour ?? c.lessonNumber ?? '—')),
+        changes: rawChanges.map((c) => formatChangeItem(c, formatDateIL(c.date) || c.date || 'היום', c.hour ?? c.lessonNumber ?? '—')),
         events: (Array.isArray(d.events) ? d.events : []).map((e) => ({
           title: e.title || e.eventName || e.subject || 'אירוע',
           description: stripHtml(e.description || e.remark || e.text || ''),
@@ -1389,7 +1401,12 @@
           viewType: 0,
           studyYear: Number(cfg.studyYear),
           studentID: cfg.studentID,
+          id: cfg.studentID,
           classCode: Number(cfg.classCode),
+          ClassCode: Number(cfg.classCode),
+          classNumber: Number(cfg.classNumber),
+          ClassNumber: Number(cfg.classNumber),
+          institutionCode: Number(cfg.institutionCode),
           moduleID: 10
         });
         state.weekIndex = Number(weekIdx);
@@ -1472,7 +1489,12 @@
             viewType: 0,
             studyYear: Number(cfg.studyYear),
             studentID: cfg.studentID,
+            id: cfg.studentID,
             classCode: Number(cfg.classCode),
+            ClassCode: Number(cfg.classCode),
+            classNumber: Number(cfg.classNumber),
+            ClassNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
             moduleID: 10
           }),
           safePost('/dashboard/GetHomeWork', {
@@ -2194,7 +2216,15 @@
               </div>
             `).join('')
           : `<div class="empty-state">אין שיעורים להיום</div>`;
-        scheduleCardHtml = `<div class="card"><div class="card-header"><div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div></div><div class="list-stack">${lessonsHtml}</div></div>`;
+        scheduleCardHtml = `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div>
+              <button class="btn btn-ghost" onclick="fetchWeekly(state.weekIndex)">🔄 נסה למשוך שבוע</button>
+            </div>
+            <div class="list-stack">${lessonsHtml}</div>
+          </div>
+        `;
       }
 
       return `
