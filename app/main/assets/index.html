@@ -743,7 +743,7 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v8';
+    const CACHE_KEY = 'webtop_plus_cache_v9';
     const BAG_KEY = 'webtop_plus_bag_v2';
     const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
@@ -850,6 +850,7 @@
       activeTab: 'dashboard',
       weekIndex: 0,
       selectedDayIdx: Math.min(Math.max(new Date().getDay(), 0), 5),
+      loadingDay: false,
       hwFilter: 'all',
       msgFilter: 'all',
       gradeSubjectFilter: 'all',
@@ -1382,32 +1383,34 @@
       return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`;
     }
 
-    async function selectDay(dayIdx) {
-      state.selectedDayIdx = dayIdx;
-      renderActiveTab();
-
+    async function fetchDaySchedule(dayIdx, weekIdx = state.weekIndex) {
       const cfg = state.config;
       if (!cfg.studentID) return;
-      const existing = state.data.weeklyDays?.[dayIdx];
-      if (existing && existing.lessons && existing.lessons.length) return;
+      state.loadingDay = true;
+      renderActiveTab();
 
-      const dateIso = computeDateForDayIdx(dayIdx, state.weekIndex);
+      const dateIso = computeDateForDayIdx(dayIdx, weekIdx);
+      const payload = {
+        weekIndex: Number(weekIdx),
+        dayIndex: Number(dayIdx),
+        date: dateIso,
+        startDate: dateIso,
+        endDate: dateIso,
+        viewType: 0,
+        studyYear: Number(cfg.studyYear),
+        studentID: cfg.studentID,
+        id: cfg.studentID,
+        classCode: Number(cfg.classCode),
+        ClassCode: Number(cfg.classCode),
+        classNumber: Number(cfg.classNumber),
+        ClassNumber: Number(cfg.classNumber),
+        institutionCode: Number(cfg.institutionCode),
+        moduleID: 10
+      };
+
       try {
-        const dayRaw = await webtopPost('/PupilCard/GetPupilScheduale', {
-          weekIndex: Number(state.weekIndex),
-          dayIndex: Number(dayIdx),
-          date: dateIso,
-          viewType: 0,
-          studyYear: Number(cfg.studyYear),
-          studentID: cfg.studentID,
-          id: cfg.studentID,
-          classCode: Number(cfg.classCode),
-          ClassCode: Number(cfg.classCode),
-          classNumber: Number(cfg.classNumber),
-          ClassNumber: Number(cfg.classNumber),
-          institutionCode: Number(cfg.institutionCode),
-          moduleID: 10
-        });
+        const dayRaw = await webtopPost('/PupilCard/GetPupilScheduale', payload);
+        state.data.rawSnapshots.weekly = { requestedForDay: DAY_LETTERS[dayIdx], date: dateIso, payload, response: dayRaw };
         const days = extractDaysArrayFromScheduleResponse(dayRaw);
         if (days.length) {
           const parsed = parseDayObject(days[0], dayIdx);
@@ -1420,18 +1423,35 @@
             state.data.changes = mergeAllChanges(dayChanges, state.data.changes);
             saveCache();
             updateBadges();
-            renderActiveTab();
           }
         }
-      } catch (_) {}
+      } catch (err) {
+        state.data.rawSnapshots.weekly = { requestedForDay: DAY_LETTERS[dayIdx], date: dateIso, error: err.message };
+      } finally {
+        state.loadingDay = false;
+        renderActiveTab();
+      }
+    }
+
+    async function selectDay(dayIdx) {
+      state.selectedDayIdx = dayIdx;
+      renderActiveTab();
+      const existing = state.data.weeklyDays?.[dayIdx];
+      if (!existing || !existing.lessons || !existing.lessons.length) {
+        await fetchDaySchedule(dayIdx, state.weekIndex);
+      }
     }
 
     async function fetchWeekly(weekIdx = state.weekIndex) {
       const cfg = state.config;
       if (!cfg.studentID) return;
+      state.weekIndex = Number(weekIdx);
+      const dateIso = computeDateForDayIdx(state.selectedDayIdx, state.weekIndex);
       try {
         const weeklyRaw = await webtopPost('/PupilCard/GetPupilScheduale', {
-          weekIndex: Number(weekIdx),
+          weekIndex: Number(state.weekIndex),
+          dayIndex: Number(state.selectedDayIdx),
+          date: dateIso,
           viewType: 0,
           studyYear: Number(cfg.studyYear),
           studentID: cfg.studentID,
@@ -1443,7 +1463,6 @@
           institutionCode: Number(cfg.institutionCode),
           moduleID: 10
         });
-        state.weekIndex = Number(weekIdx);
         const todayObj = {
           date: state.data.scheduleDate,
           lessons: state.data.lessons,
@@ -2127,22 +2146,24 @@
       `;
 
       const dayLessons = activeDay?.lessons || [];
-      const lessonsHtml = dayLessons.length
-        ? dayLessons.map((l) => `
-            <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-              <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-              <div class="lesson-main">
-                <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                <div class="lesson-meta">
-                  ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                  ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                  ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+      const lessonsHtml = state.loadingDay
+        ? `<div class="empty-state">⏳ טוען מערכת ליום ${escapeHtml(activeDay?.letter || '')}...</div>`
+        : dayLessons.length
+          ? dayLessons.map((l) => `
+              <div class="lesson-item ${l.changes ? 'has-change' : ''}">
+                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                  ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
                 </div>
-                ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
               </div>
-            </div>
-          `).join('')
-        : `<div class="empty-state">אין שיעורים ליום ${escapeHtml(activeDay?.letter || '')} במערכת</div>`;
+            `).join('')
+          : `<div class="empty-state">אין שיעורים ליום ${escapeHtml(activeDay?.letter || '')} במערכת<div style="margin-top:10px;"><button type="button" class="btn btn-ghost" onclick="fetchDaySchedule(${safeIdx}, ${state.weekIndex})">🔄 טען יום זה מהשרת</button></div></div>`;
 
       const changesHtml = state.data.changes.length
         ? state.data.changes.map((c) => `
