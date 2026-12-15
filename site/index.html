@@ -142,6 +142,7 @@
     }
 
     .nav-badge-purple { background: var(--purple); }
+    .nav-badge-warn { background: var(--warning); color: #0b0f19; }
 
     .sidebar-footer {
       border-top: 1px solid var(--border);
@@ -151,7 +152,7 @@
       gap: 7px;
     }
 
-    .main-area { padding: 18px 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
+    .main-area { padding: 18px 24px; max-width: 1340px; width: 100%; margin: 0 auto; }
 
     .topbar {
       display: flex;
@@ -353,6 +354,11 @@
       background: linear-gradient(90deg, var(--primary-soft), var(--bg-elevated));
     }
 
+    .lesson-item.has-change {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(90deg, var(--warning-soft), var(--bg-elevated));
+    }
+
     .clickable { cursor: pointer; }
 
     .lesson-hour {
@@ -432,6 +438,89 @@
     th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
     th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
+    /* Full Week Grid Table */
+    .week-grid-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .week-grid-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .week-grid-table th {
+      background: var(--bg-card);
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .week-grid-table th.today-col {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .week-grid-table td {
+      vertical-align: top;
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      font-size: 0.79rem;
+    }
+
+    .week-hour-cell {
+      width: 68px;
+      text-align: center !important;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .week-slot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 7px;
+      margin-bottom: 5px;
+    }
+
+    .week-slot-card:last-child { margin-bottom: 0; }
+
+    .week-slot-card.slot-changed {
+      border-color: rgba(245, 158, 11, 0.7);
+      background: var(--warning-soft);
+    }
+
+    .week-slot-title {
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1.3;
+    }
+
+    .week-slot-sub {
+      color: var(--text-muted);
+      font-size: 0.71rem;
+      margin-top: 2px;
+    }
+
+    .week-slot-change {
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.7rem;
+      line-height: 1.3;
+    }
+
     .hw-item {
       display: flex;
       align-items: flex-start;
@@ -478,10 +567,18 @@
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
+      position: relative;
     }
 
     .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .day-pill.is-today { border-color: var(--purple); }
+    .day-pill.has-day-change::after {
+      content: '⚡';
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 0.65rem;
+    }
 
     .bag-chip {
       display: inline-flex;
@@ -596,14 +693,14 @@
         <div class="sidebar-logo">W+</div>
         <div style="min-width:0;">
           <div style="font-weight:800;font-size:1.1rem;">Webtop+</div>
-          <div id="sidebarSub" class="sensitive" style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">גרסת דפדפן</div>
+          <div id="sidebarSub" class="sensitive" style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">מחובר</div>
         </div>
       </div>
 
       <ul class="nav-list">
         <li><button class="nav-btn active" data-tab="dashboard"><span class="nav-btn-left">🏠 היום שלי</span></button></li>
         <li><button class="nav-btn" data-tab="grades"><span class="nav-btn-left">📊 ציונים ומחשבונים</span><span class="nav-badge" id="badgeGrades">0</span></button></li>
-        <li><button class="nav-btn" data-tab="timetable"><span class="nav-btn-left">🗓️ מערכת שבועית</span><span class="nav-badge" id="badgeLessons">0</span></button></li>
+        <li><button class="nav-btn" data-tab="timetable"><span class="nav-btn-left">🗓️ מערכת ושינויים</span><span class="nav-badge" id="badgeLessons">0</span></button></li>
         <li><button class="nav-btn" data-tab="homework"><span class="nav-btn-left">📝 ש״ב והכנת תיק</span><span class="nav-badge" id="badgeHw">0</span></button></li>
         <li><button class="nav-btn" data-tab="tests"><span class="nav-btn-left">📅 מבחנים ואירועים</span><span class="nav-badge" id="badgeTests">0</span></button></li>
         <li><button class="nav-btn" data-tab="messages"><span class="nav-btn-left">✉️ תיבת הודעות</span><span class="nav-badge" id="badgeMsgs">0</span></button></li>
@@ -616,7 +713,7 @@
         <button class="btn btn-ghost" id="privacyBtn">👁️ מצב פרטיות</button>
         <button class="btn btn-ghost" id="settingsBtn">⚙️ הגדרות</button>
         <button class="btn btn-ghost" id="appThemeBtn">☀️ בהיר / כהה</button>
-        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 פתח את וובטופ</button>
+        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 החלף חשבון</button>
       </div>
     </aside>
 
@@ -631,7 +728,7 @@
           <button class="btn btn-ghost" id="topPrivacyBtn" title="טשטוש ציונים ושם">👁️</button>
           <button class="btn btn-ghost" id="topThemeBtn" title="מצב בהיר/כהה">☀️</button>
           <button class="btn btn-ghost" id="topSettingsBtn" title="הגדרות">⚙️</button>
-          <button class="btn btn-ghost" id="topReloginBtn" title="פתח את וובטופ">🔑</button>
+          <button class="btn btn-ghost" id="topReloginBtn" title="החלף חשבון">🔑</button>
           <button class="btn btn-ghost" id="topRefreshBtn" title="רענן">🔄</button>
         </div>
       </header>
@@ -673,12 +770,12 @@
       </div>
       <div class="list-stack">
         <div>
-          <label class="form-label" for="setApiBase">כתובת API / Proxy (ברירת מחדל: וובטופ ישיר)</label>
+          <label class="form-label" for="setApiBase">כתובת API / Proxy</label>
           <input id="setApiBase" class="input-field" dir="ltr" type="text" placeholder="https://webtopserver.smartschool.co.il/server/api" />
         </div>
         <div>
           <label class="form-label" for="setStudentID">studentID</label>
-          <input id="setStudentID" class="input-field" dir="ltr" type="text" placeholder="מזהה תלמיד (אם לא זוהה אוטומטית)" />
+          <input id="setStudentID" class="input-field" dir="ltr" type="text" />
         </div>
         <div>
           <label class="form-label" for="setInstitutionCode">קוד מוסד (institutionCode)</label>
@@ -709,7 +806,7 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v2';
+    const CACHE_KEY = 'webtop_plus_cache_v3';
     const BAG_KEY = 'webtop_plus_bag_v2';
 
     const pendingNativeCalls = new Map();
@@ -738,7 +835,6 @@
     async function webtopPost(endpoint, body = {}) {
       const norm = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
 
-      // If opened inside the Android WebView, use native bridge
       if (window.WebtopApp) {
         const res = await nativePost(norm, body);
         if (!res || res.error) {
@@ -762,7 +858,6 @@
         return json;
       }
 
-      // Standard browser fetch
       const base = (state.config.apiBase || DEFAULT_API_BASE).replace(/\/+$/, '');
       const res = await fetch(`${base}${norm}`, {
         method: 'POST',
@@ -815,7 +910,7 @@
         periodName: ''
       },
       activeTab: 'dashboard',
-      timetableView: 'week',
+      timetableView: 'allweek', // 'allweek' | 'day'
       weekIndex: 0,
       selectedDayIdx: Math.min(new Date().getDay(), 5),
       hwFilter: 'all',
@@ -1006,20 +1101,36 @@
       };
     }
 
+    function formatChangeItem(ch, dateStr, hourVal, fallbackSubject = '') {
+      const origSubj = ch.originalSubject || ch.subject || ch.subjectName || fallbackSubject || '';
+      const newSubj = ch.newSubject || '';
+      const newTeacher = ch.newTeacher || ch.teacherName || '';
+      const desc = stripHtml(ch.description || ch.definition || ch.remark || ch.text || ch.title || '');
+      const parts = [desc, newSubj ? `במקום: ${newSubj}` : '', newTeacher ? `מורה: ${newTeacher}` : ''].filter(Boolean);
+      return {
+        date: dateStr || formatDateIL(ch.date) || 'היום',
+        hour: hourVal ?? ch.hour ?? ch.lessonNumber ?? '—',
+        originalSubject: origSubj,
+        newSubject: newSubj,
+        description: parts.join(' • ') || 'שינוי במערכת'
+      };
+    }
+
     function parseDayObject(dayObj) {
       const hoursData = Array.isArray(dayObj?.hoursData) ? dayObj.hoursData : [];
+      const dateStr = formatDateIL(dayObj?.date);
       const lessons = [], slotChanges = [], slotEvents = [], slotExams = [];
       for (const slot of hoursData) {
         const { startTime, endTime } = extractTimes(slot.hourName);
+        const items = Array.isArray(slot.scheduale) ? slot.scheduale : (Array.isArray(slot.schedule) ? slot.schedule : []);
+        const firstSubj = items[0]?.subject || items[0]?.subjectName || '';
+
+        const parsedSlotChanges = [];
         if (Array.isArray(slot.changes)) {
           for (const ch of slot.changes) {
-            slotChanges.push({
-              date: formatDateIL(dayObj?.date) || 'היום',
-              hour: slot.hour,
-              originalSubject: ch.originalSubject || ch.subject || ch.title || '',
-              newSubject: ch.newSubject || '',
-              description: ch.description || ch.definition || ch.remark || ch.text || JSON.stringify(ch)
-            });
+            const formatted = formatChangeItem(ch, dateStr || 'היום', slot.hour, firstSubj);
+            slotChanges.push(formatted);
+            parsedSlotChanges.push(formatted.description);
           }
         }
         if (Array.isArray(slot.events)) {
@@ -1041,19 +1152,33 @@
             });
           }
         }
-        const items = Array.isArray(slot.scheduale) ? slot.scheduale : (Array.isArray(slot.schedule) ? slot.schedule : []);
-        for (const item of items) {
-          const changeNote = Array.isArray(slot.changes) && slot.changes.length
-            ? slot.changes.map((c) => c.description || c.definition || c.title || 'שינוי').join(' • ')
-            : '';
+
+        const changeNote = parsedSlotChanges.join(' • ');
+        if (items.length) {
+          for (const item of items) {
+            lessons.push({
+              hour: slot.hour,
+              hourName: slot.hourName || '',
+              subject: item.subject || item.subjectName || 'שיעור',
+              subjectLevel: item.subjectLevel || '',
+              teacher: extractTeacher(item),
+              room: item.roomName || item.room || item.classRoom || (item.roomID ? `חדר ${item.roomID}` : ''),
+              roomID: item.roomID ?? null,
+              studyGroupID: item.studyGroupID ?? null,
+              startTime,
+              endTime,
+              changes: changeNote
+            });
+          }
+        } else if (changeNote) {
+          // Canceled/changed lesson where schedule array is empty
           lessons.push({
             hour: slot.hour,
-            subject: item.subject || item.subjectName || 'שיעור',
-            subjectLevel: item.subjectLevel || '',
-            teacher: extractTeacher(item),
-            room: item.roomName || item.room || item.classRoom || (item.roomID ? `חדר ${item.roomID}` : ''),
-            roomID: item.roomID ?? null,
-            studyGroupID: item.studyGroupID ?? null,
+            hourName: slot.hourName || '',
+            subject: slotChanges[slotChanges.length - 1]?.originalSubject || 'שיעור שהתבטל / השתנה',
+            subjectLevel: '',
+            teacher: '',
+            room: '',
             startTime,
             endTime,
             changes: changeNote
@@ -1061,7 +1186,7 @@
         }
       }
       return {
-        date: formatDateIL(dayObj?.date),
+        date: dateStr,
         rawDate: dayObj?.date || '',
         dayName: dayObj?.dayName || dayObj?.day || '',
         lessons,
@@ -1090,6 +1215,21 @@
       });
     }
 
+    function mergeAllChanges(...lists) {
+      const seen = new Set();
+      const out = [];
+      for (const list of lists) {
+        for (const c of (list || [])) {
+          const key = `${c.date}|${c.hour}|${c.originalSubject}|${c.description}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push(c);
+          }
+        }
+      }
+      return out;
+    }
+
     function parseHomework(raw) {
       const d = raw?.data;
       const list = Array.isArray(d) ? d : (Array.isArray(d?.homeWork) ? d.homeWork : (Array.isArray(d?.items) ? d.items : []));
@@ -1105,13 +1245,7 @@
     function parseChangesAndMessages(raw) {
       const d = raw?.data || {};
       return {
-        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => ({
-          date: formatDateIL(c.date) || c.date || 'היום',
-          hour: c.hour ?? c.lessonNumber ?? '—',
-          originalSubject: c.originalSubject || c.subject || c.subjectName || '',
-          newSubject: c.newSubject || '',
-          description: stripHtml(c.description || c.definition || c.remark || c.text || c.title || '')
-        })),
+        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => formatChangeItem(c, formatDateIL(c.date) || c.date || 'היום', c.hour ?? c.lessonNumber ?? '—')),
         events: (Array.isArray(d.events) ? d.events : []).map((e) => ({
           title: e.title || e.eventName || e.subject || 'אירוע',
           description: stripHtml(e.description || e.remark || e.text || ''),
@@ -1260,8 +1394,11 @@
         });
         state.weekIndex = Number(weekIdx);
         state.data.weeklyDays = parseWeeklySchedule(weeklyRaw);
+        const weeklySlotChanges = state.data.weeklyDays.flatMap((d) => d.slotChanges || []);
+        state.data.changes = mergeAllChanges(weeklySlotChanges, state.data.changes);
         state.data.rawSnapshots.weekly = weeklyRaw;
         saveCache();
+        updateBadges();
         renderActiveTab();
       } catch (_) {}
     }
@@ -1290,10 +1427,10 @@
           setStatus('warn', '⚠️ חסר פרופיל');
           setBanner(`
             <div class="alert-box">
-              <div><strong>לא זוהה פרופיל תלמיד אוטומטית מהדפדפן.</strong></div>
-              <div>וודא שאתה מחובר ל-<code>webtop.smartschool.co.il</code> או הזן פרטי תלמיד / כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.</div>
+              <div><strong>לא זוהה פרופיל תלמיד אוטומטית.</strong></div>
+              <div>התחבר לוובטופ או הזן פרטי תלמיד ב-<strong>⚙️ הגדרות</strong>.</div>
               <div class="filter-row">
-                <button class="btn btn-primary" onclick="openWebtopLogin()">🌐 פתח את וובטופ</button>
+                <button class="btn btn-primary" onclick="openWebtopLogin()">🔑 התחבר לוובטופ</button>
                 <button class="btn btn-ghost" onclick="openSettings()">⚙️ הגדרות</button>
                 <button class="btn btn-ghost" onclick="loadAllData()">🔄 נסה שוב</button>
               </div>
@@ -1386,6 +1523,7 @@
 
         const schedule = parseSchedule(scheduleRaw);
         const weeklyDays = parseWeeklySchedule(weeklyRaw);
+        const weeklySlotChanges = weeklyDays.flatMap((d) => d.slotChanges || []);
         const homework = parseHomework(hwRaw);
         const dash = parseChangesAndMessages(changesAllRaw);
         const inbox = parseInboxMessages(inboxRaw);
@@ -1398,7 +1536,7 @@
           weeklyDays,
           events: [...schedule.slotEvents, ...dash.events],
           tests: [...schedule.slotExams, ...dash.exams],
-          changes: [...schedule.slotChanges, ...dash.changes],
+          changes: mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes),
           grades,
           deletedGrades,
           homework,
@@ -1435,7 +1573,7 @@
           <div class="alert-box">
             <div><strong>${isCors ? 'הדפדפן חסם גישה ישירה לשרת וובטופ (CORS).' : escapeHtml(err.message)}</strong></div>
             <div>${isCors
-              ? 'דפדפנים רגילים חוסמים אתר סטטי מלמשוך נתונים ישירות מ-<code>webtopserver.smartschool.co.il</code>. כדי לקבל נתונים חיים בלי שום חסימה השתמש באפליקציית האנדרואיד (APK) או הגדר כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.'
+              ? 'השתמש באפליקציית האנדרואיד (APK) או הגדר כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.'
               : 'פתח את וובטופ כדי להתחבר או בדוק את ההגדרות.'
             }</div>
             <div class="filter-row">
@@ -1592,7 +1730,7 @@
       const xrayCount = state.data.deletedGrades.length + (state.data.hiddenMeta?.hiddenMenusCount || 0) + state.gradeDiffs.length;
       $('badgeGrades').textContent = state.data.grades.length;
       $('badgeHw').textContent = openHw;
-      $('badgeLessons').textContent = state.data.lessons.length;
+      $('badgeLessons').textContent = state.data.changes.length ? `⚡${state.data.changes.length}` : state.data.lessons.length;
       $('badgeTests').textContent = state.data.tests.length + state.data.events.length;
       $('badgeMsgs').textContent = unreadMsgs;
       $('badgeXray').textContent = xrayCount;
@@ -1697,7 +1835,7 @@
         ? state.data.lessons.map((l) => {
             const isNow = live.mode === 'now' && live.lesson === l;
             return `
-              <div class="lesson-item ${isNow ? 'is-now' : ''}">
+              <div class="lesson-item ${isNow ? 'is-now' : l.changes ? 'has-change' : ''}">
                 <div class="lesson-hour">${escapeHtml(l.hour)}</div>
                 <div class="lesson-main">
                   <div class="lesson-subject">${escapeHtml(l.subject)} ${isNow ? '<span class="tag tag-blue" style="margin-right:6px;">עכשיו</span>' : ''}</div>
@@ -1734,12 +1872,12 @@
         ${renderDiffBanner()}
         <div class="stats-grid">
           <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value sensitive">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub sensitive">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
-          <div class="stat-card"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);">⚡ ${state.data.changes.length} שינויים</div>` : ''}</div><div class="stat-icon">📚</div></div>
-          <div class="stat-card"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
-          <div class="stat-card"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
+          <div class="stat-card clickable" onclick="setTab('timetable')"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);font-weight:700;">⚡ ${state.data.changes.length} שינויים בשבוע</div>` : ''}</div><div class="stat-icon">📚</div></div>
+          <div class="stat-card clickable" onclick="setTab('homework')"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
+          <div class="stat-card clickable" onclick="setTab('messages')"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
         </div>
         <div class="grid-2">
-          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">מערכת שבועית</button></div><div class="list-stack">${lessonsHtml}</div></div>
+          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">כל השבוע והשינויים</button></div><div class="list-stack">${lessonsHtml}</div></div>
           <div class="card"><div class="card-header"><div class="card-title">✨ ציונים אחרונים</div><button class="btn btn-ghost" onclick="setTab('grades')">הכל (${state.data.grades.length})</button></div><div class="list-stack">${latestGradesHtml}</div></div>
         </div>
       `;
@@ -1895,35 +2033,154 @@
       $('detailModal').classList.remove('hidden');
     }
 
+    function renderFullWeekGrid(days, todayDow) {
+      const hourSet = new Set();
+      const timeByHour = {};
+      for (const d of days) {
+        for (const l of (d.lessons || [])) {
+          const h = Number(l.hour);
+          if (!Number.isNaN(h)) {
+            hourSet.add(h);
+            if (!timeByHour[h] && l.startTime) {
+              timeByHour[h] = `${l.startTime}–${l.endTime}`;
+            }
+          }
+        }
+      }
+      const hours = [...hourSet].sort((a, b) => a - b);
+      if (!hours.length) {
+        return `<div class="empty-state">אין שיעורים להצגה בשבוע זה</div>`;
+      }
+
+      const headersHtml = days.map((d, idx) => {
+        const isToday = state.weekIndex === 0 && idx === todayDow;
+        const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+        return `
+          <th class="${isToday ? 'today-col' : ''}">
+            <div>${escapeHtml(d.dayLabel)} ${hasChange ? '⚡' : ''}</div>
+            <div style="font-size:0.72rem;font-weight:500;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
+          </th>
+        `;
+      }).join('');
+
+      const rowsHtml = hours.map((h) => {
+        const cellsHtml = days.map((d) => {
+          const slotLessons = (d.lessons || []).filter((l) => Number(l.hour) === h);
+          if (!slotLessons.length) {
+            return `<td style="text-align:center;color:var(--text-muted);opacity:0.35;">—</td>`;
+          }
+          const cards = slotLessons.map((l) => `
+            <div class="week-slot-card ${l.changes ? 'slot-changed' : ''}">
+              <div class="week-slot-title">${escapeHtml(l.subject)}</div>
+              ${l.teacher ? `<div class="week-slot-sub">👤 ${escapeHtml(l.teacher)}</div>` : ''}
+              ${l.room ? `<div class="week-slot-sub">🚪 ${escapeHtml(l.room)}</div>` : ''}
+              ${l.changes ? `<div class="week-slot-change">⚡ ${escapeHtml(l.changes)}</div>` : ''}
+            </div>
+          `).join('');
+          return `<td>${cards}</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="week-hour-cell">
+              <div>שעה ${h}</div>
+              ${timeByHour[h] ? `<div style="font-size:0.66rem;font-weight:500;color:var(--text-muted);">${escapeHtml(timeByHour[h])}</div>` : ''}
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="week-grid-wrap">
+          <table class="week-grid-table">
+            <thead>
+              <tr>
+                <th class="week-hour-cell">שעה</th>
+                ${headersHtml}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderTimetable() {
       const changesHtml = state.data.changes.length
         ? state.data.changes.map((c) => `
-            <div class="lesson-item">
-              <div class="lesson-hour">${escapeHtml(c.hour)}</div>
+            <div class="lesson-item has-change">
+              <div class="lesson-hour" style="background:var(--warning-soft);color:var(--warning);">${escapeHtml(c.hour)}</div>
               <div class="lesson-main">
-                <div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div>
+                <div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי במערכת')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div>
                 <div class="lesson-meta">📅 ${escapeHtml(c.date)} • ${escapeHtml(c.description)}</div>
               </div>
+              <span class="tag tag-yellow">⚡ שינוי</span>
             </div>
           `).join('')
-        : `<div class="empty-state">אין שינויי מערכת מדווחים 🎉</div>`;
+        : `<div class="empty-state">אין שינויי מערכת מדווחים לשבוע זה 🎉</div>`;
 
       const hasWeekly = state.data.weeklyDays && state.data.weeklyDays.length > 0;
       const todayDow = new Date().getDay();
       let scheduleCardHtml = '';
 
-      if (hasWeekly && state.timetableView === 'week') {
-        const dayObj = state.data.weeklyDays[state.selectedDayIdx] || state.data.weeklyDays[0];
-        const dayPills = state.data.weeklyDays.map((d, idx) => `
-          <button class="day-pill ${state.selectedDayIdx === idx ? 'active' : ''} ${state.weekIndex === 0 && idx === todayDow ? 'is-today' : ''}" onclick="state.selectedDayIdx=${idx};renderActiveTab();">
-            <div>${escapeHtml(d.dayLabel)}</div>
-            <div style="font-size:0.66rem;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
-          </button>
-        `).join('');
+      if (hasWeekly) {
+        const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
+        let bodyHtml = '';
 
-        const dayLessons = dayObj?.lessons?.length
-          ? dayObj.lessons.map((l) => `
-              <div class="lesson-item">
+        if (state.timetableView === 'allweek') {
+          bodyHtml = renderFullWeekGrid(state.data.weeklyDays, todayDow);
+        } else {
+          const dayObj = state.data.weeklyDays[state.selectedDayIdx] || state.data.weeklyDays[0];
+          const dayPills = state.data.weeklyDays.map((d, idx) => {
+            const hasDayChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+            return `
+              <button class="day-pill ${state.selectedDayIdx === idx ? 'active' : ''} ${state.weekIndex === 0 && idx === todayDow ? 'is-today' : ''} ${hasDayChange ? 'has-day-change' : ''}" onclick="state.selectedDayIdx=${idx};renderActiveTab();">
+                <div>${escapeHtml(d.dayLabel)}</div>
+                <div style="font-size:0.66rem;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
+              </button>
+            `;
+          }).join('');
+
+          const dayLessons = dayObj?.lessons?.length
+            ? dayObj.lessons.map((l) => `
+                <div class="lesson-item ${l.changes ? 'has-change' : ''}">
+                  <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                  <div class="lesson-main">
+                    <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                    <div class="lesson-meta">
+                      ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                      ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                      ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                    </div>
+                    ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+                  </div>
+                </div>
+              `).join('')
+            : `<div class="empty-state">אין שיעורים ביום זה 🎉</div>`;
+
+          bodyHtml = `<div class="day-pills">${dayPills}</div><div class="list-stack">${dayLessons}</div>`;
+        }
+
+        scheduleCardHtml = `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗓️ מערכת שבועית (${weekLabel})</div>
+              <div class="filter-row">
+                <button class="filter-btn ${state.timetableView === 'allweek' ? 'active' : ''}" onclick="state.timetableView='allweek';renderActiveTab();">כל השבוע (א׳–ו׳)</button>
+                <button class="filter-btn ${state.timetableView === 'day' ? 'active' : ''}" onclick="state.timetableView='day';renderActiveTab();">יום בודד</button>
+                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ קודם</button>
+                ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
+                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">הבא ▶</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      } else {
+        const lessonsHtml = state.data.lessons.length
+          ? state.data.lessons.map((l) => `
+              <div class="lesson-item ${l.changes ? 'has-change' : ''}">
                 <div class="lesson-hour">${escapeHtml(l.hour)}</div>
                 <div class="lesson-main">
                   <div class="lesson-subject">${escapeHtml(l.subject)}</div>
@@ -1936,44 +2193,18 @@
                 </div>
               </div>
             `).join('')
-          : `<div class="empty-state">אין שיעורים ביום זה 🎉</div>`;
-
-        scheduleCardHtml = `
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🗓️ מערכת שבועית (${state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`})</div>
-              <div class="filter-row">
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ שבוע קודם</button>
-                ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">שבוע הבא ▶</button>
-              </div>
-            </div>
-            <div class="day-pills">${dayPills}</div>
-            <div class="list-stack">${dayLessons}</div>
-          </div>
-        `;
-      } else {
-        const lessonsHtml = state.data.lessons.length
-          ? state.data.lessons.map((l) => `
-              <div class="lesson-item">
-                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-                <div class="lesson-main">
-                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                  <div class="lesson-meta">
-                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            `).join('')
           : `<div class="empty-state">אין שיעורים להיום</div>`;
         scheduleCardHtml = `<div class="card"><div class="card-header"><div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div></div><div class="list-stack">${lessonsHtml}</div></div>`;
       }
 
       return `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚡ שינויי מערכת והתראות (${state.data.changes.length})</div>
+          </div>
+          <div class="list-stack">${changesHtml}</div>
+        </div>
         ${scheduleCardHtml}
-        <div class="card"><div class="card-header"><div class="card-title">⚡ שינויים והודעות מערכת</div></div><div class="list-stack">${changesHtml}</div></div>
       `;
     }
 
@@ -2135,7 +2366,7 @@
       return `
         ${renderDiffBanner()}
         <div class="card">
-          <div class="card-header"><div class="card-title">🪪 פרופיל נוכחי (נשמר מקומית בדפדפן)</div></div>
+          <div class="card-header"><div class="card-title">🪪 פרופיל נוכחי (נשמר מקומית)</div></div>
           <pre class="code-box sensitive">${escapeHtml(JSON.stringify(state.config, null, 2))}</pre>
         </div>
         <div class="card"><div class="card-header"><div class="card-title">🗑️ ציונים מחוקים ב-API</div></div><div class="list-stack">${delHtml}</div></div>
