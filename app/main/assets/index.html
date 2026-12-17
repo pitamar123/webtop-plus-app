@@ -437,6 +437,7 @@
     th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
     th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
 
+    /* Webtop-style Letter Day Selector Bar (א | ב | ג | ד | ה | ו) */
     .wt-day-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -478,6 +479,10 @@
       box-shadow: 0 4px 14px rgba(77, 182, 172, 0.35);
     }
 
+    .wt-day-btn.has-lessons {
+      color: var(--text);
+    }
+
     .wt-day-btn.has-change-dot::after {
       content: '';
       width: 6px;
@@ -486,6 +491,79 @@
       background: var(--warning);
       position: absolute;
       bottom: 3px;
+    }
+
+    /* Full Week Grid Table */
+    .week-grid-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .week-grid-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .week-grid-table th {
+      background: var(--bg-card);
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .week-grid-table th.today-col {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .week-grid-table td {
+      vertical-align: top;
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      font-size: 0.79rem;
+    }
+
+    .week-hour-cell {
+      width: 68px;
+      text-align: center !important;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .week-slot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 7px;
+      margin-bottom: 5px;
+    }
+
+    .week-slot-card:last-child { margin-bottom: 0; }
+
+    .week-slot-card.slot-changed {
+      border-color: rgba(245, 158, 11, 0.7);
+      background: var(--warning-soft);
+    }
+
+    .week-slot-title { font-weight: 800; font-size: 0.82rem; line-height: 1.3; }
+    .week-slot-sub { color: var(--text-muted); font-size: 0.71rem; margin-top: 2px; }
+    .week-slot-change {
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.7rem;
+      line-height: 1.3;
     }
 
     .hw-item {
@@ -743,7 +821,8 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v10';
+    const CACHE_KEY = 'webtop_plus_cache_v11';
+    const WEEKLY_STRATEGY_KEY = 'webtop_plus_weekly_strategy_v1';
     const BAG_KEY = 'webtop_plus_bag_v2';
     const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
@@ -848,6 +927,7 @@
         periodName: ''
       },
       activeTab: 'dashboard',
+      timetableView: 'day', // 'day' (א-ו bar) | 'allweek' (full grid)
       weekIndex: 0,
       selectedDayIdx: Math.min(Math.max(new Date().getDay(), 0), 5),
       hwFilter: 'all',
@@ -855,7 +935,7 @@
       gradeSubjectFilter: 'all',
       gradeSearch: '',
       msgSearch: '',
-      xrayRawKey: 'weekly',
+      xrayRawKey: 'probes',
       lastSyncedAt: '',
       gradeDiffs: [],
       packedBag: JSON.parse(localStorage.getItem(BAG_KEY) || '{}'),
@@ -865,6 +945,7 @@
         scheduleDate: '',
         lessons: [],
         weeklyDays: [],
+        weeklySource: '',
         events: [],
         homework: [],
         grades: [],
@@ -1041,9 +1122,25 @@
     function formatChangeItem(ch, dateStr, hourVal, fallbackSubject = '') {
       const origSubj = ch.originalSubject || ch.subject || ch.subjectName || fallbackSubject || '';
       const newSubj = ch.newSubject || '';
-      const newTeacher = ch.newTeacher || ch.teacherName || '';
-      const desc = stripHtml(ch.description || ch.definition || ch.remark || ch.text || ch.title || '');
-      const parts = [desc, newSubj ? `במקום: ${newSubj}` : '', newTeacher ? `מורה: ${newTeacher}` : ''].filter(Boolean);
+      const subTeacher = ch.newTeacher || ch.teacherName || [ch.privateName, ch.lastName].filter(Boolean).join(' ');
+      const flags = [];
+      if (ch.isClassCancel) flags.push('ביטול שיעור');
+      else if (ch.isFillUp) flags.push(stripHtml(ch.definition || 'מילוי מקום'));
+      else if (ch.isClassMove) flags.push(stripHtml(ch.definition || 'הזזת שיעור'));
+      else if (ch.isRoomChange) flags.push('שינוי חדר');
+      else if (ch.isAddition) flags.push('תוספת שיעור');
+      else if (ch.definition) flags.push(stripHtml(ch.definition));
+      else if (ch.type) flags.push(stripHtml(ch.type));
+
+      const desc = stripHtml(ch.description || ch.remark || ch.note || ch.text || ch.title || '');
+      const parts = [
+        ...flags,
+        desc && !flags.includes(desc) ? desc : '',
+        newSubj ? `במקום: ${newSubj}` : '',
+        subTeacher ? `מורה: ${subTeacher}` : '',
+        ch.isRoomChange && ch.room ? `חדר: ${ch.room}` : ''
+      ].filter(Boolean);
+
       return {
         date: dateStr || formatDateIL(ch.date) || 'היום',
         hour: hourVal ?? ch.hour ?? ch.lessonNumber ?? '—',
@@ -1063,6 +1160,24 @@
         }
       }
       return [];
+    }
+
+    function resolveZeroBasedDayIndex(dayObj, fallbackIdx = 0) {
+      // 1. Prefer real calendar weekday from date (0=Sun..5=Fri)
+      if (dayObj?.date) {
+        const dt = new Date(dayObj.date);
+        if (!Number.isNaN(dt.getTime())) {
+          const dow = dt.getDay();
+          if (dow >= 0 && dow <= 5) return dow;
+        }
+      }
+      // 2. Webtop dayIndex is 1-based (1=Sun..6=Fri)
+      const rawDayIdx = dayObj?.dayIndex ?? dayObj?.dayOfWeek ?? dayObj?.day;
+      if (typeof rawDayIdx === 'number') {
+        if (rawDayIdx >= 1 && rawDayIdx <= 6) return rawDayIdx - 1;
+        if (rawDayIdx === 0) return 0;
+      }
+      return Math.max(0, Math.min(5, fallbackIdx));
     }
 
     function parseDayObject(dayObj, fallbackIdx = 0) {
@@ -1106,9 +1221,13 @@
           }
         }
 
-        const changeNote = parsedSlotChanges.join(' • ');
+        const slotChangeNote = [...new Set(parsedSlotChanges)].join(' • ');
         if (items.length) {
           for (const item of items) {
+            const itemChanges = Array.isArray(item.changes)
+              ? item.changes.map((ch) => formatChangeItem(ch, dateStr || 'היום', slot.hour, item.subject || firstSubj).description)
+              : [];
+            const combinedNote = [...new Set([...itemChanges, ...parsedSlotChanges])].join(' • ') || slotChangeNote;
             lessons.push({
               hour: slot.hour,
               hourName: slot.hourName || '',
@@ -1120,10 +1239,10 @@
               studyGroupID: item.studyGroupID ?? null,
               startTime,
               endTime,
-              changes: changeNote
+              changes: combinedNote
             });
           }
-        } else if (changeNote) {
+        } else if (slotChangeNote) {
           lessons.push({
             hour: slot.hour,
             hourName: slot.hourName || '',
@@ -1133,15 +1252,20 @@
             room: '',
             startTime,
             endTime,
-            changes: changeNote
+            changes: slotChangeNote
           });
         }
       }
 
-      const rawDayIdx = dayObj?.dayIndex ?? dayObj?.dayOfWeek ?? dayObj?.day;
-      const resolvedIdx = (typeof rawDayIdx === 'number' && rawDayIdx >= 0 && rawDayIdx <= 5)
-        ? rawDayIdx
-        : fallbackIdx;
+      // Sort by actual start time (so e.g. 10:10 "בוקר טוב" hour 12 sits between hour 2 and 3)
+      lessons.sort((a, b) => {
+        const ma = timeToMinutes(a.startTime);
+        const mb = timeToMinutes(b.startTime);
+        if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+        return Number(a.hour) - Number(b.hour);
+      });
+
+      const resolvedIdx = resolveZeroBasedDayIndex(dayObj, fallbackIdx);
       const letter = DAY_LETTERS[resolvedIdx] || String(resolvedIdx + 1);
       return {
         date: dateStr,
@@ -1182,9 +1306,7 @@
       const days = extractDaysArrayFromScheduleResponse(weeklyRaw);
       days.forEach((rawDay, idx) => {
         const parsed = parseDayObject(rawDay, idx);
-        const targetIdx = (typeof parsed.dayIndex === 'number' && parsed.dayIndex >= 0 && parsed.dayIndex <= 5)
-          ? parsed.dayIndex
-          : idx;
+        const targetIdx = parsed.dayIndex;
         if (week[targetIdx]) {
           week[targetIdx] = { ...parsed, dayIndex: targetIdx, letter: DAY_LETTERS[targetIdx] };
         }
@@ -1314,6 +1436,189 @@
       };
     }
 
+    function extractScheduleModuleIds(initRaw) {
+      const ids = [];
+      const walk = (items) => {
+        if (!Array.isArray(items)) return;
+        for (const m of items) {
+          const hay = `${m.title || ''} ${m.moduleFile || ''} ${m.name || ''}`.toLowerCase();
+          if (hay.includes('מערכת') || hay.includes('sched') || hay.includes('time') || hay.includes('shotef')) {
+            if (m.id && !ids.includes(Number(m.id))) ids.push(Number(m.id));
+          }
+          if (Array.isArray(m.subItems)) walk(m.subItems);
+        }
+      };
+      walk(initRaw?.data?.menuItems);
+      return ids;
+    }
+
+    function buildWeeklyCandidates(cfg, weekIdx, initRaw) {
+      const discoveredIds = extractScheduleModuleIds(initRaw);
+      const moduleIds = [...new Set([...discoveredIds, 10, 1, 2])];
+      const candidates = [];
+
+      // Saved winning strategy goes first for instant loads
+      try {
+        const saved = JSON.parse(localStorage.getItem(WEEKLY_STRATEGY_KEY) || 'null');
+        if (saved && saved.endpoint) {
+          candidates.push({
+            label: `saved:${saved.label}`,
+            endpoint: saved.endpoint,
+            body: { ...saved.bodyTemplate, weekIndex: Number(weekIdx) }
+          });
+        }
+      } catch (_) {}
+
+      // 1. GetPupilScheduale with viewType 1 (week), 2 (permanent), and discovered moduleIDs
+      for (const modId of moduleIds) {
+        for (const vt of [1, 2]) {
+          candidates.push({
+            label: `PupilCard vt=${vt} mod=${modId}`,
+            endpoint: '/PupilCard/GetPupilScheduale',
+            body: {
+              weekIndex: Number(weekIdx),
+              viewType: vt,
+              studyYear: Number(cfg.studyYear),
+              studentID: cfg.studentID,
+              classCode: Number(cfg.classCode),
+              moduleID: modId
+            }
+          });
+        }
+      }
+
+      // 2. Alternative schedule endpoints used across Webtop versions
+      candidates.push(
+        {
+          label: 'ShotefSchedualeData',
+          endpoint: '/dashboard/ShotefSchedualeData',
+          body: {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID,
+            weekIndex: Number(weekIdx)
+          }
+        },
+        {
+          label: 'Shotef/GetPupilScheduale',
+          endpoint: '/Shotef/GetPupilScheduale',
+          body: {
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            classNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            weekIndex: Number(weekIdx),
+            viewType: 1
+          }
+        },
+        {
+          label: 'schedule/GetSchedule',
+          endpoint: '/schedule/GetSchedule',
+          body: {
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            classNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            weekIndex: Number(weekIdx),
+            viewType: 1
+          }
+        },
+        {
+          label: 'schedule/GetPupilSchedule',
+          endpoint: '/schedule/GetPupilSchedule',
+          body: {
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            classNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            weekIndex: Number(weekIdx),
+            viewType: 1
+          }
+        },
+        {
+          label: 'PupilCard vt=0 mod=10 (fallback)',
+          endpoint: '/PupilCard/GetPupilScheduale',
+          body: {
+            weekIndex: Number(weekIdx),
+            viewType: 0,
+            studyYear: Number(cfg.studyYear),
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            moduleID: 10
+          }
+        }
+      );
+
+      // Deduplicate identical endpoint+body
+      const seen = new Set();
+      return candidates.filter((c) => {
+        const k = `${c.endpoint}|${JSON.stringify(c.body)}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
+    async function fetchFullWeekSmart(weekIdx, initRaw) {
+      const cfg = state.config;
+      const candidates = buildWeeklyCandidates(cfg, weekIdx, initRaw);
+      const probeLog = [];
+      let bestRaw = null;
+      let bestDayCount = 0;
+      let bestLabel = '';
+
+      for (const c of candidates) {
+        try {
+          const res = await webtopPost(c.endpoint, c.body);
+          const days = extractDaysArrayFromScheduleResponse(res);
+          const daysWithLessons = days.filter((d) => {
+            const parsed = parseDayObject(d, 0);
+            return parsed.lessons.length > 0;
+          }).length;
+
+          probeLog.push({
+            label: c.label,
+            endpoint: c.endpoint,
+            viewType: c.body.viewType,
+            moduleID: c.body.moduleID,
+            status: res?.status ?? null,
+            daysReturned: days.length,
+            daysWithLessons,
+            errorDescription: res?.errorDescription || res?.message || null
+          });
+
+          if (days.length > bestDayCount) {
+            bestRaw = res;
+            bestDayCount = days.length;
+            bestLabel = c.label;
+          }
+
+          if (days.length > 1) {
+            try {
+              localStorage.setItem(WEEKLY_STRATEGY_KEY, JSON.stringify({
+                label: c.label,
+                endpoint: c.endpoint,
+                bodyTemplate: c.body
+              }));
+            } catch (_) {}
+            break;
+          }
+        } catch (err) {
+          if (err.status === 401 || err.status === 403) throw err;
+          probeLog.push({
+            label: c.label,
+            endpoint: c.endpoint,
+            error: err.message
+          });
+        }
+      }
+
+      return { weeklyRaw: bestRaw, bestDayCount, bestLabel, probeLog };
+    }
+
     function computeGradeDiffs(currentGrades, periodId) {
       if (!currentGrades.length) return [];
       const key = `webtop_snapshot_${periodId || 'default'}`;
@@ -1375,38 +1680,26 @@
     }
 
     async function fetchWeekly(weekIdx = 0) {
-      const cfg = state.config;
-      if (!cfg.studentID) return;
+      if (!state.config.studentID) return;
+      setStatus('sync', '🔄 טוען שבוע...');
       try {
-        const weeklyRaw = await webtopPost('/PupilCard/GetPupilScheduale', {
-          weekIndex: Number(weekIdx),
-          viewType: 0,
-          studyYear: Number(cfg.studyYear),
-          studentID: cfg.studentID,
-          id: cfg.studentID,
-          classCode: Number(cfg.classCode),
-          ClassCode: Number(cfg.classCode),
-          classNumber: Number(cfg.classNumber),
-          ClassNumber: Number(cfg.classNumber),
-          institutionCode: Number(cfg.institutionCode),
-          moduleID: 10
-        });
-        if (weeklyRaw && weeklyRaw.status !== false) {
-          state.weekIndex = Number(weekIdx);
-          const todayObj = {
-            date: state.data.scheduleDate,
-            lessons: state.data.lessons,
-            slotChanges: []
-          };
-          state.data.weeklyDays = buildWeeklyDays(weeklyRaw, weekIdx === 0 ? todayObj : null);
-          const weeklySlotChanges = state.data.weeklyDays.flatMap((d) => d.slotChanges || []);
-          state.data.changes = mergeAllChanges(weeklySlotChanges, state.data.changes);
-          state.data.rawSnapshots.weekly = weeklyRaw;
-          saveCache();
-          updateBadges();
-        }
+        const initRaw = state.data.rawSnapshots?.init || null;
+        const { weeklyRaw, bestLabel, probeLog } = await fetchFullWeekSmart(weekIdx, initRaw);
+        state.weekIndex = Number(weekIdx);
+        const todayObj = weekIdx === 0 ? { date: state.data.scheduleDate, lessons: state.data.lessons, slotChanges: [] } : null;
+        state.data.weeklyDays = buildWeeklyDays(weeklyRaw, todayObj);
+        state.data.weeklySource = bestLabel;
+        const weeklySlotChanges = state.data.weeklyDays.flatMap((d) => d.slotChanges || []);
+        state.data.changes = mergeAllChanges(weeklySlotChanges, state.data.changes);
+        state.data.rawSnapshots.weekly = weeklyRaw;
+        state.data.rawSnapshots.probes = { weekIndex: Number(weekIdx), bestLabel, probeLog };
+        saveCache();
+        setStatus('live', `🟢 עודכן ${state.lastSyncedAt || ''}`);
+        updateBadges();
         renderActiveTab();
-      } catch (_) {}
+      } catch (_) {
+        setStatus('live', `🟢 עודכן ${state.lastSyncedAt || ''}`);
+      }
     }
 
     async function loadAllData() {
@@ -1455,7 +1748,7 @@
           }
         };
 
-        const [gradesRaw, scheduleRaw, weeklyRaw, hwRaw, changesAllRaw, inboxRaw, disciplineRaw, initRaw] = await Promise.all([
+        const [gradesRaw, scheduleRaw, hwRaw, changesAllRaw, inboxRaw, disciplineRaw, initRaw] = await Promise.all([
           safePost('/PupilCard/GetPupilGrades', {
             classCode: Number(cfg.classCode),
             moduleID: 6,
@@ -1472,19 +1765,6 @@
             ClassCode: Number(cfg.classCode),
             ClassNumber: Number(cfg.classNumber),
             id: cfg.studentID
-          }),
-          safePost('/PupilCard/GetPupilScheduale', {
-            weekIndex: 0,
-            viewType: 0,
-            studyYear: Number(cfg.studyYear),
-            studentID: cfg.studentID,
-            id: cfg.studentID,
-            classCode: Number(cfg.classCode),
-            ClassCode: Number(cfg.classCode),
-            classNumber: Number(cfg.classNumber),
-            ClassNumber: Number(cfg.classNumber),
-            institutionCode: Number(cfg.institutionCode),
-            moduleID: 10
           }),
           safePost('/dashboard/GetHomeWork', {
             ClassCode: Number(cfg.classCode),
@@ -1519,6 +1799,8 @@
           safePost('/Menu/GetInitData', {})
         ]);
 
+        const { weeklyRaw, bestLabel, probeLog } = await fetchFullWeekSmart(state.weekIndex, initRaw);
+
         if (gradesRaw?.status === false && scheduleRaw?.status === false && !weeklyRaw) {
           if (window.WebtopApp) {
             window.WebtopApp.openLogin(false);
@@ -1545,6 +1827,7 @@
           scheduleDate: schedule.date || state.data.scheduleDate,
           lessons: schedule.lessons.length ? schedule.lessons : state.data.lessons,
           weeklyDays,
+          weeklySource: bestLabel,
           events: [...schedule.slotEvents, ...dash.events],
           tests: [...schedule.slotExams, ...dash.exams],
           changes: mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes),
@@ -1556,14 +1839,15 @@
           counters: hiddenMeta.counters,
           hiddenMeta,
           rawSnapshots: {
-            grades: gradesRaw,
-            schedule: scheduleRaw,
+            probes: { weekIndex: Number(state.weekIndex), bestLabel, discoveredMenuIds: extractScheduleModuleIds(initRaw), probeLog },
             weekly: weeklyRaw,
+            schedule: scheduleRaw,
+            init: initRaw,
+            grades: gradesRaw,
             homework: hwRaw,
             changes: changesAllRaw,
             inbox: inboxRaw,
-            discipline: disciplineRaw,
-            init: initRaw
+            discipline: disciplineRaw
           }
         };
 
@@ -2044,6 +2328,84 @@
       $('detailModal').classList.remove('hidden');
     }
 
+    function renderFullWeekGrid(days, todayDow) {
+      const hourSet = new Set();
+      const timeByHour = {};
+      for (const d of days) {
+        for (const l of (d.lessons || [])) {
+          const h = Number(l.hour);
+          if (!Number.isNaN(h)) {
+            hourSet.add(h);
+            if (!timeByHour[h] && l.startTime) {
+              timeByHour[h] = `${l.startTime}–${l.endTime}`;
+            }
+          }
+        }
+      }
+      const hours = [...hourSet].sort((a, b) => {
+        const ma = timeToMinutes((timeByHour[a] || '').split('–')[0]);
+        const mb = timeToMinutes((timeByHour[b] || '').split('–')[0]);
+        if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+        return a - b;
+      });
+      if (!hours.length) {
+        return `<div class="empty-state">אין שיעורים להצגה בשבוע זה</div>`;
+      }
+
+      const headersHtml = days.map((d, idx) => {
+        const isToday = state.weekIndex === 0 && idx === todayDow;
+        const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+        return `
+          <th class="${isToday ? 'today-col' : ''}">
+            <div>יום ${escapeHtml(d.letter)} ${hasChange ? '⚡' : ''}</div>
+            <div style="font-size:0.72rem;font-weight:500;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
+          </th>
+        `;
+      }).join('');
+
+      const rowsHtml = hours.map((h) => {
+        const cellsHtml = days.map((d) => {
+          const slotLessons = (d.lessons || []).filter((l) => Number(l.hour) === h);
+          if (!slotLessons.length) {
+            return `<td style="text-align:center;color:var(--text-muted);opacity:0.35;">—</td>`;
+          }
+          const cards = slotLessons.map((l) => `
+            <div class="week-slot-card ${l.changes ? 'slot-changed' : ''}">
+              <div class="week-slot-title">${escapeHtml(l.subject)}</div>
+              ${l.teacher ? `<div class="week-slot-sub">👤 ${escapeHtml(l.teacher)}</div>` : ''}
+              ${l.room ? `<div class="week-slot-sub">🚪 ${escapeHtml(l.room)}</div>` : ''}
+              ${l.changes ? `<div class="week-slot-change">⚡ ${escapeHtml(l.changes)}</div>` : ''}
+            </div>
+          `).join('');
+          return `<td>${cards}</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="week-hour-cell">
+              <div>שעה ${h}</div>
+              ${timeByHour[h] ? `<div style="font-size:0.66rem;font-weight:500;color:var(--text-muted);">${escapeHtml(timeByHour[h])}</div>` : ''}
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="week-grid-wrap">
+          <table class="week-grid-table">
+            <thead>
+              <tr>
+                <th class="week-hour-cell">שעה</th>
+                ${headersHtml}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderTimetable() {
       const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
       const baseDays = (state.data.weeklyDays && state.data.weeklyDays.length === 6)
@@ -2051,7 +2413,7 @@
         : createEmptyWeekDays();
 
       const days = baseDays.map((d, idx) => {
-        if (idx === todayIdx && (!d.lessons || !d.lessons.length) && state.data.lessons.length) {
+        if (state.weekIndex === 0 && idx === todayIdx && (!d.lessons || !d.lessons.length) && state.data.lessons.length) {
           return { ...d, date: state.data.scheduleDate || d.date, lessons: state.data.lessons };
         }
         return d;
@@ -2059,40 +2421,50 @@
 
       const safeIdx = Math.max(0, Math.min(state.selectedDayIdx, days.length - 1));
       const activeDay = days[safeIdx] || days[0];
+      const loadedDaysCount = days.filter((d) => d.lessons && d.lessons.length > 0).length;
+      const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
 
-      const letterBarHtml = `
-        <div class="wt-day-bar" role="tablist" aria-label="בחירת יום בשבוע">
-          ${days.map((d, idx) => {
-            const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
-            return `
-              <button
-                type="button"
-                class="wt-day-btn ${idx === safeIdx ? 'active' : ''} ${hasChange ? 'has-change-dot' : ''}"
-                onclick="state.selectedDayIdx=${idx};renderActiveTab();"
-                title="יום ${escapeHtml(d.letter)} ${escapeHtml(d.date || '')}"
-              >${escapeHtml(d.letter)}</button>
-            `;
-          }).join('')}
-        </div>
-      `;
+      let scheduleBodyHtml = '';
+      if (state.timetableView === 'allweek') {
+        scheduleBodyHtml = renderFullWeekGrid(days, todayIdx);
+      } else {
+        const letterBarHtml = `
+          <div class="wt-day-bar" role="tablist" aria-label="בחירת יום בשבוע">
+            ${days.map((d, idx) => {
+              const hasLessons = d.lessons && d.lessons.length > 0;
+              const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+              return `
+                <button
+                  type="button"
+                  class="wt-day-btn ${idx === safeIdx ? 'active' : ''} ${hasLessons ? 'has-lessons' : ''} ${hasChange ? 'has-change-dot' : ''}"
+                  onclick="state.selectedDayIdx=${idx};renderActiveTab();"
+                  title="יום ${escapeHtml(d.letter)} ${escapeHtml(d.date || '')}"
+                >${escapeHtml(d.letter)}</button>
+              `;
+            }).join('')}
+          </div>
+        `;
 
-      const dayLessons = activeDay?.lessons || [];
-      const lessonsHtml = dayLessons.length
-        ? dayLessons.map((l) => `
-            <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-              <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-              <div class="lesson-main">
-                <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                <div class="lesson-meta">
-                  ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                  ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                  ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+        const dayLessons = activeDay?.lessons || [];
+        const lessonsHtml = dayLessons.length
+          ? dayLessons.map((l) => `
+              <div class="lesson-item ${l.changes ? 'has-change' : ''}">
+                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                  ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
                 </div>
-                ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
               </div>
-            </div>
-          `).join('')
-        : `<div class="empty-state">השרת של וובטופ לא החזיר נתונים ליום ${escapeHtml(activeDay?.letter || '')}</div>`;
+            `).join('')
+          : `<div class="empty-state">אין נתונים זמינים ליום ${escapeHtml(activeDay?.letter || '')}${loadedDaysCount <= 1 ? ' • בדוק את לשונית probes ו-init ברנטגן API כדי לראות אילו נקודות קצה השרת אישר' : ''}</div>`;
+
+        scheduleBodyHtml = `${letterBarHtml}<div class="list-stack">${lessonsHtml}</div>`;
+      }
 
       const changesHtml = state.data.changes.length
         ? state.data.changes.map((c) => `
@@ -2110,10 +2482,16 @@
       return `
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🗓️ יום ${escapeHtml(activeDay?.letter || '')} ${activeDay?.date ? `(${escapeHtml(activeDay.date)})` : ''}</div>
+            <div class="card-title">🗓️ ${state.timetableView === 'allweek' ? `מערכת שבועית (${weekLabel})` : `יום ${escapeHtml(activeDay?.letter || '')} ${activeDay?.date ? `(${escapeHtml(activeDay.date)})` : ''} • ${weekLabel}`}</div>
+            <div class="filter-row">
+              <button class="filter-btn ${state.timetableView === 'day' ? 'active' : ''}" onclick="state.timetableView='day';renderActiveTab();">א׳–ו׳</button>
+              <button class="filter-btn ${state.timetableView === 'allweek' ? 'active' : ''}" onclick="state.timetableView='allweek';renderActiveTab();">טבלת שבוע</button>
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀</button>
+              ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">▶</button>
+            </div>
           </div>
-          ${letterBarHtml}
-          <div class="list-stack">${lessonsHtml}</div>
+          ${scheduleBodyHtml}
         </div>
         <div class="card">
           <div class="card-header">
@@ -2274,6 +2652,35 @@
       return `<div class="card"><div class="card-header"><div class="card-title">📌 התנהגות ומשמעת</div></div><div class="list-stack">${listHtml}</div></div>`;
     }
 
+    function copyXrayJson() {
+      const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
+      const text = JSON.stringify(rawData, null, 2);
+      const btn = $('copyXrayBtn');
+      const done = () => {
+        if (btn) {
+          btn.textContent = '✅ הועתק!';
+          setTimeout(() => { btn.textContent = '📋 העתק JSON'; }, 1600);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
     function renderXray() {
       const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
       const delHtml = state.data.deletedGrades.length
@@ -2290,8 +2697,12 @@
           <div class="card-header">
             <div class="card-title">🧬 JSON גולמי</div>
             <div class="filter-row">
-              ${['grades', 'schedule', 'weekly', 'homework', 'inbox', 'changes', 'discipline', 'init'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
+              <button class="btn btn-primary" id="copyXrayBtn" type="button" onclick="copyXrayJson()">📋 העתק JSON</button>
+              <button class="btn btn-ghost" type="button" onclick="localStorage.removeItem('${WEEKLY_STRATEGY_KEY}');fetchWeekly(state.weekIndex);">🔍 סרוק שבוע מחדש</button>
             </div>
+          </div>
+          <div class="filter-row" style="margin-bottom:10px;">
+            ${['probes', 'init', 'weekly', 'schedule', 'grades', 'homework', 'inbox', 'changes', 'discipline'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
           </div>
           <pre class="code-box">${escapeHtml(JSON.stringify(rawData, null, 2))}</pre>
         </div>
