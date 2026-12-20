@@ -76,7 +76,6 @@ public class WebtopWidgetProvider extends AppWidgetProvider {
             }
             views.setTextViewText(R.id.widgetStatus, statusText);
 
-            // Collect all changes for today (shown at any hour — before, during, or after school)
             Set<String> changeLines = new LinkedHashSet<>();
             JSONArray todayChanges = obj.optJSONArray("todayChanges");
             if (todayChanges != null) {
@@ -88,7 +87,6 @@ public class WebtopWidgetProvider extends AppWidgetProvider {
                 }
             }
 
-            // Build the complete schedule for today regardless of time of day
             JSONArray lessons = obj.optJSONArray("lessons");
             StringBuilder scheduleSb = new StringBuilder();
             if (lessons != null && lessons.length() > 0) {
@@ -146,4 +144,3 @@ public class WebtopWidgetProvider extends AppWidgetProvider {
         manager.updateAppWidget(widgetId, views);
     }
 }
-
