@@ -80,7 +80,6 @@
 
     .app-layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
 
-    /* Sidebar - Corporate Navigation */
     .sidebar {
       background: var(--bg-elevated);
       border-left: 1px solid var(--border);
@@ -183,7 +182,6 @@
       gap: 5px;
     }
 
-    /* Main Workspace */
     .main-area { padding: 20px 26px; max-width: 1360px; width: 100%; margin: 0 auto; }
 
     .topbar {
@@ -220,7 +218,6 @@
     .pill-warn { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.28); }
     .pill-warn .status-dot { background: var(--danger); }
 
-    /* Buttons & Inputs */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -259,7 +256,6 @@
 
     .input-field:focus { border-color: var(--primary); background: var(--bg-card); }
 
-    /* Live Hero Banner - Corporate Executive Style */
     .live-hero {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -331,7 +327,6 @@
       margin-bottom: 16px;
     }
 
-    /* KPI Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -394,7 +389,6 @@
     .card-title { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text); }
     .list-stack { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Lessons with Subject Color Accent */
     .lesson-item {
       display: flex;
       align-items: center;
@@ -483,7 +477,6 @@
 
     .subj-bar-fill { height: 100%; border-radius: 999px; }
 
-    /* Grades Trend Chart */
     .chart-wrap {
       width: 100%;
       overflow-x: auto;
@@ -515,7 +508,6 @@
     th { color: var(--text-muted); font-weight: 700; font-size: 0.74rem; background: var(--bg-subtle); }
     tbody tr.clickable:hover { background: var(--bg-subtle); }
 
-    /* Webtop-style Letter Day Selector Bar (א | ב | ג | ד | ה | ו) */
     .wt-day-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -548,10 +540,7 @@
 
     .wt-day-btn:hover { background: var(--bg-hover); color: var(--text); }
     .wt-day-btn.has-lessons { color: var(--text); }
-    .wt-day-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .wt-day-btn.active { background: var(--primary); color: #ffffff; }
 
     .wt-day-btn.has-change-dot::after {
       content: '';
@@ -563,7 +552,6 @@
       bottom: 3px;
     }
 
-    /* Full Week Grid Table - Corporate Schedule Matrix */
     .week-changes-strip {
       display: flex;
       align-items: center;
@@ -1027,25 +1015,24 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v12';
+    const CACHE_KEY = 'webtop_plus_cache_v13';
     const WEEKLY_STRATEGY_KEY = 'webtop_plus_weekly_strategy_v1';
     const BAG_KEY = 'webtop_plus_bag_v2';
     const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
-    // Curated Corporate Subject Color Palette
     const CORPORATE_PALETTE = [
-      '#2563eb', // Royal Blue
-      '#0d9488', // Teal
-      '#7c3aed', // Indigo/Violet
-      '#059669', // Emerald
-      '#d97706', // Amber
-      '#0284c7', // Sky Blue
-      '#e11d48', // Crimson
-      '#4f46e5', // Deep Indigo
-      '#0891b2', // Cyan
-      '#65a30d', // Olive Green
-      '#9333ea', // Plum
-      '#ea580c'  // Burnt Orange
+      '#2563eb',
+      '#0d9488',
+      '#7c3aed',
+      '#059669',
+      '#d97706',
+      '#0284c7',
+      '#e11d48',
+      '#4f46e5',
+      '#0891b2',
+      '#65a30d',
+      '#9333ea',
+      '#ea580c'
     ];
 
     const SUBJECT_COLOR_HINTS = [
@@ -1092,6 +1079,7 @@
 
     const pendingNativeCalls = new Map();
     let callCounter = 0;
+    let silentRefreshAttempted = false;
 
     window.__resolveNativeApi = function(callbackId, jsonText) {
       const entry = pendingNativeCalls.get(callbackId);
@@ -1101,8 +1089,27 @@
     };
 
     window.__onNativeResume = function() {
+      silentRefreshAttempted = false;
       syncConfig();
-      loadAllData(true);
+      loadAllData();
+    };
+
+    window.__onSilentRefreshFailed = function() {
+      const hasData = (state.data.lessons && state.data.lessons.length > 0) || (state.data.grades && state.data.grades.length > 0);
+      if (hasData) {
+        setStatus('warn', 'נדרשת התחברות מחדש');
+        setBanner(`
+          <div class="alert-box">
+            <div><strong>פג תוקף החיבור לוובטופ.</strong> הנתונים האחרונים שנשמרו עדיין מוצגים למטה.</div>
+            <div class="filter-row">
+              <button class="btn btn-primary" onclick="openWebtopLogin(false)">התחבר מחדש</button>
+              <button class="btn btn-ghost" onclick="loadAllData()">נסה שוב</button>
+            </div>
+          </div>
+        `);
+      } else if (window.WebtopApp) {
+        window.WebtopApp.openLogin(false);
+      }
     };
 
     function nativePost(endpoint, payload = {}) {
@@ -1147,7 +1154,7 @@
           'Accept': 'application/json, text/plain, */*',
           'Content-Type': 'application/json',
           'Language': 'he',
-          'Rememberme': '0'
+          'Rememberme': '1'
         },
         body: JSON.stringify(body)
       });
@@ -1191,7 +1198,7 @@
         periodName: ''
       },
       activeTab: 'dashboard',
-      timetableView: 'day', // 'day' | 'allweek'
+      timetableView: 'day',
       weekIndex: 0,
       selectedDayIdx: Math.min(Math.max(new Date().getDay(), 0), 5),
       hwFilter: 'all',
@@ -1347,45 +1354,62 @@
           state.lastSyncedAt = new Date(parsed.ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
           updateBadges();
           renderActiveTab();
+          pushWidgetSnapshot();
           return true;
         }
       } catch (_) {}
       return false;
     }
 
-    // Native Android Home Screen Widget bridge
+    // Native Android Home Screen Widget bridge — always sends ALL lessons & ALL changes for today
     function pushWidgetSnapshot() {
       try {
         if (!window.WebtopApp || typeof window.WebtopApp.updateWidgetData !== 'function') return;
-        const live = getLiveLessonStatus();
-        const todayDow = Math.min(Math.max(new Date().getDay(), 0), 5);
-        const todayLessons = (state.data.lessons && state.data.lessons.length)
-          ? state.data.lessons
-          : (state.data.weeklyDays?.[todayDow]?.lessons || []);
+        const rawDow = new Date().getDay();
+        const todayDateIL = formatDateIL(new Date().toISOString());
+        const shortDate = todayDateIL.slice(0, 5);
+        const dayLetter = rawDow >= 0 && rawDow <= 5 ? `יום ${DAY_LETTERS[rawDow]}׳` : 'יום שבת';
+        const dayTitle = `Webtop+ • ${dayLetter} (${shortDate})`;
+
+        let todayLessons = [];
+        if (rawDow >= 0 && rawDow <= 5) {
+          const fromWeek = state.weekIndex === 0 ? (state.data.weeklyDays?.[rawDow]?.lessons || []) : [];
+          const fromToday = state.data.lessons || [];
+          todayLessons = fromWeek.length >= fromToday.length ? fromWeek : fromToday;
+        } else {
+          todayLessons = state.data.lessons || [];
+        }
+
+        const live = getLiveLessonStatus(todayLessons);
+
+        // Collect all changes for today (both from lesson slots and global changes list)
+        const todayChangesSet = new Set();
+        for (const l of todayLessons) {
+          if (l.changes) {
+            todayChangesSet.add(`שעה ${l.hour} (${l.subject}): ${l.changes}`);
+          }
+        }
+        for (const c of (state.data.changes || [])) {
+          if (c.date === todayDateIL || c.date === 'היום') {
+            const subj = c.originalSubject ? ` (${c.originalSubject})` : '';
+            todayChangesSet.add(`שעה ${c.hour}${subj}: ${c.description}`);
+          }
+        }
+        const todayChanges = [...todayChangesSet];
 
         const payload = {
+          dayTitle,
           updatedAt: state.lastSyncedAt || '',
-          date: state.data.scheduleDate || formatDateIL(new Date().toISOString()),
-          statusMode: live.mode,
-          statusLabel: live.mode === 'now'
-            ? `בשיעור עכשיו • עוד ${live.minutesLeft} דק׳`
-            : live.mode === 'next'
-              ? `השיעור הבא • בעוד ${live.minutesUntil} דק׳`
-              : live.mode === 'done'
-                ? 'יום הלימודים הסתיים'
-                : 'אין שיעורים היום',
-          currentSubject: live.lesson ? live.lesson.subject : (live.mode === 'done' ? 'סיום יום לימודים' : 'ללא שיעורים'),
-          currentMeta: live.lesson
-            ? [live.lesson.startTime && live.lesson.endTime ? `${live.lesson.startTime}-${live.lesson.endTime}` : '', live.lesson.room, live.lesson.teacher].filter(Boolean).join(' • ')
-            : '',
-          currentChange: live.lesson?.changes || '',
-          changesCount: state.data.changes.length,
-          lessons: todayLessons.slice(0, 6).map((l) => ({
+          date: todayDateIL,
+          todayChangesCount: todayChanges.length,
+          todayChanges,
+          lessons: todayLessons.map((l) => ({
             hour: String(l.hour),
             subject: l.subject,
-            time: l.startTime ? `${l.startTime}-${l.endTime}` : '',
+            time: l.startTime && l.endTime ? `${l.startTime}-${l.endTime}` : '',
             room: l.room || '',
-            change: l.changes || ''
+            change: l.changes || '',
+            isNow: live.mode === 'now' && live.lesson === l
           }))
         };
         window.WebtopApp.updateWidgetData(JSON.stringify(payload));
@@ -1613,12 +1637,12 @@
         }
       });
 
-      const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
-      if (todaySchedule && todaySchedule.lessons && todaySchedule.lessons.length) {
-        if (!week[todayIdx].lessons.length) {
-          week[todayIdx] = {
-            ...week[todayIdx],
-            date: todaySchedule.date || week[todayIdx].date,
+      const rawDow = new Date().getDay();
+      if (rawDow >= 0 && rawDow <= 5 && todaySchedule && todaySchedule.lessons && todaySchedule.lessons.length) {
+        if (!week[rawDow].lessons.length) {
+          week[rawDow] = {
+            ...week[rawDow],
+            date: todaySchedule.date || week[rawDow].date,
             lessons: todaySchedule.lessons,
             slotChanges: todaySchedule.slotChanges || [],
             slotEvents: todaySchedule.slotEvents || [],
@@ -1644,7 +1668,6 @@
       return out;
     }
 
-    // Cross-match changes from ChangesAndMessagesDataForToday directly into weekly days
     function applyGlobalChangesToDays(days, allChanges, todayDow) {
       const todayDateIL = formatDateIL(new Date().toISOString());
       return days.map((d, idx) => {
@@ -1667,7 +1690,6 @@
           return { ...l, changes: merged };
         });
 
-        // Also add slots for changes that happened on hours without a regular lesson
         const existingHours = new Set(existingLessons.map((l) => Number(l.hour)));
         for (const c of matchingDayChanges) {
           const hNum = Number(c.hour);
@@ -2034,6 +2056,12 @@
       const hasCache = hydrateFromCache();
 
       if (window.WebtopApp && !window.WebtopApp.isLoggedIn()) {
+        if (!silentRefreshAttempted && typeof window.WebtopApp.silentRefreshSession === 'function') {
+          silentRefreshAttempted = true;
+          setStatus('sync', 'מרענן חיבור...');
+          window.WebtopApp.silentRefreshSession();
+          return;
+        }
         window.WebtopApp.openLogin(false);
         return;
       }
@@ -2055,7 +2083,7 @@
               <div><strong>לא זוהה פרופיל תלמיד אוטומטית.</strong></div>
               <div>התחבר לוובטופ או הזן פרטי תלמיד בהגדרות.</div>
               <div class="filter-row">
-                <button class="btn btn-primary" onclick="openWebtopLogin()">התחבר לוובטופ</button>
+                <button class="btn btn-primary" onclick="openWebtopLogin(false)">התחבר לוובטופ</button>
                 <button class="btn btn-ghost" onclick="openSettings()">הגדרות</button>
                 <button class="btn btn-ghost" onclick="loadAllData()">נסה שוב</button>
               </div>
@@ -2128,8 +2156,14 @@
         const { weeklyRaw, bestLabel, probeLog } = await fetchFullWeekSmart(state.weekIndex, initRaw);
 
         if (gradesRaw?.status === false && scheduleRaw?.status === false && !weeklyRaw) {
+          if (window.WebtopApp && !silentRefreshAttempted && typeof window.WebtopApp.silentRefreshSession === 'function') {
+            silentRefreshAttempted = true;
+            setStatus('sync', 'מרענן חיבור...');
+            window.WebtopApp.silentRefreshSession();
+            return;
+          }
           if (window.WebtopApp) {
-            window.WebtopApp.openLogin(false);
+            window.__onSilentRefreshFailed();
             return;
           }
           throw new Error('פג תוקף החיבור לוובטופ');
@@ -2152,7 +2186,7 @@
         const allMergedChanges = mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes);
         const todayDow = Math.min(Math.max(new Date().getDay(), 0), 5);
         const weeklyDays = applyGlobalChangesToDays(rawWeeklyDays, allMergedChanges, todayDow);
-        const enrichedTodayLessons = (state.weekIndex === 0 && weeklyDays[todayDow]?.lessons?.length)
+        const enrichedTodayLessons = (state.weekIndex === 0 && new Date().getDay() <= 5 && weeklyDays[todayDow]?.lessons?.length)
           ? weeklyDays[todayDow].lessons
           : schedule.lessons;
 
@@ -2186,6 +2220,7 @@
 
         state.lastSyncedAt = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
         state.gradeDiffs = computeGradeDiffs(grades, state.config.periodID);
+        silentRefreshAttempted = false;
         saveCache();
         pushWidgetSnapshot();
         setStatus('live', `עודכן ${state.lastSyncedAt}`);
@@ -2193,7 +2228,13 @@
         renderActiveTab();
       } catch (err) {
         if (window.WebtopApp && (err.status === 401 || err.status === 403)) {
-          window.WebtopApp.openLogin(false);
+          if (!silentRefreshAttempted && typeof window.WebtopApp.silentRefreshSession === 'function') {
+            silentRefreshAttempted = true;
+            setStatus('sync', 'מרענן חיבור...');
+            window.WebtopApp.silentRefreshSession();
+            return;
+          }
+          window.__onSilentRefreshFailed();
           return;
         }
         const isCors = err instanceof TypeError;
@@ -2208,7 +2249,7 @@
             <div class="filter-row">
               <button class="btn btn-primary" onclick="loadAllData()">נסה שוב</button>
               <button class="btn btn-ghost" onclick="openSettings()">הגדרות</button>
-              <button class="btn btn-ghost" onclick="openWebtopLogin()">פתח את וובטופ</button>
+              <button class="btn btn-ghost" onclick="openWebtopLogin(false)">התחבר לוובטופ</button>
             </div>
           </div>
         `);
@@ -2245,10 +2286,10 @@
       }
     }
 
-    function openWebtopLogin() {
+    function openWebtopLogin(clearCookies = true) {
       if (window.WebtopApp) {
-        localStorage.removeItem(CACHE_KEY);
-        window.WebtopApp.openLogin(true);
+        if (clearCookies) localStorage.removeItem(CACHE_KEY);
+        window.WebtopApp.openLogin(Boolean(clearCookies));
       } else {
         window.open(WEBTOP_SITE, '_blank', 'noopener');
       }
@@ -2292,12 +2333,6 @@
       return n >= 85 ? 'grade-high' : n >= 70 ? 'grade-mid' : 'grade-low';
     }
 
-    function gradeColorHex(val) {
-      const n = Number(val);
-      if (Number.isNaN(n)) return '#2563eb';
-      return n >= 85 ? '#10b981' : n >= 70 ? '#f59e0b' : '#ef4444';
-    }
-
     function daysUntil(dateStr) {
       if (!dateStr) return null;
       const d = new Date(dateStr);
@@ -2308,8 +2343,8 @@
       return Math.round((d - now) / 86400000);
     }
 
-    function getLiveLessonStatus() {
-      const lessons = state.data.lessons || [];
+    function getLiveLessonStatus(lessonsList = state.data.lessons) {
+      const lessons = lessonsList || [];
       if (!lessons.length) return { mode: 'empty' };
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -2631,7 +2666,6 @@
         `;
       }).join('');
 
-      // Trend calculation (second half vs first half)
       const half = Math.max(1, Math.floor(values.length / 2));
       const firstAvg = values.slice(0, half).reduce((a, b) => a + b, 0) / half;
       const lastAvg = values.slice(-half).reduce((a, b) => a + b, 0) / half;
@@ -2953,7 +2987,7 @@
 
       const mergedDays = applyGlobalChangesToDays(
         baseDays.map((d, idx) => {
-          if (state.weekIndex === 0 && idx === todayIdx && (!d.lessons || !d.lessons.length) && state.data.lessons.length) {
+          if (state.weekIndex === 0 && new Date().getDay() <= 5 && idx === todayIdx && (!d.lessons || !d.lessons.length) && state.data.lessons.length) {
             return { ...d, date: state.data.scheduleDate || d.date, lessons: state.data.lessons };
           }
           return d;
@@ -3313,8 +3347,8 @@
     $('topPrivacyBtn').onclick = togglePrivacy;
     $('settingsBtn').onclick = openSettings;
     $('topSettingsBtn').onclick = openSettings;
-    $('reloginBtn').onclick = openWebtopLogin;
-    $('topReloginBtn').onclick = openWebtopLogin;
+    $('reloginBtn').onclick = () => openWebtopLogin(true);
+    $('topReloginBtn').onclick = () => openWebtopLogin(true);
 
     $('closeModalBtn').onclick = () => $('detailModal').classList.add('hidden');
     $('detailModal').onclick = (e) => { if (e.target === $('detailModal')) $('detailModal').classList.add('hidden'); };
