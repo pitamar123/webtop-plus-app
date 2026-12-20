@@ -3,66 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Webtop+</title>
+  <title>Webtop+ Workspace</title>
   <style>
     :root {
-      --bg: #080c16;
-      --bg-elevated: #101726;
-      --bg-card: #151e31;
-      --bg-hover: #1d2942;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f4f6;
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --bg-card: #151d2e;
+      --bg-subtle: #1b2538;
+      --bg-hover: #212d44;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --primary: #4f6ef7;
-      --primary-hover: #3d5af1;
-      --primary-soft: rgba(79, 110, 247, 0.16);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --cyan: #06b6d4;
-      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.14);
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.14);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-soft: rgba(16, 185, 129, 0.13);
       --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-soft: rgba(245, 158, 11, 0.13);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --radius: 16px;
+      --danger-soft: rgba(239, 68, 68, 0.13);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.18);
+      --radius: 10px;
+      --radius-lg: 12px;
     }
 
     [data-theme="light"] {
-      --bg: #f1f5fb;
+      --bg: #f4f6f9;
       --bg-elevated: #ffffff;
       --bg-card: #ffffff;
-      --bg-hover: #eef2ff;
-      --border: rgba(15, 23, 42, 0.09);
+      --bg-subtle: #f8fafc;
+      --bg-hover: #eef2f6;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
+      --text-secondary: #334155;
       --text-muted: #64748b;
-      --primary: #4361ee;
-      --primary-hover: #3451d1;
-      --primary-soft: rgba(67, 97, 238, 0.12);
-      --purple: #7e22ce;
-      --purple-soft: rgba(126, 34, 206, 0.12);
-      --cyan: #0891b2;
-      --cyan-soft: rgba(8, 145, 178, 0.12);
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.08);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.09);
       --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
+      --success-soft: rgba(5, 150, 105, 0.1);
       --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
+      --warning-soft: rgba(217, 119, 6, 0.1);
       --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.48;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -74,12 +78,13 @@
       transition: filter 0.2s;
     }
 
-    .app-layout { display: grid; grid-template-columns: 255px 1fr; min-height: 100vh; }
+    .app-layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
 
+    /* Sidebar - Corporate Navigation */
     .sidebar {
       background: var(--bg-elevated);
       border-left: 1px solid var(--border);
-      padding: 20px 14px;
+      padding: 18px 12px;
       display: flex;
       flex-direction: column;
       position: sticky;
@@ -90,131 +95,177 @@
     .sidebar-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       padding: 4px 10px 16px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
     .sidebar-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #4f6ef7, #a855f7);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 800;
+      letter-spacing: -0.5px;
       color: #fff;
       flex-shrink: 0;
     }
 
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
+    .brand-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 6px 12px 4px;
+    }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
 
     .nav-btn {
       width: 100%;
       background: transparent;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.87rem;
       font-weight: 600;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
 
-    .nav-btn-left { display: flex; align-items: center; gap: 10px; }
-    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
-    .nav-btn.xray-btn.active { background: var(--purple-soft); color: var(--purple); }
+    .nav-btn:hover { background: var(--bg-subtle); color: var(--text); }
+
+    .nav-btn-left { display: flex; align-items: center; gap: 9px; }
+    .nav-btn-left svg { width: 17px; height: 17px; opacity: 0.85; flex-shrink: 0; }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.22);
+    }
 
     .nav-badge {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.71rem;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      min-width: 24px;
+      text-align: center;
     }
 
-    .nav-badge-purple { background: var(--purple); }
-    .nav-badge-warn { background: var(--warning); color: #0b0f19; }
+    .nav-btn.active .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
 
     .sidebar-footer {
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
 
-    .main-area { padding: 18px 24px; max-width: 1340px; width: 100%; margin: 0 auto; }
+    /* Main Workspace */
+    .main-area { padding: 20px 26px; max-width: 1360px; width: 100%; margin: 0 auto; }
 
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar h1 { font-size: 1.45rem; font-weight: 800; }
-    .topbar-sub { color: var(--text-muted); font-size: 0.84rem; }
-    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.015em; }
+    .topbar-sub { color: var(--text-muted); font-size: 0.8rem; margin-top: 2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
     }
 
-    .pill-live { background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .pill-sync { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.35); }
-    .pill-warn { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .pill-live { background: var(--success-soft); color: var(--success); border-color: rgba(16, 185, 129, 0.28); }
+    .pill-live .status-dot { background: var(--success); }
+    .pill-sync { background: var(--accent-soft); color: var(--accent); border-color: rgba(14, 165, 233, 0.28); }
+    .pill-sync .status-dot { background: var(--accent); }
+    .pill-warn { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.28); }
+    .pill-warn .status-dot { background: var(--danger); }
 
+    /* Buttons & Inputs */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
     }
 
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.6; }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; }
-    .btn-purple { background: linear-gradient(135deg, #9333ea, #6366f1); color: #fff; }
-    .btn-ghost { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; font-size: 0.82rem; }
-    .btn-ghost.active-toggle { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    .btn-ghost { background: var(--bg-card); border-color: var(--border); color: var(--text-secondary); padding: 6px 10px; font-size: 0.8rem; }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
+    .btn-ghost.active-toggle { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .btn-icon { width: 34px; height: 34px; padding: 0; }
 
     .input-field {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      font-size: 0.9rem;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.86rem;
       outline: none;
+      transition: border-color 0.15s;
     }
 
-    .input-field:focus { border-color: var(--primary); }
+    .input-field:focus { border-color: var(--primary); background: var(--bg-card); }
 
+    /* Live Hero Banner - Corporate Executive Style */
     .live-hero {
-      background: linear-gradient(135deg, rgba(79, 110, 247, 0.22), rgba(168, 85, 247, 0.18));
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      border-radius: 18px;
-      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
@@ -225,28 +276,28 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
-    .live-title { font-size: 1.2rem; font-weight: 800; }
-    .live-meta { color: var(--text-muted); font-size: 0.85rem; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 3px; }
+    .live-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
+    .live-meta { color: var(--text-muted); font-size: 0.82rem; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 
     .progress-track {
       width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 5px;
+      background: var(--bg-subtle);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 10px;
@@ -254,38 +305,37 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #4f6ef7, #a855f7, #06b6d4);
+      background: var(--primary);
       border-radius: 999px;
       transition: width 0.4s ease;
     }
 
     .alert-box {
       background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      border-radius: 14px;
-      padding: 15px;
-      font-size: 0.89rem;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--danger);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.86rem;
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    [data-theme="light"] .alert-box { color: #b91c1c; }
-
     .diff-banner {
-      background: var(--purple-soft);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 14px;
-      padding: 14px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: var(--radius);
+      padding: 13px 15px;
       margin-bottom: 16px;
     }
 
+    /* KPI Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 11px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
       margin-bottom: 16px;
     }
 
@@ -293,36 +343,39 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       box-shadow: var(--shadow);
+      transition: border-color 0.14s;
     }
 
-    .stat-label { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
-    .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 2px; }
-    .stat-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+    .stat-card.clickable:hover { border-color: var(--border-strong); }
+    .stat-label { color: var(--text-muted); font-size: 0.76rem; font-weight: 600; }
+    .stat-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
 
     .stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      background: var(--primary-soft);
+      background: var(--bg-subtle);
+      color: var(--primary);
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 15px; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       margin-bottom: 15px;
     }
@@ -332,76 +385,87 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .card-title { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text); }
     .list-stack { display: flex; flex-direction: column; gap: 8px; }
 
+    /* Lessons with Subject Color Accent */
     .lesson-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
+      border-right: 4px solid var(--subj-color, var(--primary));
+      transition: background 0.14s, border-color 0.14s;
     }
+
+    .lesson-item.clickable:hover { background: var(--bg-hover); }
 
     .lesson-item.is-now {
       border-color: var(--primary);
-      background: linear-gradient(90deg, var(--primary-soft), var(--bg-elevated));
+      background: var(--primary-soft);
     }
 
     .lesson-item.has-change {
       border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(90deg, var(--warning-soft), var(--bg-elevated));
+      background: var(--warning-soft);
     }
 
     .clickable { cursor: pointer; }
 
     .lesson-hour {
-      min-width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.98rem;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .lesson-main { flex: 1; min-width: 0; }
-    .lesson-subject { font-weight: 700; font-size: 0.94rem; }
-    .lesson-meta { color: var(--text-muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .lesson-subject { font-weight: 700; font-size: 0.91rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .subj-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .lesson-meta { color: var(--text-muted); font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
 
     .tag {
       display: inline-flex;
       align-items: center;
       padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.73rem;
+      border-radius: 6px;
+      font-size: 0.71rem;
       font-weight: 700;
     }
 
     .tag-blue { background: var(--primary-soft); color: var(--primary); }
-    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-purple { background: var(--accent-soft); color: var(--accent); }
     .tag-green { background: var(--success-soft); color: var(--success); }
     .tag-yellow { background: var(--warning-soft); color: var(--warning); }
     .tag-red { background: var(--danger-soft); color: var(--danger); }
 
     .grade-pill {
       display: inline-block;
-      min-width: 44px;
+      min-width: 42px;
       text-align: center;
-      padding: 4px 9px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.94rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .grade-high { background: var(--success-soft); color: var(--success); }
@@ -410,8 +474,8 @@
 
     .subj-bar-wrap {
       width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      height: 5px;
+      background: var(--border);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 6px;
@@ -419,36 +483,111 @@
 
     .subj-bar-fill { height: 100%; border-radius: 999px; }
 
+    /* Grades Trend Chart */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 440px;
+      height: 215px;
+      display: block;
+    }
+
     .calc-box {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 10px;
       align-items: end;
-      background: var(--bg-elevated);
-      border: 1px dashed var(--primary);
-      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 13px;
       margin-bottom: 12px;
     }
 
-    .calc-box-purple { border-color: var(--purple); }
-
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 9px 7px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
-    th { color: var(--text-muted); font-weight: 700; font-size: 0.77rem; }
+    th, td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+    th { color: var(--text-muted); font-weight: 700; font-size: 0.74rem; background: var(--bg-subtle); }
+    tbody tr.clickable:hover { background: var(--bg-subtle); }
 
-    /* Full Week Grid Table */
+    /* Webtop-style Letter Day Selector Bar (א | ב | ג | ד | ה | ו) */
+    .wt-day-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      justify-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .wt-day-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .wt-day-btn:hover { background: var(--bg-hover); color: var(--text); }
+    .wt-day-btn.has-lessons { color: var(--text); }
+    .wt-day-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .wt-day-btn.has-change-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+      position: absolute;
+      bottom: 3px;
+    }
+
+    /* Full Week Grid Table - Corporate Schedule Matrix */
+    .week-changes-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
     .week-grid-wrap {
       overflow-x: auto;
-      border-radius: 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg-subtle);
     }
 
     .week-grid-table {
       width: 100%;
-      min-width: 780px;
+      min-width: 820px;
       border-collapse: collapse;
       table-layout: fixed;
     }
@@ -457,9 +596,9 @@
       background: var(--bg-card);
       padding: 10px 8px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
       border-left: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .week-grid-table th.today-col {
@@ -467,26 +606,33 @@
       color: var(--primary);
     }
 
+    .week-grid-table th.changed-col {
+      box-shadow: inset 0 -2px 0 var(--warning);
+    }
+
     .week-grid-table td {
       vertical-align: top;
       padding: 6px;
       border-bottom: 1px solid var(--border);
       border-left: 1px solid var(--border);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
+      background: var(--bg-elevated);
     }
 
     .week-hour-cell {
-      width: 68px;
+      width: 72px;
       text-align: center !important;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--bg-card);
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-card) !important;
+      font-variant-numeric: tabular-nums;
     }
 
     .week-slot-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-right: 3px solid var(--subj-color, var(--primary));
+      border-radius: 7px;
       padding: 6px 7px;
       margin-bottom: 5px;
     }
@@ -494,101 +640,85 @@
     .week-slot-card:last-child { margin-bottom: 0; }
 
     .week-slot-card.slot-changed {
-      border-color: rgba(245, 158, 11, 0.7);
+      border-color: rgba(245, 158, 11, 0.72);
+      border-right: 3px solid var(--warning);
       background: var(--warning-soft);
     }
 
-    .week-slot-title {
-      font-weight: 800;
-      font-size: 0.82rem;
-      line-height: 1.3;
-    }
-
-    .week-slot-sub {
-      color: var(--text-muted);
-      font-size: 0.71rem;
-      margin-top: 2px;
-    }
-
+    .week-slot-title { font-weight: 700; font-size: 0.8rem; line-height: 1.3; color: var(--text); }
+    .week-slot-sub { color: var(--text-muted); font-size: 0.7rem; margin-top: 2px; }
     .week-slot-change {
       margin-top: 4px;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 6px;
+      border-radius: 5px;
       background: rgba(245, 158, 11, 0.22);
       color: var(--warning);
       font-weight: 700;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       line-height: 1.3;
+    }
+
+    .subject-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
     .hw-item {
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
     }
 
-    .hw-item.done { opacity: 0.56; }
+    .hw-item.done { opacity: 0.55; }
     .hw-item.done .hw-desc { text-decoration: line-through; }
-    .hw-check { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--success); }
+    .hw-check { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--success); }
 
     .filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     .filter-btn {
-      background: var(--bg-elevated);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.77rem;
+      font-weight: 600;
       cursor: pointer;
       color: var(--text-muted);
     }
 
     .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .day-pill {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .day-pill.is-today { border-color: var(--purple); }
-    .day-pill.has-day-change::after {
-      content: '⚡';
-      position: absolute;
-      top: 2px;
-      left: 4px;
-      font-size: 0.65rem;
-    }
-
     .bag-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      font-size: 0.84rem;
+      border-right: 3px solid var(--subj-color, var(--primary));
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -601,25 +731,26 @@
     }
 
     .msg-item {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       cursor: pointer;
     }
 
-    .msg-item.unread { border-right: 4px solid var(--primary); }
+    .msg-item:hover { background: var(--bg-hover); }
+    .msg-item.unread { border-right: 3px solid var(--primary); }
 
     .code-box {
       direction: ltr;
       text-align: left;
-      background: #070a12;
-      color: #a5f3fc;
+      background: #070a10;
+      color: #93c5fd;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       max-height: 360px;
       overflow: auto;
       white-space: pre-wrap;
@@ -629,7 +760,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -643,21 +774,21 @@
       max-height: 85vh;
       overflow-y: auto;
       background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow);
     }
 
-    .form-label { font-size: 0.77rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
-    .empty-state { text-align: center; padding: 24px 14px; color: var(--text-muted); font-size: 0.9rem; }
+    .form-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px; }
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--text-muted); font-size: 0.86rem; }
 
     .mobile-bar { display: none; }
 
     @media (max-width: 860px) {
       .app-layout { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .main-area { padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px)); }
+      .main-area { padding: 14px 12px calc(86px + env(safe-area-inset-bottom, 0px)); }
       .mobile-bar {
         display: flex;
         position: fixed;
@@ -677,11 +808,12 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 2px;
-        font-size: 0.66rem;
-        font-weight: 700;
-        padding: 4px;
+        gap: 3px;
+        font-size: 0.67rem;
+        font-weight: 600;
+        padding: 4px 6px;
       }
+      .mobile-nav-btn svg { width: 19px; height: 19px; }
       .mobile-nav-btn.active { color: var(--primary); }
     }
   </style>
@@ -692,44 +824,115 @@
       <div class="sidebar-brand">
         <div class="sidebar-logo">W+</div>
         <div style="min-width:0;">
-          <div style="font-weight:800;font-size:1.1rem;">Webtop+</div>
-          <div id="sidebarSub" class="sensitive" style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">מחובר</div>
+          <div class="brand-title">Webtop+</div>
+          <div id="sidebarSub" class="brand-sub sensitive">Student Portal</div>
         </div>
       </div>
 
+      <div class="nav-section-label">ניווט ראשי</div>
       <ul class="nav-list">
-        <li><button class="nav-btn active" data-tab="dashboard"><span class="nav-btn-left">🏠 היום שלי</span></button></li>
-        <li><button class="nav-btn" data-tab="grades"><span class="nav-btn-left">📊 ציונים ומחשבונים</span><span class="nav-badge" id="badgeGrades">0</span></button></li>
-        <li><button class="nav-btn" data-tab="timetable"><span class="nav-btn-left">🗓️ מערכת ושינויים</span><span class="nav-badge" id="badgeLessons">0</span></button></li>
-        <li><button class="nav-btn" data-tab="homework"><span class="nav-btn-left">📝 ש״ב והכנת תיק</span><span class="nav-badge" id="badgeHw">0</span></button></li>
-        <li><button class="nav-btn" data-tab="tests"><span class="nav-btn-left">📅 מבחנים ואירועים</span><span class="nav-badge" id="badgeTests">0</span></button></li>
-        <li><button class="nav-btn" data-tab="messages"><span class="nav-btn-left">✉️ תיבת הודעות</span><span class="nav-badge" id="badgeMsgs">0</span></button></li>
-        <li><button class="nav-btn" data-tab="behavior"><span class="nav-btn-left">📌 התנהגות</span></button></li>
-        <li><button class="nav-btn xray-btn" data-tab="xray"><span class="nav-btn-left">🕵️ רנטגן API</span><span class="nav-badge nav-badge-purple" id="badgeXray">0</span></button></li>
+        <li>
+          <button class="nav-btn active" data-tab="dashboard">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              סקירה יומית
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="timetable">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              מערכת ושינויים
+            </span>
+            <span class="nav-badge" id="badgeLessons">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="grades">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              ציונים וניתוח
+            </span>
+            <span class="nav-badge" id="badgeGrades">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="homework">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              שיעורי בית ותיק
+            </span>
+            <span class="nav-badge" id="badgeHw">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tests">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              מבחנים ואירועים
+            </span>
+            <span class="nav-badge" id="badgeTests">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="messages">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              תיבת הודעות
+            </span>
+            <span class="nav-badge" id="badgeMsgs">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="behavior">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              התנהגות ונוכחות
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="xray">
+            <span class="nav-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              רנטגן API
+            </span>
+            <span class="nav-badge" id="badgeXray">0</span>
+          </button>
+        </li>
       </ul>
 
       <div class="sidebar-footer">
-        <button class="btn btn-ghost" id="refreshBtn">🔄 רענן נתונים</button>
-        <button class="btn btn-ghost" id="privacyBtn">👁️ מצב פרטיות</button>
-        <button class="btn btn-ghost" id="settingsBtn">⚙️ הגדרות</button>
-        <button class="btn btn-ghost" id="appThemeBtn">☀️ בהיר / כהה</button>
-        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">🔑 החלף חשבון</button>
+        <button class="btn btn-ghost" id="refreshBtn">רענן נתונים</button>
+        <button class="btn btn-ghost" id="privacyBtn">הסתר שם ופרטים</button>
+        <button class="btn btn-ghost" id="settingsBtn">הגדרות</button>
+        <button class="btn btn-ghost" id="appThemeBtn">מצב בהיר / כהה</button>
+        <button class="btn btn-ghost" id="reloginBtn" style="color:var(--warning);">החלף חשבון</button>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
         <div>
-          <h1 id="pageTitle">היום שלי</h1>
+          <h1 id="pageTitle">סקירה יומית</h1>
           <div id="pageSubtitle" class="topbar-sub"></div>
         </div>
         <div class="topbar-actions">
-          <span id="statusPill" class="status-pill pill-sync">⏳ מסנכרן...</span>
-          <button class="btn btn-ghost" id="topPrivacyBtn" title="טשטוש ציונים ושם">👁️</button>
-          <button class="btn btn-ghost" id="topThemeBtn" title="מצב בהיר/כהה">☀️</button>
-          <button class="btn btn-ghost" id="topSettingsBtn" title="הגדרות">⚙️</button>
-          <button class="btn btn-ghost" id="topReloginBtn" title="החלף חשבון">🔑</button>
-          <button class="btn btn-ghost" id="topRefreshBtn" title="רענן">🔄</button>
+          <span id="statusPill" class="status-pill pill-sync"><span class="status-dot"></span>מסנכרן...</span>
+          <button class="btn btn-ghost btn-icon" id="topPrivacyBtn" title="הסתר פרטים">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="topThemeBtn" title="מצב בהיר/כהה">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="topSettingsBtn" title="הגדרות">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="topReloginBtn" title="החלף חשבון">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          </button>
+          <button class="btn btn-primary" id="topRefreshBtn" title="רענן">רענן</button>
         </div>
       </header>
 
@@ -738,12 +941,30 @@
     </main>
 
     <nav class="mobile-bar">
-      <button class="mobile-nav-btn active" data-tab="dashboard"><span>🏠</span><span>היום</span></button>
-      <button class="mobile-nav-btn" data-tab="grades"><span>📊</span><span>ציונים</span></button>
-      <button class="mobile-nav-btn" data-tab="timetable"><span>🗓️</span><span>מערכת</span></button>
-      <button class="mobile-nav-btn" data-tab="homework"><span>📝</span><span>ש״ב</span></button>
-      <button class="mobile-nav-btn" data-tab="messages"><span>✉️</span><span>הודעות</span></button>
-      <button class="mobile-nav-btn" data-tab="xray"><span>🕵️</span><span>רנטגן</span></button>
+      <button class="mobile-nav-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>סקירה</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="timetable">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>מערכת</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="grades">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>ציונים</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="homework">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>ש״ב</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>הודעות</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="xray">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>API</span>
+      </button>
     </nav>
   </section>
 
@@ -752,10 +973,10 @@
     <div class="modal-card">
       <div class="card-header">
         <div>
-          <h2 id="modalSubject" style="font-size:1.1rem;"></h2>
+          <h2 id="modalSubject" style="font-size:1.05rem;"></h2>
           <div id="modalMeta" class="topbar-sub"></div>
         </div>
-        <button class="btn btn-ghost" id="closeModalBtn">✕ סגור</button>
+        <button class="btn btn-ghost" id="closeModalBtn">סגור</button>
       </div>
       <div id="modalBody"></div>
     </div>
@@ -765,8 +986,8 @@
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="card-header">
-        <h2 style="font-size:1.1rem;">⚙️ הגדרות Webtop+</h2>
-        <button class="btn btn-ghost" id="closeSettingsBtn">✕ סגור</button>
+        <h2 style="font-size:1.05rem;">הגדרות מערכת</h2>
+        <button class="btn btn-ghost" id="closeSettingsBtn">סגור</button>
       </div>
       <div class="list-stack">
         <div>
@@ -806,8 +1027,68 @@
     const WEBTOP_SITE = 'https://webtop.smartschool.co.il/';
     const DEFAULT_API_BASE = 'https://webtopserver.smartschool.co.il/server/api';
     const CONFIG_KEY = 'webtop_plus_web_config_v1';
-    const CACHE_KEY = 'webtop_plus_cache_v3';
+    const CACHE_KEY = 'webtop_plus_cache_v12';
+    const WEEKLY_STRATEGY_KEY = 'webtop_plus_weekly_strategy_v1';
     const BAG_KEY = 'webtop_plus_bag_v2';
+    const DAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
+
+    // Curated Corporate Subject Color Palette
+    const CORPORATE_PALETTE = [
+      '#2563eb', // Royal Blue
+      '#0d9488', // Teal
+      '#7c3aed', // Indigo/Violet
+      '#059669', // Emerald
+      '#d97706', // Amber
+      '#0284c7', // Sky Blue
+      '#e11d48', // Crimson
+      '#4f46e5', // Deep Indigo
+      '#0891b2', // Cyan
+      '#65a30d', // Olive Green
+      '#9333ea', // Plum
+      '#ea580c'  // Burnt Orange
+    ];
+
+    const SUBJECT_COLOR_HINTS = [
+      ['מתמטיקה', '#2563eb'],
+      ['אנגלית', '#059669'],
+      ['מדעים', '#0d9488'],
+      ['פיזיקה', '#0284c7'],
+      ['כימיה', '#0891b2'],
+      ['ביולוגיה', '#16a34a'],
+      ['מחשב', '#4f46e5'],
+      ['סייבר', '#4f46e5'],
+      ['פייתון', '#4f46e5'],
+      ['לשון', '#7c3aed'],
+      ['עברית', '#7c3aed'],
+      ['הבעה', '#7c3aed'],
+      ['היסטוריה', '#d97706'],
+      ['הסטוריה', '#d97706'],
+      ['אזרחות', '#0369a1'],
+      ['גופני', '#e11d48'],
+      ['ספורט', '#e11d48'],
+      ['תנ"ך', '#9333ea'],
+      ['תנ״ך', '#9333ea'],
+      ['ספרות', '#c026d3'],
+      ['חינוך', '#64748b'],
+      ['בוקר טוב', '#64748b'],
+      ['ערבית', '#ea580c'],
+      ['צרפתית', '#db2777'],
+      ['גיאוגרפיה', '#65a30d']
+    ];
+
+    function getSubjectColor(subject) {
+      const name = String(subject || '').trim();
+      if (!name) return '#64748b';
+      for (const [kw, hex] of SUBJECT_COLOR_HINTS) {
+        if (name.includes(kw)) return hex;
+      }
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = ((hash << 5) - hash) + name.charCodeAt(i);
+        hash |= 0;
+      }
+      return CORPORATE_PALETTE[Math.abs(hash) % CORPORATE_PALETTE.length];
+    }
 
     const pendingNativeCalls = new Map();
     let callCounter = 0;
@@ -910,15 +1191,15 @@
         periodName: ''
       },
       activeTab: 'dashboard',
-      timetableView: 'allweek', // 'allweek' | 'day'
+      timetableView: 'day', // 'day' | 'allweek'
       weekIndex: 0,
-      selectedDayIdx: Math.min(new Date().getDay(), 5),
+      selectedDayIdx: Math.min(Math.max(new Date().getDay(), 0), 5),
       hwFilter: 'all',
       msgFilter: 'all',
       gradeSubjectFilter: 'all',
       gradeSearch: '',
       msgSearch: '',
-      xrayRawKey: 'grades',
+      xrayRawKey: 'probes',
       lastSyncedAt: '',
       gradeDiffs: [],
       packedBag: JSON.parse(localStorage.getItem(BAG_KEY) || '{}'),
@@ -928,6 +1209,7 @@
         scheduleDate: '',
         lessons: [],
         weeklyDays: [],
+        weeklySource: '',
         events: [],
         homework: [],
         grades: [],
@@ -959,6 +1241,7 @@
 
     function formatDateIL(iso) {
       if (!iso) return '';
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(String(iso))) return String(iso);
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return String(iso);
       return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
@@ -1070,6 +1353,45 @@
       return false;
     }
 
+    // Native Android Home Screen Widget bridge
+    function pushWidgetSnapshot() {
+      try {
+        if (!window.WebtopApp || typeof window.WebtopApp.updateWidgetData !== 'function') return;
+        const live = getLiveLessonStatus();
+        const todayDow = Math.min(Math.max(new Date().getDay(), 0), 5);
+        const todayLessons = (state.data.lessons && state.data.lessons.length)
+          ? state.data.lessons
+          : (state.data.weeklyDays?.[todayDow]?.lessons || []);
+
+        const payload = {
+          updatedAt: state.lastSyncedAt || '',
+          date: state.data.scheduleDate || formatDateIL(new Date().toISOString()),
+          statusMode: live.mode,
+          statusLabel: live.mode === 'now'
+            ? `בשיעור עכשיו • עוד ${live.minutesLeft} דק׳`
+            : live.mode === 'next'
+              ? `השיעור הבא • בעוד ${live.minutesUntil} דק׳`
+              : live.mode === 'done'
+                ? 'יום הלימודים הסתיים'
+                : 'אין שיעורים היום',
+          currentSubject: live.lesson ? live.lesson.subject : (live.mode === 'done' ? 'סיום יום לימודים' : 'ללא שיעורים'),
+          currentMeta: live.lesson
+            ? [live.lesson.startTime && live.lesson.endTime ? `${live.lesson.startTime}-${live.lesson.endTime}` : '', live.lesson.room, live.lesson.teacher].filter(Boolean).join(' • ')
+            : '',
+          currentChange: live.lesson?.changes || '',
+          changesCount: state.data.changes.length,
+          lessons: todayLessons.slice(0, 6).map((l) => ({
+            hour: String(l.hour),
+            subject: l.subject,
+            time: l.startTime ? `${l.startTime}-${l.endTime}` : '',
+            room: l.room || '',
+            change: l.changes || ''
+          }))
+        };
+        window.WebtopApp.updateWidgetData(JSON.stringify(payload));
+      } catch (_) {}
+    }
+
     function parseGrades(raw) {
       const arr = Array.isArray(raw?.data) ? raw.data : [];
       const all = arr.map((g) => ({
@@ -1104,9 +1426,25 @@
     function formatChangeItem(ch, dateStr, hourVal, fallbackSubject = '') {
       const origSubj = ch.originalSubject || ch.subject || ch.subjectName || fallbackSubject || '';
       const newSubj = ch.newSubject || '';
-      const newTeacher = ch.newTeacher || ch.teacherName || '';
-      const desc = stripHtml(ch.description || ch.definition || ch.remark || ch.text || ch.title || '');
-      const parts = [desc, newSubj ? `במקום: ${newSubj}` : '', newTeacher ? `מורה: ${newTeacher}` : ''].filter(Boolean);
+      const subTeacher = ch.newTeacher || ch.teacherName || [ch.privateName, ch.lastName].filter(Boolean).join(' ');
+      const flags = [];
+      if (ch.isClassCancel) flags.push('ביטול שיעור');
+      else if (ch.isFillUp) flags.push(stripHtml(ch.definition || 'מילוי מקום'));
+      else if (ch.isClassMove) flags.push(stripHtml(ch.definition || 'הזזת שיעור'));
+      else if (ch.isRoomChange) flags.push('שינוי חדר');
+      else if (ch.isAddition) flags.push('תוספת שיעור');
+      else if (ch.definition) flags.push(stripHtml(ch.definition));
+      else if (ch.type) flags.push(stripHtml(ch.type));
+
+      const desc = stripHtml(ch.description || ch.remark || ch.note || ch.text || ch.title || '');
+      const parts = [
+        ...flags,
+        desc && !flags.includes(desc) ? desc : '',
+        newSubj ? `במקום: ${newSubj}` : '',
+        subTeacher ? `מורה: ${subTeacher}` : '',
+        ch.isRoomChange && ch.room ? `חדר: ${ch.room}` : ''
+      ].filter(Boolean);
+
       return {
         date: dateStr || formatDateIL(ch.date) || 'היום',
         hour: hourVal ?? ch.hour ?? ch.lessonNumber ?? '—',
@@ -1116,22 +1454,54 @@
       };
     }
 
-    function parseDayObject(dayObj) {
-      const hoursData = Array.isArray(dayObj?.hoursData) ? dayObj.hoursData : [];
+    function extractDaysArrayFromScheduleResponse(raw) {
+      if (!raw || typeof raw !== 'object' || raw.status === false) return [];
+      const d = raw.data;
+      if (Array.isArray(d)) return d;
+      if (d && typeof d === 'object') {
+        for (const key of ['scheduale', 'schedule', 'days', 'weekDays', 'items']) {
+          if (Array.isArray(d[key])) return d[key];
+        }
+      }
+      return [];
+    }
+
+    function resolveZeroBasedDayIndex(dayObj, fallbackIdx = 0) {
+      if (dayObj?.date) {
+        const dt = new Date(dayObj.date);
+        if (!Number.isNaN(dt.getTime())) {
+          const dow = dt.getDay();
+          if (dow >= 0 && dow <= 5) return dow;
+        }
+      }
+      const rawDayIdx = dayObj?.dayIndex ?? dayObj?.dayOfWeek ?? dayObj?.day;
+      if (typeof rawDayIdx === 'number') {
+        if (rawDayIdx >= 1 && rawDayIdx <= 6) return rawDayIdx - 1;
+        if (rawDayIdx === 0) return 0;
+      }
+      return Math.max(0, Math.min(5, fallbackIdx));
+    }
+
+    function parseDayObject(dayObj, fallbackIdx = 0) {
+      const hoursData = Array.isArray(dayObj?.hoursData)
+        ? dayObj.hoursData
+        : (Array.isArray(dayObj?.hours) ? dayObj.hours : []);
       const dateStr = formatDateIL(dayObj?.date);
       const lessons = [], slotChanges = [], slotEvents = [], slotExams = [];
+
       for (const slot of hoursData) {
         const { startTime, endTime } = extractTimes(slot.hourName);
-        const items = Array.isArray(slot.scheduale) ? slot.scheduale : (Array.isArray(slot.schedule) ? slot.schedule : []);
+        const items = Array.isArray(slot.scheduale)
+          ? slot.scheduale
+          : (Array.isArray(slot.schedule) ? slot.schedule : (Array.isArray(slot.lessons) ? slot.lessons : []));
         const firstSubj = items[0]?.subject || items[0]?.subjectName || '';
 
         const parsedSlotChanges = [];
-        if (Array.isArray(slot.changes)) {
-          for (const ch of slot.changes) {
-            const formatted = formatChangeItem(ch, dateStr || 'היום', slot.hour, firstSubj);
-            slotChanges.push(formatted);
-            parsedSlotChanges.push(formatted.description);
-          }
+        const rawSlotChanges = Array.isArray(slot.changes) ? slot.changes : (Array.isArray(slot.changedLessons) ? slot.changedLessons : []);
+        for (const ch of rawSlotChanges) {
+          const formatted = formatChangeItem(ch, dateStr || 'היום', slot.hour, firstSubj);
+          slotChanges.push(formatted);
+          parsedSlotChanges.push(formatted.description);
         }
         if (Array.isArray(slot.events)) {
           for (const ev of slot.events) {
@@ -1153,42 +1523,57 @@
           }
         }
 
-        const changeNote = parsedSlotChanges.join(' • ');
+        const slotChangeNote = [...new Set(parsedSlotChanges)].join(' • ');
         if (items.length) {
           for (const item of items) {
+            const itemChanges = Array.isArray(item.changes)
+              ? item.changes.map((ch) => formatChangeItem(ch, dateStr || 'היום', slot.hour, item.subject || firstSubj).description)
+              : [];
+            const combinedNote = [...new Set([...itemChanges, ...parsedSlotChanges])].join(' • ') || slotChangeNote;
             lessons.push({
               hour: slot.hour,
               hourName: slot.hourName || '',
               subject: item.subject || item.subjectName || 'שיעור',
               subjectLevel: item.subjectLevel || '',
               teacher: extractTeacher(item),
-              room: item.roomName || item.room || item.classRoom || (item.roomID ? `חדר ${item.roomID}` : ''),
+              room: item.room || item.roomName || item.classRoom || (item.roomID && Number(item.roomID) > 0 ? `חדר ${item.roomID}` : ''),
               roomID: item.roomID ?? null,
               studyGroupID: item.studyGroupID ?? null,
               startTime,
               endTime,
-              changes: changeNote
+              changes: combinedNote
             });
           }
-        } else if (changeNote) {
-          // Canceled/changed lesson where schedule array is empty
+        } else if (slotChangeNote) {
           lessons.push({
             hour: slot.hour,
             hourName: slot.hourName || '',
-            subject: slotChanges[slotChanges.length - 1]?.originalSubject || 'שיעור שהתבטל / השתנה',
+            subject: slotChanges[slotChanges.length - 1]?.originalSubject || 'שיעור שהשתנה',
             subjectLevel: '',
             teacher: '',
             room: '',
             startTime,
             endTime,
-            changes: changeNote
+            changes: slotChangeNote
           });
         }
       }
+
+      lessons.sort((a, b) => {
+        const ma = timeToMinutes(a.startTime);
+        const mb = timeToMinutes(b.startTime);
+        if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+        return Number(a.hour) - Number(b.hour);
+      });
+
+      const resolvedIdx = resolveZeroBasedDayIndex(dayObj, fallbackIdx);
+      const letter = DAY_LETTERS[resolvedIdx] || String(resolvedIdx + 1);
       return {
         date: dateStr,
         rawDate: dayObj?.date || '',
-        dayName: dayObj?.dayName || dayObj?.day || '',
+        dayName: dayObj?.dayName || `יום ${letter}`,
+        letter,
+        dayIndex: resolvedIdx,
         lessons,
         slotChanges,
         slotEvents,
@@ -1196,23 +1581,52 @@
       };
     }
 
-    function parseSchedule(raw) {
-      const days = Array.isArray(raw?.data?.scheduale) ? raw.data.scheduale : (Array.isArray(raw?.data) ? raw.data : []);
-      if (!days.length) return { date: '', lessons: [], slotChanges: [], slotEvents: [], slotExams: [] };
-      return parseDayObject(days[0]);
+    function createEmptyWeekDays() {
+      return DAY_LETTERS.map((letter, idx) => ({
+        date: '',
+        rawDate: '',
+        dayName: `יום ${letter}`,
+        letter,
+        dayIndex: idx,
+        lessons: [],
+        slotChanges: [],
+        slotEvents: [],
+        slotExams: []
+      }));
     }
 
-    function parseWeeklySchedule(raw) {
-      const days = Array.isArray(raw?.data?.scheduale)
-        ? raw.data.scheduale
-        : Array.isArray(raw?.data)
-          ? raw.data
-          : [];
-      return days.slice(0, 6).map((d, idx) => {
-        const parsed = parseDayObject(d);
-        const defaultNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'];
-        return { ...parsed, dayIndex: idx, dayLabel: parsed.dayName || defaultNames[idx] || `יום ${idx + 1}` };
+    function parseSchedule(raw) {
+      const days = extractDaysArrayFromScheduleResponse(raw);
+      if (!days.length) return { date: '', lessons: [], slotChanges: [], slotEvents: [], slotExams: [] };
+      const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
+      return parseDayObject(days[0], todayIdx);
+    }
+
+    function buildWeeklyDays(weeklyRaw, todaySchedule) {
+      const week = createEmptyWeekDays();
+      const days = extractDaysArrayFromScheduleResponse(weeklyRaw);
+      days.forEach((rawDay, idx) => {
+        const parsed = parseDayObject(rawDay, idx);
+        const targetIdx = parsed.dayIndex;
+        if (week[targetIdx]) {
+          week[targetIdx] = { ...parsed, dayIndex: targetIdx, letter: DAY_LETTERS[targetIdx] };
+        }
       });
+
+      const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
+      if (todaySchedule && todaySchedule.lessons && todaySchedule.lessons.length) {
+        if (!week[todayIdx].lessons.length) {
+          week[todayIdx] = {
+            ...week[todayIdx],
+            date: todaySchedule.date || week[todayIdx].date,
+            lessons: todaySchedule.lessons,
+            slotChanges: todaySchedule.slotChanges || [],
+            slotEvents: todaySchedule.slotEvents || [],
+            slotExams: todaySchedule.slotExams || []
+          };
+        }
+      }
+      return week;
     }
 
     function mergeAllChanges(...lists) {
@@ -1230,6 +1644,64 @@
       return out;
     }
 
+    // Cross-match changes from ChangesAndMessagesDataForToday directly into weekly days
+    function applyGlobalChangesToDays(days, allChanges, todayDow) {
+      const todayDateIL = formatDateIL(new Date().toISOString());
+      return days.map((d, idx) => {
+        const dayDate = d.date || (state.weekIndex === 0 && idx === todayDow ? todayDateIL : '');
+        const matchingDayChanges = (allChanges || []).filter((c) => {
+          if (!c.date) return false;
+          if (dayDate && c.date === dayDate) return true;
+          if (state.weekIndex === 0 && idx === todayDow && c.date === 'היום') return true;
+          return false;
+        });
+
+        if (!matchingDayChanges.length) return d;
+
+        const existingLessons = (d.lessons || []).map((l) => {
+          const matchedForHour = matchingDayChanges.filter((c) => Number(c.hour) === Number(l.hour));
+          if (!matchedForHour.length) return l;
+          const extraNotes = matchedForHour.map((c) => c.description);
+          const currentParts = l.changes ? l.changes.split(' • ') : [];
+          const merged = [...new Set([...currentParts, ...extraNotes])].filter(Boolean).join(' • ');
+          return { ...l, changes: merged };
+        });
+
+        // Also add slots for changes that happened on hours without a regular lesson
+        const existingHours = new Set(existingLessons.map((l) => Number(l.hour)));
+        for (const c of matchingDayChanges) {
+          const hNum = Number(c.hour);
+          if (!Number.isNaN(hNum) && !existingHours.has(hNum)) {
+            existingHours.add(hNum);
+            existingLessons.push({
+              hour: hNum,
+              hourName: '',
+              subject: c.originalSubject || c.newSubject || 'שינוי במערכת',
+              subjectLevel: '',
+              teacher: '',
+              room: '',
+              startTime: '',
+              endTime: '',
+              changes: c.description
+            });
+          }
+        }
+
+        existingLessons.sort((a, b) => {
+          const ma = timeToMinutes(a.startTime);
+          const mb = timeToMinutes(b.startTime);
+          if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+          return Number(a.hour) - Number(b.hour);
+        });
+
+        return {
+          ...d,
+          lessons: existingLessons,
+          slotChanges: mergeAllChanges(d.slotChanges || [], matchingDayChanges)
+        };
+      });
+    }
+
     function parseHomework(raw) {
       const d = raw?.data;
       const list = Array.isArray(d) ? d : (Array.isArray(d?.homeWork) ? d.homeWork : (Array.isArray(d?.items) ? d.items : []));
@@ -1244,8 +1716,11 @@
 
     function parseChangesAndMessages(raw) {
       const d = raw?.data || {};
+      const rawChanges = Array.isArray(d.changes)
+        ? d.changes
+        : (Array.isArray(d.scheduleChanges) ? d.scheduleChanges : (Array.isArray(d.schedualeChanges) ? d.schedualeChanges : []));
       return {
-        changes: (Array.isArray(d.changes) ? d.changes : []).map((c) => formatChangeItem(c, formatDateIL(c.date) || c.date || 'היום', c.hour ?? c.lessonNumber ?? '—')),
+        changes: rawChanges.map((c) => formatChangeItem(c, formatDateIL(c.date) || c.date || 'היום', c.hour ?? c.lessonNumber ?? '—')),
         events: (Array.isArray(d.events) ? d.events : []).map((e) => ({
           title: e.title || e.eventName || e.subject || 'אירוע',
           description: stripHtml(e.description || e.remark || e.text || ''),
@@ -1320,6 +1795,152 @@
       };
     }
 
+    function extractScheduleModuleIds(initRaw) {
+      const ids = [];
+      const walk = (items) => {
+        if (!Array.isArray(items)) return;
+        for (const m of items) {
+          const hay = `${m.title || ''} ${m.moduleFile || ''} ${m.name || ''}`.toLowerCase();
+          if (hay.includes('מערכת') || hay.includes('sched') || hay.includes('time') || hay.includes('shotef')) {
+            if (m.id && !ids.includes(Number(m.id))) ids.push(Number(m.id));
+          }
+          if (Array.isArray(m.subItems)) walk(m.subItems);
+        }
+      };
+      walk(initRaw?.data?.menuItems);
+      return ids;
+    }
+
+    function buildWeeklyCandidates(cfg, weekIdx, initRaw) {
+      const discoveredIds = extractScheduleModuleIds(initRaw);
+      const moduleIds = [...new Set([...discoveredIds, 10, 1, 2])];
+      const candidates = [];
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(WEEKLY_STRATEGY_KEY) || 'null');
+        if (saved && saved.endpoint) {
+          candidates.push({
+            label: `saved:${saved.label}`,
+            endpoint: saved.endpoint,
+            body: { ...saved.bodyTemplate, weekIndex: Number(weekIdx) }
+          });
+        }
+      } catch (_) {}
+
+      for (const modId of moduleIds) {
+        for (const vt of [1, 2]) {
+          candidates.push({
+            label: `PupilCard vt=${vt} mod=${modId}`,
+            endpoint: '/PupilCard/GetPupilScheduale',
+            body: {
+              weekIndex: Number(weekIdx),
+              viewType: vt,
+              studyYear: Number(cfg.studyYear),
+              studentID: cfg.studentID,
+              classCode: Number(cfg.classCode),
+              moduleID: modId
+            }
+          });
+        }
+      }
+
+      candidates.push(
+        {
+          label: 'ShotefSchedualeData',
+          endpoint: '/dashboard/ShotefSchedualeData',
+          body: {
+            ClassCode: Number(cfg.classCode),
+            ClassNumber: Number(cfg.classNumber),
+            id: cfg.studentID,
+            weekIndex: Number(weekIdx)
+          }
+        },
+        {
+          label: 'Shotef/GetPupilScheduale',
+          endpoint: '/Shotef/GetPupilScheduale',
+          body: {
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            classNumber: Number(cfg.classNumber),
+            institutionCode: Number(cfg.institutionCode),
+            studyYear: Number(cfg.studyYear),
+            weekIndex: Number(weekIdx),
+            viewType: 1
+          }
+        },
+        {
+          label: 'PupilCard vt=0 mod=10 (fallback)',
+          endpoint: '/PupilCard/GetPupilScheduale',
+          body: {
+            weekIndex: Number(weekIdx),
+            viewType: 0,
+            studyYear: Number(cfg.studyYear),
+            studentID: cfg.studentID,
+            classCode: Number(cfg.classCode),
+            moduleID: 10
+          }
+        }
+      );
+
+      const seen = new Set();
+      return candidates.filter((c) => {
+        const k = `${c.endpoint}|${JSON.stringify(c.body)}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
+    async function fetchFullWeekSmart(weekIdx, initRaw) {
+      const cfg = state.config;
+      const candidates = buildWeeklyCandidates(cfg, weekIdx, initRaw);
+      const probeLog = [];
+      let bestRaw = null;
+      let bestDayCount = 0;
+      let bestLabel = '';
+
+      for (const c of candidates) {
+        try {
+          const res = await webtopPost(c.endpoint, c.body);
+          const days = extractDaysArrayFromScheduleResponse(res);
+          const daysWithLessons = days.filter((d) => parseDayObject(d, 0).lessons.length > 0).length;
+
+          probeLog.push({
+            label: c.label,
+            endpoint: c.endpoint,
+            viewType: c.body.viewType,
+            moduleID: c.body.moduleID,
+            status: res?.status ?? null,
+            daysReturned: days.length,
+            daysWithLessons,
+            errorDescription: res?.errorDescription || res?.message || null
+          });
+
+          if (days.length > bestDayCount) {
+            bestRaw = res;
+            bestDayCount = days.length;
+            bestLabel = c.label;
+          }
+
+          if (days.length > 1) {
+            try {
+              localStorage.setItem(WEEKLY_STRATEGY_KEY, JSON.stringify({
+                label: c.label,
+                endpoint: c.endpoint,
+                bodyTemplate: c.body
+              }));
+            } catch (_) {}
+            break;
+          }
+        } catch (err) {
+          if (err.status === 401 || err.status === 403) throw err;
+          probeLog.push({ label: c.label, endpoint: c.endpoint, error: err.message });
+        }
+      }
+
+      return { weeklyRaw: bestRaw, bestDayCount, bestLabel, probeLog };
+    }
+
     function computeGradeDiffs(currentGrades, periodId) {
       if (!currentGrades.length) return [];
       const key = `webtop_snapshot_${periodId || 'default'}`;
@@ -1335,13 +1956,13 @@
             if (!old) {
               diffs.push({ kind: 'new', text: `ציון חדש: ${g.subject} — ${g.title} (${g.grade})` });
             } else {
-              if (String(old.grade) !== String(g.grade)) diffs.push({ kind: 'edited', text: `ציון שונה בשקט: ${g.subject} — ${g.title} (${old.grade} ← ${g.grade})` });
-              if (String(old.weight ?? '') !== String(g.weight ?? '')) diffs.push({ kind: 'edited', text: `משקל שונה: ${g.subject} — ${g.title} (${old.weight ?? '—'}% ← ${g.weight ?? '—'}%)` });
+              if (String(old.grade) !== String(g.grade)) diffs.push({ kind: 'edited', text: `ציון עודכן: ${g.subject} — ${g.title} (${old.grade} ← ${g.grade})` });
+              if (String(old.weight ?? '') !== String(g.weight ?? '')) diffs.push({ kind: 'edited', text: `משקל עודכן: ${g.subject} — ${g.title} (${old.weight ?? '—'}% ← ${g.weight ?? '—'}%)` });
               if ((old.remark || '') !== (g.remark || '')) diffs.push({ kind: 'edited', text: `הערה עודכנה ב-${g.subject}: "${g.remark}"` });
             }
           }
           for (const old of prevList) {
-            if (!currMap.has(String(old.id))) diffs.push({ kind: 'removed', text: `ציון נמחק: ${old.subject} — ${old.title} (היה ${old.grade})` });
+            if (!currMap.has(String(old.id))) diffs.push({ kind: 'removed', text: `ציון הוסר: ${old.subject} — ${old.title} (היה ${old.grade})` });
           }
         } catch (_) {}
       }
@@ -1353,7 +1974,7 @@
 
     function setStatus(mode, text) {
       const p = $('statusPill');
-      p.textContent = text;
+      p.innerHTML = `<span class="status-dot"></span>${escapeHtml(text)}`;
       p.className = `status-pill ${mode === 'live' ? 'pill-live' : mode === 'sync' ? 'pill-sync' : 'pill-warn'}`;
     }
 
@@ -1367,7 +1988,7 @@
       if (!needsCore && !needsPeriod) return;
 
       const probes = [];
-      if (needsCore) probes.push(webtopPost('/dashboard/InitDashboard', {}));
+      if (needsCore) probes.push(webtopPost('/dashboard/InitDashboard', {}).catch(() => null));
       if (needsPeriod || needsCore) {
         probes.push(webtopPost('/Menu/GetYearRange', {}).catch(() => null));
         probes.push(webtopPost('/PupilCard/GetPeriods', { studyYear: Number(state.config.studyYear) }).catch(() => null));
@@ -1380,27 +2001,31 @@
       }
     }
 
-    async function fetchWeekly(weekIdx = state.weekIndex) {
-      const cfg = state.config;
-      if (!cfg.studentID) return;
+    async function fetchWeekly(weekIdx = 0) {
+      if (!state.config.studentID) return;
+      setStatus('sync', 'טוען שבוע...');
       try {
-        const weeklyRaw = await webtopPost('/PupilCard/GetPupilScheduale', {
-          weekIndex: Number(weekIdx),
-          viewType: 0,
-          studyYear: Number(cfg.studyYear),
-          studentID: cfg.studentID,
-          classCode: Number(cfg.classCode),
-          moduleID: 10
-        });
+        const initRaw = state.data.rawSnapshots?.init || null;
+        const { weeklyRaw, bestLabel, probeLog } = await fetchFullWeekSmart(weekIdx, initRaw);
         state.weekIndex = Number(weekIdx);
-        state.data.weeklyDays = parseWeeklySchedule(weeklyRaw);
-        const weeklySlotChanges = state.data.weeklyDays.flatMap((d) => d.slotChanges || []);
-        state.data.changes = mergeAllChanges(weeklySlotChanges, state.data.changes);
+        const todayDow = Math.min(Math.max(new Date().getDay(), 0), 5);
+        const todayObj = weekIdx === 0 ? { date: state.data.scheduleDate, lessons: state.data.lessons, slotChanges: [] } : null;
+        const rawDays = buildWeeklyDays(weeklyRaw, todayObj);
+        const weeklySlotChanges = rawDays.flatMap((d) => d.slotChanges || []);
+        const mergedChanges = mergeAllChanges(weeklySlotChanges, state.data.changes);
+        state.data.weeklyDays = applyGlobalChangesToDays(rawDays, mergedChanges, todayDow);
+        state.data.weeklySource = bestLabel;
+        state.data.changes = mergedChanges;
         state.data.rawSnapshots.weekly = weeklyRaw;
+        state.data.rawSnapshots.probes = { weekIndex: Number(weekIdx), bestLabel, probeLog };
         saveCache();
+        pushWidgetSnapshot();
+        setStatus('live', `עודכן ${state.lastSyncedAt || ''}`);
         updateBadges();
         renderActiveTab();
-      } catch (_) {}
+      } catch (_) {
+        setStatus('live', `עודכן ${state.lastSyncedAt || ''}`);
+      }
     }
 
     async function loadAllData() {
@@ -1414,9 +2039,9 @@
       }
 
       if (hasCache) {
-        setStatus('sync', '🔄 מעדכן ברקע...');
+        setStatus('sync', 'מעדכן ברקע...');
       } else {
-        setStatus('sync', '⏳ טוען...');
+        setStatus('sync', 'טוען נתונים...');
         renderActiveTab();
       }
 
@@ -1424,15 +2049,15 @@
         await autoDiscoverProfileIfMissing();
         const cfg = state.config;
         if (!cfg.studentID || cfg.studentID.length < 15) {
-          setStatus('warn', '⚠️ חסר פרופיל');
+          setStatus('warn', 'חסר פרופיל');
           setBanner(`
             <div class="alert-box">
               <div><strong>לא זוהה פרופיל תלמיד אוטומטית.</strong></div>
-              <div>התחבר לוובטופ או הזן פרטי תלמיד ב-<strong>⚙️ הגדרות</strong>.</div>
+              <div>התחבר לוובטופ או הזן פרטי תלמיד בהגדרות.</div>
               <div class="filter-row">
-                <button class="btn btn-primary" onclick="openWebtopLogin()">🔑 התחבר לוובטופ</button>
-                <button class="btn btn-ghost" onclick="openSettings()">⚙️ הגדרות</button>
-                <button class="btn btn-ghost" onclick="loadAllData()">🔄 נסה שוב</button>
+                <button class="btn btn-primary" onclick="openWebtopLogin()">התחבר לוובטופ</button>
+                <button class="btn btn-ghost" onclick="openSettings()">הגדרות</button>
+                <button class="btn btn-ghost" onclick="loadAllData()">נסה שוב</button>
               </div>
             </div>
           `);
@@ -1444,12 +2069,12 @@
           try {
             return await webtopPost(ep, body);
           } catch (e) {
-            if (e.status === 401 || e.status === 403 || e instanceof TypeError) throw e;
+            if (e.status === 401 || e.status === 403) throw e;
             return null;
           }
         };
 
-        const [gradesRaw, scheduleRaw, weeklyRaw, hwRaw, changesAllRaw, inboxRaw, disciplineRaw, initRaw] = await Promise.all([
+        const [gradesRaw, scheduleRaw, hwRaw, changesAllRaw, inboxRaw, disciplineRaw, initRaw] = await Promise.all([
           safePost('/PupilCard/GetPupilGrades', {
             classCode: Number(cfg.classCode),
             moduleID: 6,
@@ -1466,14 +2091,6 @@
             ClassCode: Number(cfg.classCode),
             ClassNumber: Number(cfg.classNumber),
             id: cfg.studentID
-          }),
-          safePost('/PupilCard/GetPupilScheduale', {
-            weekIndex: Number(state.weekIndex),
-            viewType: 0,
-            studyYear: Number(cfg.studyYear),
-            studentID: cfg.studentID,
-            classCode: Number(cfg.classCode),
-            moduleID: 10
           }),
           safePost('/dashboard/GetHomeWork', {
             ClassCode: Number(cfg.classCode),
@@ -1508,7 +2125,9 @@
           safePost('/Menu/GetInitData', {})
         ]);
 
-        if (gradesRaw?.status === false && scheduleRaw?.status === false) {
+        const { weeklyRaw, bestLabel, probeLog } = await fetchFullWeekSmart(state.weekIndex, initRaw);
+
+        if (gradesRaw?.status === false && scheduleRaw?.status === false && !weeklyRaw) {
           if (window.WebtopApp) {
             window.WebtopApp.openLogin(false);
             return;
@@ -1522,44 +2141,54 @@
         }
 
         const schedule = parseSchedule(scheduleRaw);
-        const weeklyDays = parseWeeklySchedule(weeklyRaw);
-        const weeklySlotChanges = weeklyDays.flatMap((d) => d.slotChanges || []);
+        const rawWeeklyDays = buildWeeklyDays(weeklyRaw, schedule);
+        const weeklySlotChanges = rawWeeklyDays.flatMap((d) => d.slotChanges || []);
         const homework = parseHomework(hwRaw);
         const dash = parseChangesAndMessages(changesAllRaw);
         const inbox = parseInboxMessages(inboxRaw);
         const behavior = parseDiscipline(disciplineRaw);
         const hiddenMeta = parseHiddenMeta(initRaw);
 
+        const allMergedChanges = mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes);
+        const todayDow = Math.min(Math.max(new Date().getDay(), 0), 5);
+        const weeklyDays = applyGlobalChangesToDays(rawWeeklyDays, allMergedChanges, todayDow);
+        const enrichedTodayLessons = (state.weekIndex === 0 && weeklyDays[todayDow]?.lessons?.length)
+          ? weeklyDays[todayDow].lessons
+          : schedule.lessons;
+
         state.data = {
-          scheduleDate: schedule.date,
-          lessons: schedule.lessons,
+          scheduleDate: schedule.date || state.data.scheduleDate,
+          lessons: enrichedTodayLessons.length ? enrichedTodayLessons : state.data.lessons,
           weeklyDays,
+          weeklySource: bestLabel,
           events: [...schedule.slotEvents, ...dash.events],
           tests: [...schedule.slotExams, ...dash.exams],
-          changes: mergeAllChanges(weeklySlotChanges, schedule.slotChanges, dash.changes),
-          grades,
+          changes: allMergedChanges,
+          grades: grades.length ? grades : state.data.grades,
           deletedGrades,
-          homework,
+          homework: homework.length ? homework : state.data.homework,
           messages: mergeMessages(inbox, dash.messages),
           behavior,
           counters: hiddenMeta.counters,
           hiddenMeta,
           rawSnapshots: {
-            grades: gradesRaw,
-            schedule: scheduleRaw,
+            probes: { weekIndex: Number(state.weekIndex), bestLabel, discoveredMenuIds: extractScheduleModuleIds(initRaw), probeLog },
             weekly: weeklyRaw,
+            schedule: scheduleRaw,
+            init: initRaw,
+            grades: gradesRaw,
             homework: hwRaw,
             changes: changesAllRaw,
             inbox: inboxRaw,
-            discipline: disciplineRaw,
-            init: initRaw
+            discipline: disciplineRaw
           }
         };
 
         state.lastSyncedAt = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
         state.gradeDiffs = computeGradeDiffs(grades, state.config.periodID);
         saveCache();
-        setStatus('live', `🟢 עודכן ${state.lastSyncedAt}`);
+        pushWidgetSnapshot();
+        setStatus('live', `עודכן ${state.lastSyncedAt}`);
         updateBadges();
         renderActiveTab();
       } catch (err) {
@@ -1568,18 +2197,18 @@
           return;
         }
         const isCors = err instanceof TypeError;
-        setStatus('warn', isCors ? '🔴 נחסם ע״י הדפדפן (CORS)' : '🔴 לא מחובר');
+        setStatus('warn', isCors ? 'נחסם (CORS)' : 'מנותק');
         setBanner(`
           <div class="alert-box">
             <div><strong>${isCors ? 'הדפדפן חסם גישה ישירה לשרת וובטופ (CORS).' : escapeHtml(err.message)}</strong></div>
             <div>${isCors
-              ? 'השתמש באפליקציית האנדרואיד (APK) או הגדר כתובת Proxy ב-<strong>⚙️ הגדרות</strong>.'
+              ? 'השתמש באפליקציית האנדרואיד (APK) או הגדר כתובת Proxy בהגדרות.'
               : 'פתח את וובטופ כדי להתחבר או בדוק את ההגדרות.'
             }</div>
             <div class="filter-row">
-              <button class="btn btn-primary" onclick="loadAllData()">🔄 נסה שוב</button>
-              <button class="btn btn-ghost" onclick="openSettings()">⚙️ הגדרות</button>
-              <button class="btn btn-ghost" onclick="openWebtopLogin()">🌐 פתח את וובטופ</button>
+              <button class="btn btn-primary" onclick="loadAllData()">נסה שוב</button>
+              <button class="btn btn-ghost" onclick="openSettings()">הגדרות</button>
+              <button class="btn btn-ghost" onclick="openWebtopLogin()">פתח את וובטופ</button>
             </div>
           </div>
         `);
@@ -1665,7 +2294,7 @@
 
     function gradeColorHex(val) {
       const n = Number(val);
-      if (Number.isNaN(n)) return '#4f6ef7';
+      if (Number.isNaN(n)) return '#2563eb';
       return n >= 85 ? '#10b981' : n >= 70 ? '#f59e0b' : '#ef4444';
     }
 
@@ -1724,27 +2353,33 @@
       renderActiveTab();
     }
 
+    function toggleSubjectFilter(encSubj) {
+      const subj = decodeURIComponent(encSubj);
+      state.gradeSubjectFilter = state.gradeSubjectFilter === subj ? 'all' : subj;
+      renderActiveTab();
+    }
+
     function updateBadges() {
       const openHw = allHomeworkItems().filter((h, i) => !isHwDone(h, i)).length;
       const unreadMsgs = state.data.messages.filter((m) => m.read === false).length || (state.data.counters?.unreadMessages ?? 0);
       const xrayCount = state.data.deletedGrades.length + (state.data.hiddenMeta?.hiddenMenusCount || 0) + state.gradeDiffs.length;
       $('badgeGrades').textContent = state.data.grades.length;
       $('badgeHw').textContent = openHw;
-      $('badgeLessons').textContent = state.data.changes.length ? `⚡${state.data.changes.length}` : state.data.lessons.length;
+      $('badgeLessons').textContent = state.data.changes.length ? `${state.data.changes.length} שינויים` : state.data.lessons.length;
       $('badgeTests').textContent = state.data.tests.length + state.data.events.length;
       $('badgeMsgs').textContent = unreadMsgs;
       $('badgeXray').textContent = xrayCount;
     }
 
     const TAB_TITLES = {
-      dashboard: 'היום שלי',
-      grades: 'ציונים ומחשבונים',
-      timetable: 'מערכת שבועית ושינויים',
+      dashboard: 'סקירה יומית',
+      grades: 'ציונים וניתוח נתונים',
+      timetable: 'מערכת שעות ושינויים',
       homework: 'שיעורי בית והכנת תיק',
       tests: 'מבחנים ואירועים',
       messages: 'תיבת הודעות',
-      behavior: 'התנהגות ומשמעת',
-      xray: 'רנטגן API ונתונים נסתרים'
+      behavior: 'התנהגות ונוכחות',
+      xray: 'רנטגן API ואבחון'
     };
 
     function setTab(tab) {
@@ -1757,48 +2392,51 @@
     function renderLiveHero() {
       const live = getLiveLessonStatus();
       if (live.mode === 'now') {
+        const col = getSubjectColor(live.lesson.subject);
         return `
-          <div class="live-hero">
+          <div class="live-hero" style="border-right-color:${col};">
             <div class="live-hero-top">
-              <span class="live-badge">🔴 בשיעור עכשיו • שעה ${escapeHtml(live.lesson.hour)}</span>
-              <span class="tag tag-purple">עוד ${live.minutesLeft} דק׳ לצלצול</span>
+              <span class="live-badge">בשיעור פעיל • שעה ${escapeHtml(live.lesson.hour)}</span>
+              <span class="tag tag-blue">נותרו ${live.minutesLeft} דקות</span>
             </div>
             <div class="live-title">${escapeHtml(live.lesson.subject)}</div>
             <div class="live-meta">
-              <span>🕒 ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
-              ${live.lesson.teacher ? `<span>👤 ${escapeHtml(live.lesson.teacher)}</span>` : ''}
-              ${live.lesson.room ? `<span>🚪 ${escapeHtml(live.lesson.room)}</span>` : ''}
-              ${live.lesson.changes ? `<span class="tag tag-yellow">⚡ ${escapeHtml(live.lesson.changes)}</span>` : ''}
+              <span>שעות: ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
+              ${live.lesson.teacher ? `<span>מורה: ${escapeHtml(live.lesson.teacher)}</span>` : ''}
+              ${live.lesson.room ? `<span>כיתה: ${escapeHtml(live.lesson.room)}</span>` : ''}
+              ${live.lesson.changes ? `<span class="tag tag-yellow">שינוי: ${escapeHtml(live.lesson.changes)}</span>` : ''}
             </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${live.pct}%;"></div></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${live.pct}%;background:${col};"></div></div>
           </div>
         `;
       }
       if (live.mode === 'next') {
+        const col = getSubjectColor(live.lesson.subject);
         const hrs = Math.floor(live.minutesUntil / 60);
         const mins = live.minutesUntil % 60;
         const waitText = hrs > 0 ? `בעוד ${hrs} שע׳ ו-${mins} דק׳` : `בעוד ${mins} דק׳`;
         return `
-          <div class="live-hero">
+          <div class="live-hero" style="border-right-color:${col};">
             <div class="live-hero-top">
-              <span class="live-badge" style="background:var(--purple);">⏭️ השיעור הבא • שעה ${escapeHtml(live.lesson.hour)}</span>
+              <span class="live-badge">השיעור הבא • שעה ${escapeHtml(live.lesson.hour)}</span>
               <span class="tag tag-blue">${waitText}</span>
             </div>
             <div class="live-title">${escapeHtml(live.lesson.subject)}</div>
             <div class="live-meta">
-              <span>🕒 ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
-              ${live.lesson.teacher ? `<span>👤 ${escapeHtml(live.lesson.teacher)}</span>` : ''}
-              ${live.lesson.room ? `<span>🚪 ${escapeHtml(live.lesson.room)}</span>` : ''}
+              <span>שעות: ${escapeHtml(live.lesson.startTime)}–${escapeHtml(live.lesson.endTime)}</span>
+              ${live.lesson.teacher ? `<span>מורה: ${escapeHtml(live.lesson.teacher)}</span>` : ''}
+              ${live.lesson.room ? `<span>כיתה: ${escapeHtml(live.lesson.room)}</span>` : ''}
+              ${live.lesson.changes ? `<span class="tag tag-yellow">שינוי: ${escapeHtml(live.lesson.changes)}</span>` : ''}
             </div>
           </div>
         `;
       }
       if (live.mode === 'done') {
         return `
-          <div class="live-hero" style="background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(79,110,247,0.14));border-color:rgba(16,185,129,0.35);">
-            <div class="live-hero-top"><span class="live-badge" style="background:var(--success);">✅ יום הלימודים הסתיים</span></div>
-            <div class="live-title">סיימת את כל ${live.count} השיעורים להיום 🎉</div>
-            <div class="live-meta">בדוק את רשימת הכנת התיק למחר בלשונית ש״ב</div>
+          <div class="live-hero" style="border-right-color:var(--success);">
+            <div class="live-hero-top"><span class="live-badge" style="background:var(--success-soft);color:var(--success);">יום הלימודים הסתיים</span></div>
+            <div class="live-title">הושלמו כל ${live.count} השיעורים להיום</div>
+            <div class="live-meta">ניתן לעבור לרשימת הכנת התיק למחר בלשונית שיעורי בית</div>
           </div>
         `;
       }
@@ -1809,12 +2447,12 @@
       if (!state.gradeDiffs.length) return '';
       return `
         <div class="diff-banner">
-          <div style="font-weight:800;margin-bottom:6px;color:var(--purple);">🕵️ זוהו שינויים מאז הכניסה האחרונה:</div>
+          <div style="font-weight:700;margin-bottom:6px;color:var(--primary);font-size:0.86rem;">עדכונים שזוהו מאז הסנכרון האחרון:</div>
           <div class="list-stack" style="gap:5px;">
             ${state.gradeDiffs.map((d) => `
-              <div style="font-size:0.84rem;" class="sensitive">
+              <div style="font-size:0.82rem;">
                 <span class="tag ${d.kind === 'removed' ? 'tag-red' : d.kind === 'new' ? 'tag-green' : 'tag-yellow'}" style="margin-left:6px;">
-                  ${d.kind === 'removed' ? 'נמחק' : d.kind === 'new' ? 'חדש' : 'שונה'}
+                  ${d.kind === 'removed' ? 'הוסר' : d.kind === 'new' ? 'חדש' : 'עודכן'}
                 </span>
                 ${escapeHtml(d.text)}
               </div>
@@ -1834,35 +2472,45 @@
       const lessonsHtml = state.data.lessons.length
         ? state.data.lessons.map((l) => {
             const isNow = live.mode === 'now' && live.lesson === l;
+            const col = getSubjectColor(l.subject);
             return `
-              <div class="lesson-item ${isNow ? 'is-now' : l.changes ? 'has-change' : ''}">
+              <div class="lesson-item ${isNow ? 'is-now' : l.changes ? 'has-change' : ''}" style="--subj-color:${col};">
                 <div class="lesson-hour">${escapeHtml(l.hour)}</div>
                 <div class="lesson-main">
-                  <div class="lesson-subject">${escapeHtml(l.subject)} ${isNow ? '<span class="tag tag-blue" style="margin-right:6px;">עכשיו</span>' : ''}</div>
-                  <div class="lesson-meta">
-                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+                  <div class="lesson-subject">
+                    <span class="subj-dot" style="background:${col};"></span>
+                    <span>${escapeHtml(l.subject)}</span>
+                    ${isNow ? '<span class="tag tag-blue">פעיל</span>' : ''}
                   </div>
-                  ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
+                  <div class="lesson-meta">
+                    ${l.startTime ? `<span>${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                    ${l.teacher ? `<span>${escapeHtml(l.teacher)}</span>` : ''}
+                    ${l.room ? `<span>${escapeHtml(l.room)}</span>` : ''}
+                  </div>
+                  ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">שינוי: ${escapeHtml(l.changes)}</span></div>` : ''}
                 </div>
               </div>
             `;
           }).join('')
-        : `<div class="empty-state">אין שיעורים להיום 🎉</div>`;
+        : `<div class="empty-state">אין שיעורים להיום</div>`;
 
       const latestGradesHtml = state.data.grades.slice(0, 6).map((g) => {
         const imp = calcGradeImpact(g, state.data.grades);
+        const col = getSubjectColor(g.subject);
         return `
-          <div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})">
+          <div class="lesson-item clickable" style="--subj-color:${col};" onclick="openGradeXray(${Number(g.id)})">
             <div class="lesson-main">
-              <div class="lesson-subject">${escapeHtml(g.subject)} ${g.title ? `— ${escapeHtml(g.title)}` : ''}</div>
+              <div class="lesson-subject">
+                <span class="subj-dot" style="background:${col};"></span>
+                <span>${escapeHtml(g.subject)}</span>
+                ${g.title ? `<span style="font-weight:400;color:var(--text-muted);">— ${escapeHtml(g.title)}</span>` : ''}
+              </div>
               <div class="lesson-meta">
-                ${g.date ? `<span>📅 ${escapeHtml(g.date)}</span>` : ''}
-                ${imp !== null ? `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
+                ${g.date ? `<span>${escapeHtml(g.date)}</span>` : ''}
+                ${imp !== null ? `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>` : ''}
               </div>
             </div>
-            <span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
+            <span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span>
           </div>
         `;
       }).join('') || `<div class="empty-state">אין ציונים להצגה</div>`;
@@ -1871,14 +2519,148 @@
         ${renderLiveHero()}
         ${renderDiffBanner()}
         <div class="stats-grid">
-          <div class="stat-card"><div><div class="stat-label">ממוצע</div><div class="stat-value sensitive">${avg ?? '—'}</div>${wAvg !== null ? `<div class="stat-sub sensitive">משוקלל: ${wAvg}</div>` : ''}</div><div class="stat-icon">📊</div></div>
-          <div class="stat-card clickable" onclick="setTab('timetable')"><div><div class="stat-label">שיעורים היום</div><div class="stat-value">${state.data.lessons.length}</div>${state.data.changes.length ? `<div class="stat-sub" style="color:var(--warning);font-weight:700;">⚡ ${state.data.changes.length} שינויים בשבוע</div>` : ''}</div><div class="stat-icon">📚</div></div>
-          <div class="stat-card clickable" onclick="setTab('homework')"><div><div class="stat-label">ש״ב פתוחים</div><div class="stat-value">${openHw}</div></div><div class="stat-icon">📝</div></div>
-          <div class="stat-card clickable" onclick="setTab('messages')"><div><div class="stat-label">הודעות חדשות</div><div class="stat-value">${unread}</div></div><div class="stat-icon">✉️</div></div>
+          <div class="stat-card clickable" onclick="setTab('grades')">
+            <div>
+              <div class="stat-label">ממוצע כללי</div>
+              <div class="stat-value">${avg ?? '—'}</div>
+              ${wAvg !== null ? `<div class="stat-sub">משוקלל: ${wAvg}</div>` : '<div class="stat-sub">מחצית נוכחית</div>'}
+            </div>
+            <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          </div>
+          <div class="stat-card clickable" onclick="setTab('timetable')">
+            <div>
+              <div class="stat-label">שיעורים היום</div>
+              <div class="stat-value">${state.data.lessons.length}</div>
+              <div class="stat-sub" style="${state.data.changes.length ? 'color:var(--warning);font-weight:700;' : ''}">
+                ${state.data.changes.length ? `${state.data.changes.length} שינויים בשבוע` : 'ללא שינויים'}
+              </div>
+            </div>
+            <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          </div>
+          <div class="stat-card clickable" onclick="setTab('homework')">
+            <div>
+              <div class="stat-label">משימות פתוחות</div>
+              <div class="stat-value">${openHw}</div>
+              <div class="stat-sub">שיעורי בית ואישי</div>
+            </div>
+            <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          </div>
+          <div class="stat-card clickable" onclick="setTab('messages')">
+            <div>
+              <div class="stat-label">הודעות שלא נקראו</div>
+              <div class="stat-value">${unread}</div>
+              <div class="stat-sub">סה״כ ${state.data.messages.length} בתיבה</div>
+            </div>
+            <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          </div>
         </div>
         <div class="grid-2">
-          <div class="card"><div class="card-header"><div class="card-title">🕒 מערכת להיום</div><button class="btn btn-ghost" onclick="setTab('timetable')">כל השבוע והשינויים</button></div><div class="list-stack">${lessonsHtml}</div></div>
-          <div class="card"><div class="card-header"><div class="card-title">✨ ציונים אחרונים</div><button class="btn btn-ghost" onclick="setTab('grades')">הכל (${state.data.grades.length})</button></div><div class="list-stack">${latestGradesHtml}</div></div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">מערכת להיום</div>
+              <button class="btn btn-ghost" onclick="state.timetableView='allweek';setTab('timetable');">לכל השבוע</button>
+            </div>
+            <div class="list-stack">${lessonsHtml}</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">ציונים אחרונים</div>
+              <button class="btn btn-ghost" onclick="setTab('grades')">כל הציונים (${state.data.grades.length})</button>
+            </div>
+            <div class="list-stack">${latestGradesHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGradesChart(list) {
+      const pts = numericGrades(list)
+        .slice()
+        .sort((a, b) => (a.rawDate || '').localeCompare(b.rawDate || ''));
+
+      if (pts.length < 2) {
+        return `<div class="empty-state">נדרשים לפחות 2 ציונים מספריים להצגת גרף מגמה</div>`;
+      }
+
+      const W = 680, H = 210, padL = 36, padR = 20, padT = 18, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const values = pts.map((p) => p.num);
+      const minVal = Math.min(...values);
+      const yMin = Math.max(0, Math.min(60, Math.floor((minVal - 8) / 10) * 10));
+      const yMax = 100;
+      const avg = +(values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
+
+      const xFor = (i) => padL + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
+      const yFor = (v) => padT + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * plotH;
+
+      const coords = pts.map((p, i) => ({ x: xFor(i), y: yFor(p.num), p }));
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      const ticks = [];
+      for (let t = yMin; t <= 100; t += (yMax - yMin) <= 40 ? 10 : 20) ticks.push(t);
+      if (!ticks.includes(100)) ticks.push(100);
+
+      const gridLines = ticks.map((t) => {
+        const y = yFor(t).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+          <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-family="system-ui">${t}</text>
+        `;
+      }).join('');
+
+      const avgY = yFor(avg).toFixed(1);
+      const strokeColor = state.gradeSubjectFilter === 'all' ? '#2563eb' : getSubjectColor(state.gradeSubjectFilter);
+
+      const xLabelsIdx = [...new Set([0, Math.floor((pts.length - 1) / 2), pts.length - 1])];
+      const xLabels = xLabelsIdx.map((idx) => {
+        const c = coords[idx];
+        return `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui">${escapeHtml((c.p.date || '').slice(0, 5))}</text>`;
+      }).join('');
+
+      const dots = coords.map((c) => {
+        const dotColor = getSubjectColor(c.p.subject);
+        return `
+          <g style="cursor:pointer;" onclick="openGradeXray(${Number(c.p.id)})">
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${dotColor}" stroke="#0b0f17" stroke-width="2">
+              <title>${escapeHtml(c.p.subject)} — ${escapeHtml(c.p.title || '')}: ${escapeHtml(c.p.grade)} (${escapeHtml(c.p.date)})</title>
+            </circle>
+          </g>
+        `;
+      }).join('');
+
+      // Trend calculation (second half vs first half)
+      const half = Math.max(1, Math.floor(values.length / 2));
+      const firstAvg = values.slice(0, half).reduce((a, b) => a + b, 0) / half;
+      const lastAvg = values.slice(-half).reduce((a, b) => a + b, 0) / half;
+      const delta = +(lastAvg - firstAvg).toFixed(1);
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div style="font-size:0.78rem;color:var(--text-muted);">
+            ממוצע קו ייחוס: <strong style="color:var(--text);">${avg}</strong> • ${pts.length} ציונים מספריים
+          </div>
+          <span class="tag ${delta >= 0 ? 'tag-green' : 'tag-red'}">
+            מגמה: ${delta >= 0 ? '+' : ''}${delta} נק׳
+          </span>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="גרף מגמת ציונים">
+            <defs>
+              <linearGradient id="gradeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.26" />
+                <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75" />
+            <path d="${areaPath}" fill="url(#gradeAreaGrad)" />
+            <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            ${dots}
+            ${xLabels}
+          </svg>
         </div>
       `;
     }
@@ -1899,18 +2681,22 @@
         const wAvg = calcWeightedAverage(subList);
         const pct = avg !== null ? Math.min(100, Math.max(0, avg)) : 0;
         const active = state.gradeSubjectFilter === subj;
+        const col = getSubjectColor(subj);
         return `
-          <div class="lesson-item clickable" style="${active ? 'border-color:var(--primary);' : ''}" onclick="state.gradeSubjectFilter='${active ? 'all' : ''}'||decodeURIComponent('${encodeURIComponent(subj)}');renderActiveTab();">
+          <div class="lesson-item clickable" style="--subj-color:${col};${active ? 'border-color:var(--primary);background:var(--primary-soft);' : ''}" onclick="toggleSubjectFilter('${encodeURIComponent(subj)}')">
             <div class="lesson-main">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="lesson-subject">${escapeHtml(subj)}</span>
-                <span class="grade-pill sensitive ${gradeClass(avg)}">${avg ?? '—'}</span>
+                <span class="lesson-subject">
+                  <span class="subj-dot" style="background:${col};"></span>
+                  <span>${escapeHtml(subj)}</span>
+                </span>
+                <span class="grade-pill ${gradeClass(avg)}">${avg ?? '—'}</span>
               </div>
               <div class="lesson-meta">
                 <span>${subList.length} ציונים</span>
-                ${wAvg !== null ? `<span class="sensitive">• משוקלל: ${wAvg}</span>` : ''}
+                ${wAvg !== null ? `<span>משוקלל: ${wAvg}</span>` : ''}
               </div>
-              <div class="subj-bar-wrap"><div class="subj-bar-fill sensitive" style="width:${pct}%;background:${gradeColorHex(avg)};"></div></div>
+              <div class="subj-bar-wrap"><div class="subj-bar-fill" style="width:${pct}%;background:${col};"></div></div>
             </div>
           </div>
         `;
@@ -1919,12 +2705,13 @@
       const rows = filtered.length
         ? filtered.map((g) => {
             const imp = calcGradeImpact(g, filtered);
+            const col = getSubjectColor(g.subject);
             return `
               <tr class="clickable" onclick="openGradeXray(${Number(g.id)})">
-                <td><strong>${escapeHtml(g.subject)}</strong></td>
-                <td>${escapeHtml(g.title || '—')}${g.remark ? `<div style="font-size:0.74rem;color:var(--warning);">💬 ${escapeHtml(g.remark)}</div>` : ''}</td>
-                <td><span class="grade-pill sensitive ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
-                <td>${imp === null ? '—' : `<span class="tag sensitive ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
+                <td><span style="display:inline-flex;align-items:center;gap:7px;"><span class="subj-dot" style="background:${col};"></span><strong>${escapeHtml(g.subject)}</strong></span></td>
+                <td>${escapeHtml(g.title || '—')}${g.remark ? `<div style="font-size:0.73rem;color:var(--warning);">${escapeHtml(g.remark)}</div>` : ''}</td>
+                <td><span class="grade-pill ${gradeClass(g.grade)}">${escapeHtml(g.grade)}</span></td>
+                <td>${imp === null ? '—' : `<span class="tag ${imp >= 0 ? 'tag-green' : 'tag-red'}">${imp >= 0 ? '+' : ''}${imp}</span>`}</td>
                 <td>${escapeHtml(g.date || '—')}</td>
                 <td>${g.weight ? escapeHtml(g.weight) + '%' : '—'}</td>
               </tr>
@@ -1936,25 +2723,32 @@
         ${renderDiffBanner()}
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🕰️ סורק מחציות</div>
+            <div class="card-title">גרף מגמת ציונים ${state.gradeSubjectFilter !== 'all' ? `— ${escapeHtml(state.gradeSubjectFilter)}` : '(כללי)'}</div>
             <div class="filter-row">
-              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod - 1}, ${curYear})">◀ ${curPeriod - 1}</button>` : ''}
-              <span class="tag tag-purple">מחצית: ${curPeriod || 'אוטומטי'} | ${curYear}</span>
-              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod + 1}, ${curYear})">${curPeriod + 1} ▶</button>` : ''}
+              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod - 1}, ${curYear})">מחצית ${curPeriod - 1}</button>` : ''}
+              <span class="tag tag-blue">מחצית ${curPeriod || 'נוכחית'} | ${curYear}</span>
+              ${curPeriod > 0 ? `<button class="btn btn-ghost" onclick="loadOtherPeriod(${curPeriod + 1}, ${curYear})">מחצית ${curPeriod + 1}</button>` : ''}
             </div>
+          </div>
+          ${renderGradesChart(filtered)}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">סימולטור ומחשבון יעד ${state.gradeSubjectFilter !== 'all' ? `(${escapeHtml(state.gradeSubjectFilter)})` : ''}</div>
           </div>
           <div class="grid-2">
             <div class="calc-box" style="margin-bottom:0;">
-              <div><label class="form-label">🧮 מה אם אקבל:</label><input id="simGradeInput" class="input-field" type="number" min="0" max="100" value="95" /></div>
+              <div><label class="form-label">ציון משוער (מה אם)</label><input id="simGradeInput" class="input-field" type="number" min="0" max="100" value="95" /></div>
               <div><label class="form-label">משקל %</label><input id="simWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
               <div><button class="btn btn-primary" id="calcSimBtn" type="button">חשב</button></div>
-              <div id="simResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--success);"></div>
+              <div id="simResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.82rem;color:var(--success);"></div>
             </div>
-            <div class="calc-box calc-box-purple" style="margin-bottom:0;">
-              <div><label class="form-label">🎯 ממוצע יעד:</label><input id="targetAvgInput" class="input-field" type="number" min="1" max="100" step="0.5" value="90" /></div>
+            <div class="calc-box" style="margin-bottom:0;">
+              <div><label class="form-label">ממוצע יעד</label><input id="targetAvgInput" class="input-field" type="number" min="1" max="100" step="0.5" value="90" /></div>
               <div><label class="form-label">משקל %</label><input id="targetWeightInput" class="input-field" type="number" min="1" max="100" value="25" /></div>
-              <div><button class="btn btn-purple" id="calcTargetBtn" type="button">מה צריך?</button></div>
-              <div id="targetResultBox" class="sensitive" style="grid-column:1/-1;font-weight:700;font-size:0.84rem;color:var(--purple);"></div>
+              <div><button class="btn btn-secondary" id="calcTargetBtn" type="button">מה נדרש?</button></div>
+              <div id="targetResultBox" style="grid-column:1/-1;font-weight:700;font-size:0.82rem;color:var(--primary);"></div>
             </div>
           </div>
         </div>
@@ -1962,7 +2756,7 @@
         ${subjects.length ? `
           <div class="card">
             <div class="card-header">
-              <div class="card-title">📈 ממוצע לפי מקצוע (לחץ לסינון)</div>
+              <div class="card-title">פילוח לפי מקצוע (לחיצה לסינון הגרף והטבלה)</div>
               ${state.gradeSubjectFilter !== 'all' ? `<button class="btn btn-ghost" onclick="state.gradeSubjectFilter='all';renderActiveTab();">הצג הכל</button>` : ''}
             </div>
             <div class="grid-2">${subjectBarsHtml}</div>
@@ -1971,8 +2765,8 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 כל הציונים (${filtered.length})</div>
-            <input id="gradeSearchInput" class="input-field" style="max-width:210px;padding:7px 10px;" placeholder="חיפוש מקצוע / מורה..." value="${escapeHtml(state.gradeSearch)}" oninput="state.gradeSearch=this.value;renderActiveTab();" />
+            <div class="card-title">פירוט ציונים (${filtered.length})</div>
+            <input id="gradeSearchInput" class="input-field" style="max-width:220px;padding:6px 10px;" placeholder="חיפוש מקצוע / מורה..." value="${escapeHtml(state.gradeSearch)}" oninput="state.gradeSearch=this.value;renderActiveTab();" />
           </div>
           <div class="table-wrap"><table><thead><tr><th>מקצוע</th><th>כותרת</th><th>ציון</th><th>השפעה</th><th>תאריך</th><th>משקל</th></tr></thead><tbody>${rows}</tbody></table></div>
         </div>
@@ -2010,7 +2804,7 @@
             return;
           }
           const need = +(target * (nums.length + 1) - nums.reduce((a, b) => a + b.num, 0)).toFixed(1);
-          let txt = need > 100 ? `רגיל: צריך ${need} (מעל 100)` : need <= 0 ? 'רגיל: כבר מעל היעד!' : `רגיל: לפחות ${need}`;
+          let txt = need > 100 ? `רגיל: נדרש ${need} (מעל 100)` : need <= 0 ? 'רגיל: כבר מעל היעד' : `רגיל: לפחות ${need}`;
           const wNums = nums.filter((g) => g.w > 0);
           if (wNums.length) {
             const sumW = wNums.reduce((a, b) => a + b.w, 0);
@@ -2027,7 +2821,7 @@
     function openGradeXray(id) {
       const g = [...state.data.grades, ...state.data.deletedGrades].find((x) => String(x.id) === String(id));
       if (!g) return;
-      $('modalSubject').textContent = `🕵️ ${g.subject} — ${g.title || ''}`;
+      $('modalSubject').textContent = `${g.subject} — ${g.title || 'פירוט הערכה'}`;
       $('modalMeta').textContent = `ID: ${g.id} • משקל: ${g.weight ?? '—'}% • מורה: ${g.teacher || '—'}`;
       $('modalBody').innerHTML = `<pre class="code-box">${escapeHtml(JSON.stringify(g.raw || g, null, 2))}</pre>`;
       $('detailModal').classList.remove('hidden');
@@ -2036,6 +2830,9 @@
     function renderFullWeekGrid(days, todayDow) {
       const hourSet = new Set();
       const timeByHour = {};
+      const allSubjects = new Set();
+      let totalChangedSlots = 0;
+
       for (const d of days) {
         for (const l of (d.lessons || [])) {
           const h = Number(l.hour);
@@ -2045,20 +2842,44 @@
               timeByHour[h] = `${l.startTime}–${l.endTime}`;
             }
           }
+          if (l.subject) allSubjects.add(l.subject);
+          if (l.changes) totalChangedSlots++;
         }
       }
-      const hours = [...hourSet].sort((a, b) => a - b);
+
+      const hours = [...hourSet].sort((a, b) => {
+        const ma = timeToMinutes((timeByHour[a] || '').split('–')[0]);
+        const mb = timeToMinutes((timeByHour[b] || '').split('–')[0]);
+        if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+        return a - b;
+      });
+
       if (!hours.length) {
         return `<div class="empty-state">אין שיעורים להצגה בשבוע זה</div>`;
       }
 
+      const stripHtml = totalChangedSlots > 0 || state.data.changes.length > 0
+        ? `
+          <div class="week-changes-strip">
+            <div>
+              <strong style="color:var(--warning);">זוהו ${Math.max(totalChangedSlots, state.data.changes.length)} שינויים במערכת השבועית</strong>
+              <span style="color:var(--text-muted);margin-right:6px;">• שיעורים שהשתנו מסומנים בצהוב בתוך הטבלה</span>
+            </div>
+            <span class="tag tag-yellow">תצוגת שינויים פעילה</span>
+          </div>
+        `
+        : '';
+
       const headersHtml = days.map((d, idx) => {
         const isToday = state.weekIndex === 0 && idx === todayDow;
-        const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+        const dayChangesCount = (d.lessons || []).filter((l) => l.changes).length;
         return `
-          <th class="${isToday ? 'today-col' : ''}">
-            <div>${escapeHtml(d.dayLabel)} ${hasChange ? '⚡' : ''}</div>
-            <div style="font-size:0.72rem;font-weight:500;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
+          <th class="${isToday ? 'today-col' : ''} ${dayChangesCount > 0 ? 'changed-col' : ''}">
+            <div style="display:flex;align-items:center;justify-content:center;gap:5px;">
+              <span>יום ${escapeHtml(d.letter)}</span>
+              ${dayChangesCount > 0 ? `<span class="tag tag-yellow" style="padding:1px 5px;font-size:0.65rem;">${dayChangesCount} שינויים</span>` : ''}
+            </div>
+            <div style="font-size:0.71rem;font-weight:500;color:var(--text-muted);margin-top:2px;">${escapeHtml((d.date || '').slice(0, 5))}</div>
           </th>
         `;
       }).join('');
@@ -2069,14 +2890,17 @@
           if (!slotLessons.length) {
             return `<td style="text-align:center;color:var(--text-muted);opacity:0.35;">—</td>`;
           }
-          const cards = slotLessons.map((l) => `
-            <div class="week-slot-card ${l.changes ? 'slot-changed' : ''}">
-              <div class="week-slot-title">${escapeHtml(l.subject)}</div>
-              ${l.teacher ? `<div class="week-slot-sub">👤 ${escapeHtml(l.teacher)}</div>` : ''}
-              ${l.room ? `<div class="week-slot-sub">🚪 ${escapeHtml(l.room)}</div>` : ''}
-              ${l.changes ? `<div class="week-slot-change">⚡ ${escapeHtml(l.changes)}</div>` : ''}
-            </div>
-          `).join('');
+          const cards = slotLessons.map((l) => {
+            const col = getSubjectColor(l.subject);
+            return `
+              <div class="week-slot-card ${l.changes ? 'slot-changed' : ''}" style="--subj-color:${col};">
+                <div class="week-slot-title">${escapeHtml(l.subject)}</div>
+                ${l.teacher ? `<div class="week-slot-sub">${escapeHtml(l.teacher)}</div>` : ''}
+                ${l.room ? `<div class="week-slot-sub">${escapeHtml(l.room)}</div>` : ''}
+                ${l.changes ? `<div class="week-slot-change">שינוי: ${escapeHtml(l.changes)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
           return `<td>${cards}</td>`;
         }).join('');
 
@@ -2084,14 +2908,28 @@
           <tr>
             <td class="week-hour-cell">
               <div>שעה ${h}</div>
-              ${timeByHour[h] ? `<div style="font-size:0.66rem;font-weight:500;color:var(--text-muted);">${escapeHtml(timeByHour[h])}</div>` : ''}
+              ${timeByHour[h] ? `<div style="font-size:0.65rem;font-weight:500;color:var(--text-muted);margin-top:2px;">${escapeHtml(timeByHour[h])}</div>` : ''}
             </td>
             ${cellsHtml}
           </tr>
         `;
       }).join('');
 
+      const legendHtml = allSubjects.size
+        ? `
+          <div class="subject-legend">
+            ${[...allSubjects].map((subj) => `
+              <span class="legend-chip">
+                <span class="subj-dot" style="background:${getSubjectColor(subj)};"></span>
+                <span>${escapeHtml(subj)}</span>
+              </span>
+            `).join('')}
+          </div>
+        `
+        : '';
+
       return `
+        ${stripHtml}
         <div class="week-grid-wrap">
           <table class="week-grid-table">
             <thead>
@@ -2103,108 +2941,115 @@
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
+        ${legendHtml}
       `;
     }
 
     function renderTimetable() {
-      const changesHtml = state.data.changes.length
-        ? state.data.changes.map((c) => `
-            <div class="lesson-item has-change">
-              <div class="lesson-hour" style="background:var(--warning-soft);color:var(--warning);">${escapeHtml(c.hour)}</div>
-              <div class="lesson-main">
-                <div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי במערכת')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div>
-                <div class="lesson-meta">📅 ${escapeHtml(c.date)} • ${escapeHtml(c.description)}</div>
-              </div>
-              <span class="tag tag-yellow">⚡ שינוי</span>
-            </div>
-          `).join('')
-        : `<div class="empty-state">אין שינויי מערכת מדווחים לשבוע זה 🎉</div>`;
+      const todayIdx = Math.min(Math.max(new Date().getDay(), 0), 5);
+      const baseDays = (state.data.weeklyDays && state.data.weeklyDays.length === 6)
+        ? state.data.weeklyDays
+        : createEmptyWeekDays();
 
-      const hasWeekly = state.data.weeklyDays && state.data.weeklyDays.length > 0;
-      const todayDow = new Date().getDay();
-      let scheduleCardHtml = '';
+      const mergedDays = applyGlobalChangesToDays(
+        baseDays.map((d, idx) => {
+          if (state.weekIndex === 0 && idx === todayIdx && (!d.lessons || !d.lessons.length) && state.data.lessons.length) {
+            return { ...d, date: state.data.scheduleDate || d.date, lessons: state.data.lessons };
+          }
+          return d;
+        }),
+        state.data.changes,
+        todayIdx
+      );
 
-      if (hasWeekly) {
-        const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
-        let bodyHtml = '';
+      const safeIdx = Math.max(0, Math.min(state.selectedDayIdx, mergedDays.length - 1));
+      const activeDay = mergedDays[safeIdx] || mergedDays[0];
+      const weekLabel = state.weekIndex === 0 ? 'השבוע' : state.weekIndex > 0 ? `+${state.weekIndex} שבועות` : `${state.weekIndex} שבועות`;
 
-        if (state.timetableView === 'allweek') {
-          bodyHtml = renderFullWeekGrid(state.data.weeklyDays, todayDow);
-        } else {
-          const dayObj = state.data.weeklyDays[state.selectedDayIdx] || state.data.weeklyDays[0];
-          const dayPills = state.data.weeklyDays.map((d, idx) => {
-            const hasDayChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
-            return `
-              <button class="day-pill ${state.selectedDayIdx === idx ? 'active' : ''} ${state.weekIndex === 0 && idx === todayDow ? 'is-today' : ''} ${hasDayChange ? 'has-day-change' : ''}" onclick="state.selectedDayIdx=${idx};renderActiveTab();">
-                <div>${escapeHtml(d.dayLabel)}</div>
-                <div style="font-size:0.66rem;opacity:0.8;">${escapeHtml((d.date || '').slice(0, 5))}</div>
-              </button>
-            `;
-          }).join('');
-
-          const dayLessons = dayObj?.lessons?.length
-            ? dayObj.lessons.map((l) => `
-                <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-                  <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-                  <div class="lesson-main">
-                    <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                    <div class="lesson-meta">
-                      ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                      ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                      ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
-                    </div>
-                    ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
-                  </div>
-                </div>
-              `).join('')
-            : `<div class="empty-state">אין שיעורים ביום זה 🎉</div>`;
-
-          bodyHtml = `<div class="day-pills">${dayPills}</div><div class="list-stack">${dayLessons}</div>`;
-        }
-
-        scheduleCardHtml = `
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🗓️ מערכת שבועית (${weekLabel})</div>
-              <div class="filter-row">
-                <button class="filter-btn ${state.timetableView === 'allweek' ? 'active' : ''}" onclick="state.timetableView='allweek';renderActiveTab();">כל השבוע (א׳–ו׳)</button>
-                <button class="filter-btn ${state.timetableView === 'day' ? 'active' : ''}" onclick="state.timetableView='day';renderActiveTab();">יום בודד</button>
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀ קודם</button>
-                ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
-                <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">הבא ▶</button>
-              </div>
-            </div>
-            ${bodyHtml}
+      let scheduleBodyHtml = '';
+      if (state.timetableView === 'allweek') {
+        scheduleBodyHtml = renderFullWeekGrid(mergedDays, todayIdx);
+      } else {
+        const letterBarHtml = `
+          <div class="wt-day-bar" role="tablist" aria-label="בחירת יום בשבוע">
+            ${mergedDays.map((d, idx) => {
+              const hasLessons = d.lessons && d.lessons.length > 0;
+              const hasChange = (d.slotChanges && d.slotChanges.length > 0) || (d.lessons || []).some((l) => l.changes);
+              return `
+                <button
+                  type="button"
+                  class="wt-day-btn ${idx === safeIdx ? 'active' : ''} ${hasLessons ? 'has-lessons' : ''} ${hasChange ? 'has-change-dot' : ''}"
+                  onclick="state.selectedDayIdx=${idx};renderActiveTab();"
+                  title="יום ${escapeHtml(d.letter)} ${escapeHtml(d.date || '')}"
+                >${escapeHtml(d.letter)}</button>
+              `;
+            }).join('')}
           </div>
         `;
-      } else {
-        const lessonsHtml = state.data.lessons.length
-          ? state.data.lessons.map((l) => `
-              <div class="lesson-item ${l.changes ? 'has-change' : ''}">
-                <div class="lesson-hour">${escapeHtml(l.hour)}</div>
-                <div class="lesson-main">
-                  <div class="lesson-subject">${escapeHtml(l.subject)}</div>
-                  <div class="lesson-meta">
-                    ${l.startTime ? `<span>🕒 ${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
-                    ${l.teacher ? `<span>👤 ${escapeHtml(l.teacher)}</span>` : ''}
-                    ${l.room ? `<span>🚪 ${escapeHtml(l.room)}</span>` : ''}
+
+        const dayLessons = activeDay?.lessons || [];
+        const lessonsHtml = dayLessons.length
+          ? dayLessons.map((l) => {
+              const col = getSubjectColor(l.subject);
+              return `
+                <div class="lesson-item ${l.changes ? 'has-change' : ''}" style="--subj-color:${col};">
+                  <div class="lesson-hour">${escapeHtml(l.hour)}</div>
+                  <div class="lesson-main">
+                    <div class="lesson-subject">
+                      <span class="subj-dot" style="background:${col};"></span>
+                      <span>${escapeHtml(l.subject)}</span>
+                    </div>
+                    <div class="lesson-meta">
+                      ${l.startTime ? `<span>${escapeHtml(l.startTime)}–${escapeHtml(l.endTime)}</span>` : ''}
+                      ${l.teacher ? `<span>${escapeHtml(l.teacher)}</span>` : ''}
+                      ${l.room ? `<span>${escapeHtml(l.room)}</span>` : ''}
+                    </div>
+                    ${l.changes ? `<div style="margin-top:5px;"><span class="tag tag-yellow">שינוי: ${escapeHtml(l.changes)}</span></div>` : ''}
                   </div>
-                  ${l.changes ? `<div style="margin-top:4px;"><span class="tag tag-yellow">⚡ ${escapeHtml(l.changes)}</span></div>` : ''}
                 </div>
-              </div>
-            `).join('')
-          : `<div class="empty-state">אין שיעורים להיום</div>`;
-        scheduleCardHtml = `<div class="card"><div class="card-header"><div class="card-title">🗓️ מערכת היום ${escapeHtml(state.data.scheduleDate)}</div></div><div class="list-stack">${lessonsHtml}</div></div>`;
+              `;
+            }).join('')
+          : `<div class="empty-state">אין שיעורים רשומים ליום ${escapeHtml(activeDay?.letter || '')}</div>`;
+
+        scheduleBodyHtml = `${letterBarHtml}<div class="list-stack">${lessonsHtml}</div>`;
       }
+
+      const changesHtml = state.data.changes.length
+        ? state.data.changes.map((c) => {
+            const col = getSubjectColor(c.originalSubject);
+            return `
+              <div class="lesson-item has-change" style="--subj-color:${col};">
+                <div class="lesson-hour" style="border-color:rgba(245,158,11,0.5);color:var(--warning);">${escapeHtml(c.hour)}</div>
+                <div class="lesson-main">
+                  <div class="lesson-subject">${escapeHtml(c.originalSubject || 'שינוי במערכת')} ${c.newSubject ? `← ${escapeHtml(c.newSubject)}` : ''}</div>
+                  <div class="lesson-meta"><span>${escapeHtml(c.date)}</span><span>${escapeHtml(c.description)}</span></div>
+                </div>
+                <span class="tag tag-yellow">שינוי</span>
+              </div>
+            `;
+          }).join('')
+        : `<div class="empty-state">אין שינויי מערכת מדווחים לשבוע זה</div>`;
 
       return `
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚡ שינויי מערכת והתראות (${state.data.changes.length})</div>
+            <div class="card-title">${state.timetableView === 'allweek' ? `מערכת כל השבוע (${weekLabel})` : `יום ${escapeHtml(activeDay?.letter || '')} ${activeDay?.date ? `(${escapeHtml(activeDay.date)})` : ''} • ${weekLabel}`}</div>
+            <div class="filter-row">
+              <button class="filter-btn ${state.timetableView === 'day' ? 'active' : ''}" onclick="state.timetableView='day';renderActiveTab();">א׳–ו׳</button>
+              <button class="filter-btn ${state.timetableView === 'allweek' ? 'active' : ''}" onclick="state.timetableView='allweek';renderActiveTab();">כל השבוע</button>
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex - 1})">◀</button>
+              ${state.weekIndex !== 0 ? `<button class="btn btn-ghost" onclick="fetchWeekly(0)">השבוע</button>` : ''}
+              <button class="btn btn-ghost" onclick="fetchWeekly(${state.weekIndex + 1})">▶</button>
+            </div>
+          </div>
+          ${scheduleBodyHtml}
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">ריכוז שינויי מערכת (${state.data.changes.length})</div>
           </div>
           <div class="list-stack">${changesHtml}</div>
         </div>
-        ${scheduleCardHtml}
       `;
     }
 
@@ -2217,13 +3062,13 @@
         ? `
           <div class="card">
             <div class="card-header">
-              <div class="card-title">🎒 הכנת תיק למחר</div>
-              <span class="tag tag-green">${tomorrowSubjects.filter((s) => bagState[s]).length} / ${tomorrowSubjects.length} בתיק</span>
+              <div class="card-title">הכנת ציוד ליום הבא</div>
+              <span class="tag tag-green">${tomorrowSubjects.filter((s) => bagState[s]).length} / ${tomorrowSubjects.length} מוכן</span>
             </div>
             <div class="filter-row">
               ${tomorrowSubjects.map((s) => `
-                <button class="bag-chip ${bagState[s] ? 'packed' : ''}" onclick="toggleBagItem('${encodeURIComponent(s)}')">
-                  <span>${bagState[s] ? '✅' : '📘'}</span>
+                <button class="bag-chip ${bagState[s] ? 'packed' : ''}" style="--subj-color:${getSubjectColor(s)};" onclick="toggleBagItem('${encodeURIComponent(s)}')">
+                  <span class="subj-dot" style="background:${bagState[s] ? 'var(--success)' : getSubjectColor(s)};"></span>
                   <span>${escapeHtml(s)}</span>
                 </button>
               `).join('')}
@@ -2236,31 +3081,37 @@
       const items = all.map((h, i) => ({ ...h, _idx: i, _done: isHwDone(h, i), _key: hwKey(h, i) }));
       const filtered = items.filter((h) => state.hwFilter === 'open' ? !h._done : state.hwFilter === 'done' ? h._done : true);
       const listHtml = filtered.length
-        ? filtered.map((h) => `
-            <div class="hw-item ${h._done ? 'done' : ''}">
-              <input type="checkbox" class="hw-check" ${h._done ? 'checked' : ''} onchange="state.localDoneHw[decodeURIComponent('${encodeURIComponent(h._key)}')]=this.checked;localStorage.setItem('webtop_done_hw',JSON.stringify(state.localDoneHw));updateBadges();renderActiveTab();" />
-              <div class="lesson-main">
-                <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escapeHtml(h.subject)}</strong>${h.dueDate ? `<span class="tag tag-yellow">${escapeHtml(h.dueDate)}</span>` : ''}</div>
-                <div class="hw-desc" style="margin-top:4px;font-size:0.87rem;">${escapeHtml(h.description)}</div>
-                ${h.teacher ? `<div class="lesson-meta">👤 ${escapeHtml(h.teacher)}</div>` : ''}
+        ? filtered.map((h) => {
+            const col = getSubjectColor(h.subject);
+            return `
+              <div class="hw-item ${h._done ? 'done' : ''}" style="border-right:3px solid ${col};">
+                <input type="checkbox" class="hw-check" ${h._done ? 'checked' : ''} onchange="state.localDoneHw[decodeURIComponent('${encodeURIComponent(h._key)}')]=this.checked;localStorage.setItem('webtop_done_hw',JSON.stringify(state.localDoneHw));updateBadges();renderActiveTab();" />
+                <div class="lesson-main">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong>${escapeHtml(h.subject)}</strong>
+                    ${h.dueDate ? `<span class="tag tag-yellow">${escapeHtml(h.dueDate)}</span>` : ''}
+                  </div>
+                  <div class="hw-desc" style="margin-top:4px;font-size:0.85rem;">${escapeHtml(h.description)}</div>
+                  ${h.teacher ? `<div class="lesson-meta">${escapeHtml(h.teacher)}</div>` : ''}
+                </div>
               </div>
-            </div>
-          `).join('')
-        : `<div class="empty-state">אין שיעורי בית פתוחים 🎉</div>`;
+            `;
+          }).join('')
+        : `<div class="empty-state">אין משימות פתוחות</div>`;
 
       return `
         ${bagCardHtml}
         <div class="card">
-          <div class="card-header"><div class="card-title">➕ הוסף משימה אישית</div></div>
-          <div class="calc-box" style="margin-bottom:0;border-style:solid;border-color:var(--border);">
+          <div class="card-header"><div class="card-title">הוספת משימה אישית</div></div>
+          <div class="calc-box" style="margin-bottom:0;">
             <input id="newTaskSubj" class="input-field" placeholder="מקצוע" />
             <input id="newTaskDesc" class="input-field" placeholder="תיאור המשימה" />
-            <button class="btn btn-primary" onclick="addPersonalTask()">הוסף</button>
+            <button class="btn btn-primary" onclick="addPersonalTask()">הוסף משימה</button>
           </div>
         </div>
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📝 שיעורי בית (${items.length})</div>
+            <div class="card-title">שיעורי בית (${items.length})</div>
             <div class="filter-row">
               <button class="filter-btn ${state.hwFilter==='all'?'active':''}" onclick="state.hwFilter='all';renderActiveTab();">הכל</button>
               <button class="filter-btn ${state.hwFilter==='open'?'active':''}" onclick="state.hwFilter='open';renderActiveTab();">פתוחים</button>
@@ -2275,7 +3126,7 @@
     function addPersonalTask() {
       const desc = $('newTaskDesc')?.value.trim();
       if (!desc) return;
-      state.personalTasks.unshift({ subject: $('newTaskSubj')?.value.trim() || 'כללי', description: desc, dueDate: '', teacher: 'אישי', completed: false });
+      state.personalTasks.unshift({ subject: $('newTaskSubj')?.value.trim() || 'כללי', description: desc, dueDate: '', teacher: 'משימה אישית', completed: false });
       localStorage.setItem('webtop_personal_tasks', JSON.stringify(state.personalTasks));
       updateBadges();
       renderActiveTab();
@@ -2285,21 +3136,22 @@
       const testsHtml = state.data.tests.length
         ? state.data.tests.map((t) => {
             const d = daysUntil(t.date);
+            const col = getSubjectColor(t.subject);
             return `
-              <div class="lesson-item">
+              <div class="lesson-item" style="--subj-color:${col};">
                 <div class="lesson-main">
-                  <div class="lesson-subject">${escapeHtml(t.subject)}</div>
-                  <div class="lesson-meta">${escapeHtml(t.description || t.date)}${t.room ? ` • 🚪 ${escapeHtml(t.room)}` : ''}</div>
+                  <div class="lesson-subject"><span class="subj-dot" style="background:${col};"></span><span>${escapeHtml(t.subject)}</span></div>
+                  <div class="lesson-meta">${escapeHtml(t.description || t.date)}${t.room ? ` • חדר ${escapeHtml(t.room)}` : ''}</div>
                 </div>
-                <span class="tag ${d!==null&&d<=3&&d>=0?'tag-red':'tag-blue'}">${d===null?escapeHtml(t.date):d===0?'היום!':d>0?`בעוד ${d} ימים`:'עבר'}</span>
+                <span class="tag ${d!==null&&d<=3&&d>=0?'tag-red':'tag-blue'}">${d===null?escapeHtml(t.date):d===0?'היום':d>0?`בעוד ${d} ימים`:'עבר'}</span>
               </div>
             `;
           }).join('')
         : `<div class="empty-state">אין מבחנים מתוכננים כרגע</div>`;
       const evHtml = state.data.events.length
         ? state.data.events.map((e) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(e.title)}</div><div class="lesson-meta">${escapeHtml(e.description)}</div></div><span class="tag tag-blue">${escapeHtml(e.date)}</span></div>`).join('')
-        : `<div class="empty-state">אין אירועים</div>`;
-      return `<div class="card"><div class="card-header"><div class="card-title">📅 מבחנים קרובים</div></div><div class="list-stack">${testsHtml}</div></div><div class="card"><div class="card-header"><div class="card-title">✨ אירועים</div></div><div class="list-stack">${evHtml}</div></div>`;
+        : `<div class="empty-state">אין אירועים מתוכננים</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">לוח מבחנים קרובים</div></div><div class="list-stack">${testsHtml}</div></div><div class="card"><div class="card-header"><div class="card-title">אירועים</div></div><div class="list-stack">${evHtml}</div></div>`;
     }
 
     function renderMessages() {
@@ -2315,10 +3167,10 @@
             <div class="msg-item ${m.read===false?'unread':''}" onclick="openMsg('${encodeURIComponent(m.id)}')">
               <div style="display:flex;justify-content:space-between;gap:8px;">
                 <strong>${escapeHtml(m.subject)}</strong>
-                <span style="font-size:0.76rem;color:var(--text-muted);flex-shrink:0;">${escapeHtml(m.date)}</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);flex-shrink:0;">${escapeHtml(m.date)}</span>
               </div>
-              <div style="font-size:0.82rem;color:var(--primary);margin-top:2px;">${escapeHtml(m.sender)}</div>
-              ${m.preview ? `<div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(m.preview)}</div>` : ''}
+              <div style="font-size:0.8rem;color:var(--primary);margin-top:2px;">${escapeHtml(m.sender)}</div>
+              ${m.preview ? `<div style="font-size:0.81rem;color:var(--text-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(m.preview)}</div>` : ''}
             </div>
           `).join('')
         : `<div class="empty-state">אין הודעות תואמות</div>`;
@@ -2326,11 +3178,11 @@
       return `
         <div class="card">
           <div class="card-header">
-            <div class="card-title">✉️ הודעות (${filtered.length})</div>
+            <div class="card-title">תיבת הודעות (${filtered.length})</div>
             <div class="filter-row">
               <button class="filter-btn ${state.msgFilter==='all'?'active':''}" onclick="state.msgFilter='all';renderActiveTab();">הכל</button>
               <button class="filter-btn ${state.msgFilter==='unread'?'active':''}" onclick="state.msgFilter='unread';renderActiveTab();">לא נקראו</button>
-              <input class="input-field" style="max-width:185px;padding:6px 10px;" placeholder="חיפוש..." value="${escapeHtml(state.msgSearch)}" oninput="state.msgSearch=this.value;renderActiveTab();" />
+              <input class="input-field" style="max-width:190px;padding:5px 10px;" placeholder="חיפוש..." value="${escapeHtml(state.msgSearch)}" oninput="state.msgSearch=this.value;renderActiveTab();" />
             </div>
           </div>
           <div class="list-stack">${listHtml}</div>
@@ -2346,36 +3198,69 @@
       updateBadges();
       $('modalSubject').textContent = m.subject;
       $('modalMeta').textContent = `${m.sender} • ${m.date}`;
-      $('modalBody').innerHTML = `<div style="white-space:pre-wrap;line-height:1.7;">${escapeHtml(m.preview || 'אין תוכן נוסף')}</div>`;
+      $('modalBody').innerHTML = `<div style="white-space:pre-wrap;line-height:1.7;font-size:0.9rem;">${escapeHtml(m.preview || 'אין תוכן נוסף')}</div>`;
       $('detailModal').classList.remove('hidden');
       renderActiveTab();
     }
 
     function renderBehavior() {
       const listHtml = state.data.behavior.length
-        ? state.data.behavior.map((b) => `<div class="lesson-item"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(b.type)}</div><div class="lesson-meta">${escapeHtml(b.subject)} • ${escapeHtml(b.date)} ${escapeHtml(b.comment)}</div></div></div>`).join('')
-        : `<div class="empty-state">אין אירועי התנהגות 🎉</div>`;
-      return `<div class="card"><div class="card-header"><div class="card-title">📌 התנהגות ומשמעת</div></div><div class="list-stack">${listHtml}</div></div>`;
+        ? state.data.behavior.map((b) => `<div class="lesson-item" style="--subj-color:${getSubjectColor(b.subject)};"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(b.type)}</div><div class="lesson-meta">${escapeHtml(b.subject)} • ${escapeHtml(b.date)} ${escapeHtml(b.comment)}</div></div></div>`).join('')
+        : `<div class="empty-state">אין אירועי התנהגות רשומים</div>`;
+      return `<div class="card"><div class="card-header"><div class="card-title">דוח התנהגות ונוכחות</div></div><div class="list-stack">${listHtml}</div></div>`;
+    }
+
+    function copyXrayJson() {
+      const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
+      const text = JSON.stringify(rawData, null, 2);
+      const btn = $('copyXrayBtn');
+      const done = () => {
+        if (btn) {
+          btn.textContent = 'הועתק';
+          setTimeout(() => { btn.textContent = 'העתק JSON'; }, 1600);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
     }
 
     function renderXray() {
       const rawData = state.data.rawSnapshots?.[state.xrayRawKey] ?? {};
       const delHtml = state.data.deletedGrades.length
-        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill sensitive grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
-        : `<div class="empty-state">אין ציונים מסומנים כ-isDeleted כרגע</div>`;
+        ? state.data.deletedGrades.map((g) => `<div class="lesson-item clickable" onclick="openGradeXray(${Number(g.id)})"><div class="lesson-main"><div class="lesson-subject">${escapeHtml(g.subject)} — ${escapeHtml(g.title)}</div></div><span class="grade-pill grade-low">${escapeHtml(g.grade)}</span><span class="tag tag-red">isDeleted</span></div>`).join('')
+        : `<div class="empty-state">אין ציונים מסומנים כ-isDeleted</div>`;
       return `
         ${renderDiffBanner()}
         <div class="card">
-          <div class="card-header"><div class="card-title">🪪 פרופיל נוכחי (נשמר מקומית)</div></div>
+          <div class="card-header"><div class="card-title">פרופיל פעיל</div></div>
           <pre class="code-box sensitive">${escapeHtml(JSON.stringify(state.config, null, 2))}</pre>
         </div>
-        <div class="card"><div class="card-header"><div class="card-title">🗑️ ציונים מחוקים ב-API</div></div><div class="list-stack">${delHtml}</div></div>
+        <div class="card"><div class="card-header"><div class="card-title">ציונים מחוקים ב-API</div></div><div class="list-stack">${delHtml}</div></div>
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🧬 JSON גולמי</div>
+            <div class="card-title">JSON גולמי</div>
             <div class="filter-row">
-              ${['grades', 'schedule', 'weekly', 'homework', 'inbox', 'changes', 'discipline', 'init'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
+              <button class="btn btn-primary" id="copyXrayBtn" type="button" onclick="copyXrayJson()">העתק JSON</button>
+              <button class="btn btn-ghost" type="button" onclick="localStorage.removeItem('${WEEKLY_STRATEGY_KEY}');fetchWeekly(state.weekIndex);">סרוק שבוע מחדש</button>
             </div>
+          </div>
+          <div class="filter-row" style="margin-bottom:10px;">
+            ${['probes', 'init', 'weekly', 'schedule', 'grades', 'homework', 'inbox', 'changes', 'discipline'].map((k) => `<button class="filter-btn ${state.xrayRawKey===k?'active':''}" onclick="state.xrayRawKey='${k}';renderActiveTab();">${k}</button>`).join('')}
           </div>
           <pre class="code-box">${escapeHtml(JSON.stringify(rawData, null, 2))}</pre>
         </div>
@@ -2456,6 +3341,7 @@
 
     setInterval(() => {
       if (state.activeTab === 'dashboard' && state.data.lessons.length) renderActiveTab();
+      pushWidgetSnapshot();
     }, 30000);
 
     loadAllData();
