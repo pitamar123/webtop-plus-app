@@ -62,15 +62,15 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         try {
-            getWindow().setStatusBarColor(Color.parseColor("#0b0f19"));
-            getWindow().setNavigationBarColor(Color.parseColor("#0b0f19"));
+            getWindow().setStatusBarColor(Color.parseColor("#0b0f17"));
+            getWindow().setNavigationBarColor(Color.parseColor("#0b0f17"));
         } catch (Exception ignored) {}
 
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);
 
         rootLayout = new FrameLayout(this);
-        rootLayout.setBackgroundColor(Color.parseColor("#0b0f19"));
+        rootLayout.setBackgroundColor(Color.parseColor("#0b0f17"));
 
         // --- 1. Main Webtop+ App WebView ---
         appWebView = new WebView(this);
@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         // --- 2. Built-in Real Webtop Login WebView (with top helper bar) ---
         loginContainer = new LinearLayout(this);
         loginContainer.setOrientation(LinearLayout.VERTICAL);
-        loginContainer.setBackgroundColor(Color.parseColor("#0b0f19"));
+        loginContainer.setBackgroundColor(Color.parseColor("#0b0f17"));
 
         LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
         Button goAppBtn = new Button(this);
         goAppBtn.setText("עבור ל-Webtop+");
         goAppBtn.setTextColor(Color.WHITE);
-        goAppBtn.setBackgroundColor(Color.parseColor("#4f6ef7"));
+        goAppBtn.setBackgroundColor(Color.parseColor("#2563eb"));
         goAppBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         goAppBtn.setPadding(dp(10), dp(4), dp(10), dp(4));
         goAppBtn.setOnClickListener(v -> showAppView(true));
@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
-        wv.setBackgroundColor(Color.parseColor("#0b0f19"));
+        wv.setBackgroundColor(Color.parseColor("#0b0f17"));
         wv.setWebChromeClient(new WebChromeClient());
         wv.setWebViewClient(new WebViewClient());
         wv.addJavascriptInterface(new AppBridge(), "WebtopApp");
@@ -420,6 +420,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openLogin(boolean clearCookies) {
             showLoginView(clearCookies);
+        }
+
+        @JavascriptInterface
+        public void updateWidgetData(String jsonStr) {
+            try {
+                getSharedPreferences(WebtopWidgetProvider.PREFS_NAME, MODE_PRIVATE)
+                        .edit()
+                        .putString(WebtopWidgetProvider.KEY_WIDGET_JSON, jsonStr == null ? "" : jsonStr)
+                        .apply();
+                mainHandler.post(() -> WebtopWidgetProvider.refreshAll(MainActivity.this));
+            } catch (Exception ignored) {}
         }
 
         @JavascriptInterface
