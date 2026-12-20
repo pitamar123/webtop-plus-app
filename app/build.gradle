@@ -19,7 +19,7 @@ android {
             manifest.srcFile 'main/AndroidManifest.xml'
             java.srcDirs = ['main/java']
             assets.srcDirs = ['main/assets']
-            res.srcDirs = []
+            res.srcDirs = ['main/res']
         }
     }
 
