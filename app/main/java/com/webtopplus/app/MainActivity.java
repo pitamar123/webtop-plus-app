@@ -34,6 +34,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,6 +46,7 @@ public class MainActivity extends Activity {
     private static final String WEBTOP_API_BASE = "https://webtopserver.smartschool.co.il/server/api";
     private static final String PREFS_NAME = "webtop_plus_prefs";
     private static final String KEY_CONFIG = "auto_config_json";
+    private static final String KEY_COOKIES = "saved_cookies_backup";
 
     private FrameLayout rootLayout;
     private LinearLayout loginContainer;
@@ -55,6 +57,10 @@ public class MainActivity extends Activity {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean autoSwitchScheduled = false;
     private boolean appLoaded = false;
+
+    private boolean silentRefreshInProgress = false;
+    private String tokenBeforeSilentRefresh = "";
+    private Runnable silentRefreshTimeoutRunnable;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -68,6 +74,7 @@ public class MainActivity extends Activity {
 
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);
+        restoreSavedCookiesIfNeeded();
 
         rootLayout = new FrameLayout(this);
         rootLayout.setBackgroundColor(Color.parseColor("#0b0f17"));
@@ -91,11 +98,23 @@ public class MainActivity extends Activity {
         topBar.setPadding(pad, dp(8), pad, dp(8));
 
         TextView hintText = new TextView(this);
-        hintText.setText("התחבר לוובטופ — האפליקציה תעבור ל-Webtop+ אוטומטית");
+        hintText.setText("התחבר לוובטופ — החיבור יישמר אוטומטית");
         hintText.setTextColor(Color.parseColor("#e5e7eb"));
         hintText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         LinearLayout.LayoutParams txtParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         topBar.addView(hintText, txtParams);
+
+        Button reloadLoginBtn = new Button(this);
+        reloadLoginBtn.setText("רענן");
+        reloadLoginBtn.setTextColor(Color.parseColor("#cbd5e1"));
+        reloadLoginBtn.setBackgroundColor(Color.parseColor("#1f2937"));
+        reloadLoginBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        reloadLoginBtn.setPadding(dp(10), dp(4), dp(10), dp(4));
+        LinearLayout.LayoutParams reloadParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        reloadParams.setMargins(dp(6), 0, dp(6), 0);
+        reloadLoginBtn.setOnClickListener(v -> loginWebView.loadUrl(WEBTOP_SITE));
+        topBar.addView(reloadLoginBtn, reloadParams);
 
         Button goAppBtn = new Button(this);
         goAppBtn.setText("עבור ל-Webtop+");
@@ -103,7 +122,11 @@ public class MainActivity extends Activity {
         goAppBtn.setBackgroundColor(Color.parseColor("#2563eb"));
         goAppBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         goAppBtn.setPadding(dp(10), dp(4), dp(10), dp(4));
-        goAppBtn.setOnClickListener(v -> showAppView(true));
+        goAppBtn.setOnClickListener(v -> {
+            CookieManager.getInstance().flush();
+            backupCookies();
+            showAppView(true);
+        });
         topBar.addView(goAppBtn);
 
         loginContainer.addView(topBar, new LinearLayout.LayoutParams(
@@ -119,8 +142,8 @@ public class MainActivity extends Activity {
 
         setContentView(rootLayout);
 
-        // Decide whether to open Dashboard immediately or Login screen
-        if (hasValidWebToken() && hasStudentId()) {
+        // Open Dashboard immediately whenever we have saved session/profile
+        if (hasStudentId() && (hasValidWebToken() || hasBackedUpCookies())) {
             showAppView(false);
         } else {
             showLoginView(false);
@@ -152,9 +175,9 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
+        s.setSaveFormData(true);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setSupportMultipleWindows(true);
-        // Strip "; wv" so SSO / SmartSchool treats this as a normal mobile Chrome browser
         String ua = s.getUserAgentString();
         if (ua != null) {
             s.setUserAgentString(ua.replace("; wv)", ")"));
@@ -179,8 +202,10 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 CookieManager.getInstance().flush();
+                backupCookies();
                 if (url != null && url.contains("smartschool.co.il")) {
                     injectSnifferScript(view);
+                    checkSilentRefreshSuccess();
                     checkAutoSwitchIfReady();
                 }
             }
@@ -189,6 +214,9 @@ public class MainActivity extends Activity {
             public void onLoadResource(WebView view, String url) {
                 super.onLoadResource(view, url);
                 if (url != null && url.contains("webtopserver.smartschool.co.il")) {
+                    CookieManager.getInstance().flush();
+                    backupCookies();
+                    checkSilentRefreshSuccess();
                     checkAutoSwitchIfReady();
                 }
             }
@@ -197,6 +225,20 @@ public class MainActivity extends Activity {
 
     private void injectSnifferScript(WebView view) {
         String js = "(function(){"
+                + "function autoCheckRemember(){"
+                + "  try{"
+                + "    var boxes = document.querySelectorAll('input[type=\"checkbox\"]');"
+                + "    for(var i=0;i<boxes.length;i++){"
+                + "      var b = boxes[i];"
+                + "      var lbl = (b.parentElement && b.parentElement.innerText) || b.name || b.id || '';"
+                + "      if(!b.checked && (lbl.indexOf('זכור') !== -1 || lbl.toLowerCase().indexOf('remember') !== -1)){"
+                + "        b.click();"
+                + "      }"
+                + "    }"
+                + "  }catch(e){}"
+                + "}"
+                + "setTimeout(autoCheckRemember, 500);"
+                + "setTimeout(autoCheckRemember, 1500);"
                 + "if(window.__wtSnifferInstalled) return;"
                 + "window.__wtSnifferInstalled = true;"
                 + "function report(obj){ try { if(obj && Object.keys(obj).length) WebtopSniffer.onCaptured(JSON.stringify(obj)); } catch(e){} }"
@@ -278,9 +320,46 @@ public class MainActivity extends Activity {
             mainHandler.postDelayed(() -> {
                 autoSwitchScheduled = false;
                 if (loginContainer.getVisibility() == View.VISIBLE && hasValidWebToken()) {
+                    CookieManager.getInstance().flush();
+                    backupCookies();
                     showAppView(true);
                 }
-            }, 1400);
+            }, 1200);
+        }
+    }
+
+    private void startSilentRefresh() {
+        mainHandler.post(() -> {
+            if (silentRefreshInProgress) return;
+            silentRefreshInProgress = true;
+            tokenBeforeSilentRefresh = getWebTokenValue();
+            if (silentRefreshTimeoutRunnable != null) {
+                mainHandler.removeCallbacks(silentRefreshTimeoutRunnable);
+            }
+            silentRefreshTimeoutRunnable = () -> {
+                if (silentRefreshInProgress) {
+                    silentRefreshInProgress = false;
+                    appWebView.evaluateJavascript(
+                            "window.__onSilentRefreshFailed && window.__onSilentRefreshFailed();", null);
+                }
+            };
+            mainHandler.postDelayed(silentRefreshTimeoutRunnable, 7500);
+            loginWebView.loadUrl(WEBTOP_SITE);
+        });
+    }
+
+    private void checkSilentRefreshSuccess() {
+        if (!silentRefreshInProgress) return;
+        String currentToken = getWebTokenValue();
+        if (currentToken.length() > 20 && !currentToken.equals(tokenBeforeSilentRefresh)) {
+            silentRefreshInProgress = false;
+            if (silentRefreshTimeoutRunnable != null) {
+                mainHandler.removeCallbacks(silentRefreshTimeoutRunnable);
+            }
+            CookieManager.getInstance().flush();
+            backupCookies();
+            mainHandler.postDelayed(() -> appWebView.evaluateJavascript(
+                    "window.__onNativeResume && window.__onNativeResume();", null), 500);
         }
     }
 
@@ -315,17 +394,51 @@ public class MainActivity extends Activity {
         return sb.toString();
     }
 
-    private boolean hasValidWebToken() {
+    private synchronized void backupCookies() {
         String cookies = getCombinedCookies();
-        if (cookies == null || cookies.isEmpty()) return false;
+        if (cookies != null && cookies.contains("webToken=")) {
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_COOKIES, cookies)
+                    .apply();
+        }
+    }
+
+    private synchronized void restoreSavedCookiesIfNeeded() {
+        if (hasValidWebToken()) return;
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        String saved = prefs.getString(KEY_COOKIES, "");
+        if (saved == null || saved.isEmpty()) return;
+        CookieManager cm = CookieManager.getInstance();
+        for (String part : saved.split(";")) {
+            String trimmed = part.trim();
+            if (!trimmed.isEmpty() && trimmed.contains("=")) {
+                cm.setCookie("https://webtop.smartschool.co.il/", trimmed + "; Path=/; Secure");
+                cm.setCookie("https://webtopserver.smartschool.co.il/", trimmed + "; Path=/; Secure");
+            }
+        }
+        cm.flush();
+    }
+
+    private boolean hasBackedUpCookies() {
+        String saved = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_COOKIES, "");
+        return saved != null && saved.contains("webToken=");
+    }
+
+    private String getWebTokenValue() {
+        String cookies = getCombinedCookies();
+        if (cookies == null || cookies.isEmpty()) return "";
         for (String part : cookies.split(";")) {
             String t = part.trim();
             if (t.startsWith("webToken=")) {
-                String val = t.substring("webToken=".length()).trim();
-                if (val.length() > 20) return true;
+                return t.substring("webToken=".length()).trim();
             }
         }
-        return false;
+        return "";
+    }
+
+    private boolean hasValidWebToken() {
+        return getWebTokenValue().length() > 20;
     }
 
     private JSONObject getSavedConfigJson() {
@@ -369,7 +482,12 @@ public class MainActivity extends Activity {
     private void showLoginView(boolean clearCookies) {
         mainHandler.post(() -> {
             autoSwitchScheduled = false;
+            silentRefreshInProgress = false;
+            if (silentRefreshTimeoutRunnable != null) {
+                mainHandler.removeCallbacks(silentRefreshTimeoutRunnable);
+            }
             if (clearCookies) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().remove(KEY_COOKIES).apply();
                 CookieManager.getInstance().removeAllCookies(null);
                 CookieManager.getInstance().flush();
             }
@@ -382,6 +500,7 @@ public class MainActivity extends Activity {
     private void showAppView(boolean forceReloadData) {
         mainHandler.post(() -> {
             CookieManager.getInstance().flush();
+            backupCookies();
             loginContainer.setVisibility(View.GONE);
             appWebView.setVisibility(View.VISIBLE);
             if (!appLoaded) {
@@ -397,7 +516,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void onCaptured(String jsonStr) {
             mergeSavedConfig(jsonStr);
-            mainHandler.post(MainActivity.this::checkAutoSwitchIfReady);
+            backupCookies();
+            mainHandler.post(() -> {
+                checkSilentRefreshSuccess();
+                checkAutoSwitchIfReady();
+            });
         }
     }
 
@@ -414,12 +537,17 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isLoggedIn() {
-            return hasValidWebToken();
+            return hasValidWebToken() || hasBackedUpCookies();
         }
 
         @JavascriptInterface
         public void openLogin(boolean clearCookies) {
             showLoginView(clearCookies);
+        }
+
+        @JavascriptInterface
+        public void silentRefreshSession() {
+            startSilentRefresh();
         }
 
         @JavascriptInterface
@@ -451,7 +579,7 @@ public class MainActivity extends Activity {
                     conn.setRequestProperty("Language", "he");
                     conn.setRequestProperty("Origin", "https://webtop.smartschool.co.il");
                     conn.setRequestProperty("Referer", "https://webtop.smartschool.co.il/");
-                    conn.setRequestProperty("Rememberme", "0");
+                    conn.setRequestProperty("Rememberme", "1");
                     conn.setRequestProperty("User-Agent",
                             "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36");
 
@@ -466,6 +594,27 @@ public class MainActivity extends Activity {
                     }
 
                     int status = conn.getResponseCode();
+
+                    // Persist any refreshed Set-Cookie headers from Webtop server to stay logged in
+                    Map<String, List<String>> headerFields = conn.getHeaderFields();
+                    if (headerFields != null) {
+                        CookieManager cm = CookieManager.getInstance();
+                        boolean updatedCookie = false;
+                        for (Map.Entry<String, List<String>> entry : headerFields.entrySet()) {
+                            if (entry.getKey() != null && entry.getKey().equalsIgnoreCase("Set-Cookie") && entry.getValue() != null) {
+                                for (String cookieHeader : entry.getValue()) {
+                                    cm.setCookie("https://webtop.smartschool.co.il/", cookieHeader);
+                                    cm.setCookie("https://webtopserver.smartschool.co.il/", cookieHeader);
+                                    updatedCookie = true;
+                                }
+                            }
+                        }
+                        if (updatedCookie) {
+                            cm.flush();
+                            backupCookies();
+                        }
+                    }
+
                     InputStream is = status >= 400 ? conn.getErrorStream() : conn.getInputStream();
                     String text = "";
                     if (is != null) {
@@ -505,13 +654,27 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        CookieManager.getInstance().flush();
+        backupCookies();
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        CookieManager.getInstance().flush();
+        backupCookies();
+        super.onStop();
+    }
+
+    @Override
     public void onBackPressed() {
         if (loginContainer.getVisibility() == View.VISIBLE) {
             if (loginWebView.canGoBack()) {
                 loginWebView.goBack();
                 return;
             }
-            if (hasValidWebToken()) {
+            if (hasValidWebToken() || hasBackedUpCookies()) {
                 showAppView(false);
                 return;
             }
@@ -521,6 +684,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (silentRefreshTimeoutRunnable != null) {
+            mainHandler.removeCallbacks(silentRefreshTimeoutRunnable);
+        }
         executor.shutdownNow();
         super.onDestroy();
     }
